@@ -1,4 +1,3 @@
-## Executive Scheduler
 
 This scheduler or derivative of this class is required for Trick simulations to run.
 
