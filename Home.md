@@ -5,7 +5,7 @@ Welcome to the Trick wiki!
 2 [Installing Trick](Installing-Trick)
 
 4 Building a Simulation  
-4.1 Model Source Code  
+4.1 [Model Source Code](Model-Source-Code)  
 4.2 Trick Environment  
 4.3 Simulation Definition File (S_define)  
 4.4 Making the Simulation
