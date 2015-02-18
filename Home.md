@@ -1,6 +1,6 @@
 Welcome to the Trick wiki!
 
-1 Introduction
+1 [Introduction](Introduction)
 
 2 Overview and Purpose of Functions
 
