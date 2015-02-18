@@ -2,7 +2,7 @@ Welcome to the Trick wiki!
 
 1 [Introduction](Introduction)
 
-3 [Installing Trick](Installing-Trick)
+2 [Installing Trick](Installing-Trick)
 
 4 Building a Simulation  
 4.1 Model Source Code  
