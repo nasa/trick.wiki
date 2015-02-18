@@ -53,5 +53,3 @@ Welcome to the Trick wiki!
 8.4 Abstract Data Types  
 
 9 Miscellaneous Trick Tools
-
-10 Converting From Trick 7 To Trick 10
