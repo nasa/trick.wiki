@@ -26,3 +26,27 @@ perl        | 5.6  | Used for CP, ICG, MIS and various utilities
 python      | 2.6 | Used for input processor
 swig        | 1.3.29 | Used for input processor interface
 
+#### 3.3.1 Installing Linux Prerequisites
+
+For rpm based Linux distributions this single yum statement will install all packages Trick depends on.
+
+```
+yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
+ openmotif openmotif-devel perl-Data-Dumper python-devel perl swig zlib-devel
+```
+For dpkg based Linux distributions such as Ubuntu 14.10 this single apt-get statement will install all packages Trick depends on.
+
+```
+sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
+ libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
+```
+#### 3.3.2 Installing Mac Prerequisites
+
+Lots of stuff here.
+
+### 3.4 Trick Installation
+
+#### 3.4.1 Install from GitHub source repository
+
+#### 3.4.2 Install from self inflating executable
+
