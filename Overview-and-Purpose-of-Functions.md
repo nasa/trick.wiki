@@ -16,7 +16,7 @@ make_build                   | Makefile builder
 S_main_${TRICK_HOST_CPU}.exe | Specific Trick Simulation
 trick_version                | Displays the currently installed Trick Release Version
 
-Table 1. Trick Processor and Utility Functions
+**Table 1. Trick Processor and Utility Functions**
 
 Figure 1 is a high-level picture of how a model developer interacts with Trick to produce a simulation executable. The developer creates math model source code, default data for the models, and a simulation definition file. The developer may optionally use external libraries he/she has already created. Once these tasks are complete, the developer runs the Configuration Processor (CP) on the simulation definition file (S_define). The Configuration Processor (CP) then does its magic. Using the S_define as a blue print, CP gathers the default math model data, auto generates IO code from source headers, parses math model source code to find object dependencies, job specifications etc., and then creates a master makefile. With this master makefile in hand, CP calls UNIX make, which creates the simulation executable. CP (and other utilities) also creates a database.
 
