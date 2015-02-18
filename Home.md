@@ -2,7 +2,7 @@ Welcome to the Trick wiki!
 
 1 [Introduction](Introduction)
 
-2 Overview and Purpose of Functions
+2 [Overview and Purpose of Functions](Overview-and-Purpose-of-Functions)
 
 3 Installing Trick
 
