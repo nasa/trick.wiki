@@ -1,4 +1,4 @@
 Welcome to the Trick wiki!
 
-1 [Users Guide](users_guide/Users_Guide)
+1 [Users Guide](users_guide/Users-Guide)
 
