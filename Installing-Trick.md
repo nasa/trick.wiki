@@ -138,3 +138,71 @@ Specify an alternative python Interpreter.
 --swig=/path/to/swig [/usr/bin/swig]
 
 The location of the SWIG executable. SWIG 1.3.29 or greater is required for Trick to compile.
+
+### 3.6 Recompiling Trick After Installing
+
+To re-compile Trick post-install:
+
+```
+UNIX Prompt> cd ${TRICK_HOME}
+UNIX Prompt> make clean
+UNIX Prompt> make
+```
+
+### 3.7 Trick Environment Variables
+
+Now that Trick has been extracted and built into the desired location, the user must set his/her environment to run Trick. Trick runs with [t]csh and bash
+
+#### 3.7.1 Required Environment Variables
+
+TRICK_HOME is the only required environment variable. TRICK_HOME is set to the root of the Trick distribution. Setting TRICK_HOME may be done in any number of startup files read by your shell of choice.
+
+```
+# bash
+export TRICK_HOME=/path/to/trick
+
+# [t]csh
+setenv TRICK_HOME "/path/to/trick"
+```
+
+#### 3.7.2 Optional Environment Variables
+
+There are many environment variables that control the compilation and running of Trick. These environment varaibles may be set in your login startup file of choice. The most important environment variablse are listed below. See section Trick_Environment for more information on other environment varaibles.
+
+###### 3.7.2.1 Adding ${TRICK_HOME}/bin to PATH
+
+${TRICK_HOME}/bin can be added to the PATH environment variable for convenience. It is not necessary for compiling or running sims.
+
+```
+# bash
+PATH="${PATH}:/path/to/trick"
+
+# [t]csh
+setenv PATH "${PATH}:/path/to/trick"
+```
+
+##### 3.7.2.2 TRICK_CFLAGS
+
+TRICK_CFLAGS includes header file search directories, macro define variables, and compiler flags. TRICK_CFLAGS is used with each C file compilation.
+
+```
+# sets debug symbols on and activate lots of compiler warnings and a model include path
+# bash
+export TRICK_CFLAGS="-g -Wall -Wextra -I/path/to/my/models"
+
+# [t]csh
+setenv TRICK_CFLAGS "-g -Wall -Wextra -I/path/to/my/models"
+```
+
+##### 3.7.2.3 TRICK_CXXFLAGS
+
+TRICK_CXXFLAGS includes header file search directories, macro define variables, and compiler flags. TRICK_CXXFLAGS is used with each C++ file compilation.
+
+```
+# sets debug symbols on and activate lots of compiler warnings
+# bash
+export TRICK_CXXFLAGS="-g -Wall -Wextra -I/path/to/my/models"
+
+# [t]csh
+setenv TRICK_CXXFLAGS "-g -Wall -Wextra -I/path/to/my/models"
+```
