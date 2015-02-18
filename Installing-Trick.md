@@ -50,3 +50,86 @@ Lots of stuff here.
 
 #### 3.4.2 Install from self inflating executable
 
+### 3.5 Configuration Options for Trick Installations.
+
+To change the configuration options start in the ${TRICK_HOME} directory.
+
+```
+# The options are listed below
+UNIX Prompt> ./configure [OPTIONS]
+# Run confiugre with the help argument to see all available options.
+UNIX Prompt> ./configure --help
+```
+
+The configuration script allows the user to specify the location of many of the compilation tools and libraries that Trick uses. Here are the current options in alphabetical order.
+3.5.1 Binary File Descriptor Library
+
+–bfd=/path/to/bfd/home [/usr]
+
+The Binary File Descriptor (BFD) library translates addresses to function and file names. It is used with the sim_services/UnbalanceMem class. This option is a Linux only feature.
+
+The BFD library is found in the binutils-devel rpm on RHEL systems.
+3.5.2 Bison
+
+–bison=/path/to/bison [/usr/bin/bison]
+
+Bison is parser generator. Bison is only required for Trick developers.
+3.5.3 C compiler
+
+–cc=/path/to/cc [/usr/bin/cc]
+
+The C compiler. This specifies the default C compiler. The TRICK_CC environment variable overrides this value.
+3.5.4 C++ compiler
+
+–cxx=/path/to/cxx [/usr/bin/c++]
+
+The C++ compiler. This specifies the default C++ compiler. The TRICK_CPPC environment variable overrides this value.
+3.5.5 Distributed MultiThreaded Checkpointing
+
+–dmtcp=/path/to/dmtcp []
+
+The Distributed MultiThreaded Checkpointing (DMTCP) feature is an optional checkpoining tool used by Trick.
+3.5.6 Flex
+
+–flex=/path/to/flex [/usr/bin/flex]
+
+Flex is the fast lexical analyser generator. Flex is only required for Trick developers.
+3.5.7 GNU Scientific Library
+
+–gsl=/path/to/gsl []
+
+The GNU scientific library provides random number generators used by the Trick math library. It is an optional package.
+3.5.8 Google Test
+
+–gtest=/path/to/gtest []
+
+The Google Test application is used in Trick unit testing. Gtest is only required for Trick developers.
+3.5.9 Linker
+
+–ld=/path/to/ld [/usr/bin/c++]
+
+The linker defaults to the same as the C++ compiler.
+3.5.10 Motif
+
+–motif=/path/to/motif [/usr or /sw]
+The openmotif home location. Motif is a required package for Trick compiles.
+3.5.11 Perl
+
+–perl=/path/to/perl [/usr/bin/perl]
+
+Specify an alternative perl Interpreter.
+3.5.12 Python
+
+–python=/path/to/python [/usr/bin/python]
+
+Specify an alternative python Interpreter.
+3.5.13 SWIG
+
+–swig=/path/to/swig [/usr/bin/swig]
+
+The location of the SWIG executable. SWIG 1.3.29 or greater is required for Trick to compile.
+3.5.14 TPRO Central Timing Equipment
+
+–tprocte=/path/to/tprocte []
+
+The location of the TPRO Central Timing Equipment (CTE) home directory. The TPRO software is an optional package to use with Trick.
