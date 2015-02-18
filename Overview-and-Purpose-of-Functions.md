@@ -25,4 +25,5 @@ Figure 1 is a high-level picture of how a model developer interacts with Trick t
 
 Figure 2 is a high-level picture of how a simulation user operates the simulation. The simulation developer/user is responsible for creating an “input” file for the simulation and data recording specification files (if needed). Once these are created, the simulation is ready to execute. The simulation will output data if the user has designated variables for logging. Data may be analyzed by creating a Data Products specification file.e that contains data structure information and model job info. The “catalog” utility provides a means to view the database.
 
+![Figure 2](images/figure_2.png)  
 **Figure 2 Trick Simulation Operation**
