@@ -4,7 +4,7 @@ Welcome to the Trick wiki!
 
 2 [Overview and Purpose of Functions](Overview-and-Purpose-of-Functions)
 
-3 Installing Trick
+3 [Installing Trick](Installing-Trick)
 
 4 Building a Simulation  
 4.1 Model Source Code  
