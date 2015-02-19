@@ -19,6 +19,7 @@ int remove_event( Trick::Event * in_event )
 The next set of flowcharts details how the %Trick Event Processor processes events.
 
 ![Event_Processing](users_guide/images/event_flowchart/event_processing.jpg)
+
 <b>Figure IP_1 Input Processor Event Processing</b>
 
 Each thread in the simulation has an event processing job.
