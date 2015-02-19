@@ -13,39 +13,39 @@
 4.2 [Runtime GUIs](Runtime-GUIs)  
 4.3 [Runtime Output](Runtime-Output)  
 
-6 Data Products (DP)  
-6.1 DP Session File Format  
-6.2 DP Product File Format  
-6.3 Plot Printing  
-6.4 Data Products GUIs  
+5 Data Products (DP)  
+5.1 DP Session File Format  
+5.2 DP Product File Format  
+5.3 Plot Printing  
+5.4 Data Products GUIs  
 
-7 Simulation Capabilities  
-7.1 [Executive Scheduler](Executive-Scheduler)  
-7.2 Input Processor  
-7.3 Event Manager  
-7.4 Real-time  
-7.5 Real-time Clock  
-7.6 Real-time Sleep Timer  
-7.7 Real-time Injector  
-7.8 Monte Carlo  
-7.9 Master Slave  
-7.10 Data Record  
-7.11 Checkpoints  
-7.12 MemoryManager  
-7.13 Integrator  
-7.14 Frame Logging  
-7.15 Debug Pause  
-7.16 Echo Jobs  
-7.17 Variable Server  
-7.18 Status Message System  
-7.19 Command Line Arguments  
-7.20 Environment (Unix Shell)  
-7.21 Standard Template Library checkpointing  
+6 Simulation Capabilities  
+6.1 [Executive Scheduler](Executive-Scheduler)  
+6.2 Input Processor  
+6.3 Event Manager  
+6.4 Real-time  
+6.5 Real-time Clock  
+6.6 Real-time Sleep Timer  
+6.7 Real-time Injector  
+6.8 Monte Carlo  
+6.9 Master Slave  
+6.10 Data Record  
+6.11 Checkpoints  
+6.12 MemoryManager  
+6.13 Integrator  
+6.14 Frame Logging  
+6.15 Debug Pause  
+6.16 Echo Jobs  
+6.17 Variable Server  
+6.18 Status Message System  
+6.19 Command Line Arguments  
+6.20 Environment (Unix Shell)  
+6.21 Standard Template Library checkpointing  
 
-8 Simulation Utilities  
-8.1 Trickcomm  
-8.2 Units Conversion  
-8.3 Math Utilities  
-8.4 Abstract Data Types  
+7 Simulation Utilities  
+7.1 Trickcomm  
+7.2 Units Conversion  
+7.3 Math Utilities  
+7.4 Abstract Data Types  
 
-9 Miscellaneous Trick Tools
+8 Miscellaneous Trick Tools
