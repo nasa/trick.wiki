@@ -9,13 +9,13 @@ The scheduler is implemented by the Trick::Executive class.
 
 The next set of flowcharts details how the Trick main executable runs.
 
-![Executive Initialization](users_guide/images/initialization.png)
+![Executive Initialization](users_guide/images/event_flowchart/initialization.png)
 
 **Figure 1 Executive Initialization**
 
 During the Initialization phase three job classes are called, default data, input_processor, and initialization.  All jobs of these classes are executed in the main thread.  Not shown in the picture is any job returning a non-zero value to "trick_ret" will cause the simulation immediately to go to shutdown.  Execution continues to the Scheduled loop.
 
-![Scheduled Loop](users_guide/images/scheduled_loop.png)
+![Scheduled Loop](users_guide/images/event_flowchart/scheduled_loop.png)
 
 **Figure 2 Scheduled Loop**
 
@@ -37,13 +37,13 @@ Receiving a freeze command diverts execution to the Freeze loop.  Execution is r
 
 The loop is run until an exit condition is met.  The exit conditions include receiving an exit command, reaching the termination time, or a job returning a non-zero value to "trick_ret".  Upon meeting an exit condition, execution continues to the Shutdown phase.
 
-![Freeze Loop](users_guide/images/freeze_loop.png)
+![Freeze Loop](users_guide/images/event_flowchart/freeze_loop.png)
 
 **Figure 3 Freeze Loop**
 
 Execution is diverted to the Freeze loop when the Freeze command is set in the Scheduled loop.  When entering freeze the freeze_init jobs are called. The freeze loop cyclically calls the freeze scheduled jobs, freeze_automatic, and freeze jobs.  Elapsed freeze time is kept and cycle times for the freeze_scheduled jobs are followed.  freeze_automatic jobs are assumed to set their own next call time.  Freeze jobs are called at the end of the freeze_software_frame.  The loop is run until a run command is received or an exit condition is met.  Upon receiving a run command, execution is returned to the Scheduled loop.  The exit conditions include receiving an exit command or a job returning a non-zero value to "trick_ret". Upon meeting an exit condition, execution continues to the Shutdown phase.
 
-![Shutdown](users_guide/images/shutdown.png)
+![Shutdown](users_guide/images/event_flowchart/shutdown.png)
 
 **Figure 4 Shutdown**
 
