@@ -22,7 +22,6 @@ detailed information on its use. To launch the program:
 
 #### Trick DP GUI
 
-<center><b>Trick DP</b></center>
 ![trick_dp](users_guide/images/data_products/trick_dp.jpg)
 
 The graphical user interface of trick_dp contains the menu bar, toolbar and five display areas
@@ -33,18 +32,9 @@ as shown in the above image. The interface is explained with further details in 
 - Display areas
 
 
-##### Menu bar
+##### Trick DP Menu bar
 
-This table shows all of the menus along with their menu items and functionalities related to the trick_dp menu bar:
-
-<center>
-<b>Trick DP - Menus</b>
-<table>
-<tr><th>Menu & Menu items</th><th>Functionality</th></tr>
-<tr>
-<td><b>Session</b>
-![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)</td>
-<td>
+![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)
 - <b>New...</b>
     - Starts a new session.
 - <b>Open...</b>
@@ -59,31 +49,21 @@ This table shows all of the menus along with their menu items and functionalitie
     - Toggles whether to show the Confirm Exit dialog box before exiting the GUI.
 - <b>Exit</b>
     - Exits the GUI. If Show Exit Confirmation Prompt is checked, Confirm Exit dialog box would be displayed. Otherwise, exits immediately.
-</td>
-</tr>
-<tr>
-<td><b>Sims/Runs</b> ![trick_dp_simrun_menu](users_guide/images/data_products/trick_dp_simrun_menu.jpg)</td>
-<td>
+
+![trick_dp_simrun_menu](users_guide/images/data_products/trick_dp_simrun_menu.jpg)
 - <b>Import Sim Dir...</b>
     - Imports a SIM_ dir that will be added to the @ref SimsRunsTreeArea "Sims/Runs Tree" area.
 - <b>Add Run Dir...</b>
     - Adds the selected RUN_ dir to the @ref RunSelectionsArea "Run Selections" area.
-</td>
-</tr>
-<tr>
-<td><b>Data Product</b> ![trick_dp_dataproduct_menu](users_guide/images/data_products/trick_dp_dataproduct_menu.jpg)</td>
-<td>
+<b>Data Product</b> ![trick_dp_dataproduct_menu](users_guide/images/data_products/trick_dp_dataproduct_menu.jpg)
 - <b>Add DP...</b>
     - Adds the selected DP_ file to the "DP Selections" area.
 - <b>Edit DP...</b>
     - Edits the selected DP_ file by opening up the @ref TrickQP "Quickplot Application".
 - <b>Filter...</b>
     - Filters the displayed "DP Tree" so that is shows only DP_ files that contain the specified characters.
-</td>
-</tr>
-<tr>
-<td><b>Settings</b> ![trick_dp_settings_menu](users_guide/images/data_products/trick_dp_settings_menu.jpg)</td>
-<td>
+
+![trick_dp_settings_menu](users_guide/images/data_products/trick_dp_settings_menu.jpg)
 - <b>Device</b>
     - This option sets where the plot should go to. 3 available options are:
         - Terminal (by default)
@@ -93,11 +73,8 @@ This table shows all of the menus along with their menu items and functionalitie
     - This option sets which plotting utility to use. 2 available options:
         - Fermi
         - Gnuplot
-</td>
-</tr>
-<tr>
-<td><b>Actions</b> ![trick_dp_actions_menu](users_guide/images/data_products/trick_dp_actions_menu.jpg)</td>
-<td>
+
+![trick_dp_actions_menu](users_guide/images/data_products/trick_dp_actions_menu.jpg)
 - <b>Single Plot...</b>
     - Displays the data products independently for all data sets specified.
 - <b>Comparison Plot...</b>
@@ -121,21 +98,11 @@ This table shows all of the menus along with their menu items and functionalitie
 - <b>Create PDF Booklet...</b>
     - Allows users to view, merge, or create a PDF file for the selected postscript file(s).
 
-</td>
-</tr>
-<tr>
-<td><b>Help</b> ![trick_dp_help_menu](users_guide/images/data_products/trick_dp_help_menu.jpg)</td>
-<td>
+![trick_dp_help_menu](users_guide/images/data_products/trick_dp_help_menu.jpg)
 - <b>Help Contents</b>
     - Brings up on-line help.
 - <b>About...</b>
     - Shows the information about this application.
-</td>
-</tr>
-</table>
-</center>
-<br>
-<br>
 
 ##### Toolbar
 
