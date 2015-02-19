@@ -4,7 +4,7 @@
 
 4 Building a Simulation  
 4.1 [Model Source Code](Model-Source-Code)  
-4.2 Trick Environment  
+4.2 [Environment Variables](Environment-Variables)  
 4.3 Simulation Definition File (S_define)  
 4.4 Making the Simulation
 
