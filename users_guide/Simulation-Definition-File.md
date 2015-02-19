@@ -272,7 +272,7 @@ requires a job class.
 <tr bgcolor="ccffff"><td colspan="2" align="center">BEGIN INTEGRATION LOOP</td></tr>
 <tr><td bgcolor="#ccffff">derivative</td><td>Equations of motion (EOM) derivative function.</td></tr>
 <tr><td bgcolor="#ccffff">integration</td><td>Equations of motion state integration function.</td></tr>
-<tr bgcolor="ccffff"><td colspan="2" align="center">\<END INTEGRATION LOOP\></td></tr>
+<tr bgcolor="ccffff"><td colspan="2" align="center">END INTEGRATION LOOP</td></tr>
 <tr><td bgcolor="#ccffff">post_integration</td><td>Runs only once after the integration loop.</td></tr>
 <tr><td bgcolor="#ccffff">dynamic_event</td><td>Runs after the integration loop
     (after any post_integration jobs). Provides a continuous time dependent equation whose root
