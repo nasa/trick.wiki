@@ -42,7 +42,8 @@ This table shows all of the menus along with their menu items and functionalitie
 <table>
 <tr><th>Menu & Menu items</th><th>Functionality</th></tr>
 <tr>
-<td><b>Session</b> ![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)</td>
+<td><b>Session</b>
+![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)</td>
 <td>
 - <b>New...</b>
     - Starts a new session.
