@@ -12,15 +12,15 @@ This section gives various examples of viewing Trick logged data using @ref Tric
 
 ### Trick DP - Data Products Application
 
-The trick_dp (data products) is designed to make use of data product specification files (DP_ files). DP_ specification
-files are input files which tell data products how and what to display in plots and tables. If time is taken to create the DP_
+The trick_dp (data products) is designed to make use of data product specification files (DP files). DP specification
+files are input files which tell data products how and what to display in plots and tables. If time is taken to create the DP
 specification files, this tool shows its power in perusing large sets of data. The "Help" menu option on the GUI also gives
 detailed information on its use. To launch the program:
 
 - <b>UNIX Prompt></b> trick_dp&
 
 
-#### Trick DP GUI
+### Trick DP GUI
 
 ![trick_dp](users_guide/images/data_products/trick_dp.jpg)
 
@@ -32,11 +32,12 @@ as shown in the above image. The interface is explained with further details in 
 - Display areas
 
 
-##### Trick DP Menu bar
+#### Trick DP Menu bar
 
-###### Trick DP Session Menu
+##### Trick DP Session Menu
 
 ![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)
+
 - <b>New...</b>
     - Starts a new session.
 - <b>Open...</b>
@@ -52,20 +53,21 @@ as shown in the above image. The interface is explained with further details in 
 - <b>Exit</b>
     - Exits the GUI. If Show Exit Confirmation Prompt is checked, Confirm Exit dialog box would be displayed. Otherwise, exits immediately.
 
-###### Trick DP Simrun Menu
+##### Trick DP Simrun Menu
 
 ![trick_dp_simrun_menu](users_guide/images/data_products/trick_dp_simrun_menu.jpg)
+
 - <b>Import Sim Dir...</b>
-    - Imports a SIM_ dir that will be added to the @ref SimsRunsTreeArea "Sims/Runs Tree" area.
+    - Imports a SIM dir that will be added to the @ref SimsRunsTreeArea "Sims/Runs Tree" area.
 - <b>Add Run Dir...</b>
-    - Adds the selected RUN_ dir to the @ref RunSelectionsArea "Run Selections" area.
+    - Adds the selected RUN dir to the @ref RunSelectionsArea "Run Selections" area.
 <b>Data Product</b> ![trick_dp_dataproduct_menu](users_guide/images/data_products/trick_dp_dataproduct_menu.jpg)
 - <b>Add DP...</b>
-    - Adds the selected DP_ file to the "DP Selections" area.
+    - Adds the selected DP file to the "DP Selections" area.
 - <b>Edit DP...</b>
-    - Edits the selected DP_ file by opening up the @ref TrickQP "Quickplot Application".
+    - Edits the selected DP file by opening up the @ref TrickQP "Quickplot Application".
 - <b>Filter...</b>
-    - Filters the displayed "DP Tree" so that is shows only DP_ files that contain the specified characters.
+    - Filters the displayed "DP Tree" so that is shows only DP files that contain the specified characters.
 
 ![trick_dp_settings_menu](users_guide/images/data_products/trick_dp_settings_menu.jpg)
 - <b>Device</b>
@@ -78,9 +80,10 @@ as shown in the above image. The interface is explained with further details in 
         - Fermi
         - Gnuplot
 
-###### Trick DP Actions Menu
+##### Trick DP Actions Menu
 
 ![trick_dp_actions_menu](users_guide/images/data_products/trick_dp_actions_menu.jpg)
+
 - <b>Single Plot...</b>
     - Displays the data products independently for all data sets specified.
 - <b>Comparison Plot...</b>
@@ -104,49 +107,51 @@ as shown in the above image. The interface is explained with further details in 
 - <b>Create PDF Booklet...</b>
     - Allows users to view, merge, or create a PDF file for the selected postscript file(s).
 
-###### Trick DP Help Menu
+##### Trick DP Help Menu
 
 ![trick_dp_help_menu](users_guide/images/data_products/trick_dp_help_menu.jpg)
+
 - <b>Help Contents</b>
     - Brings up on-line help.
 - <b>About...</b>
     - Shows the information about this application.
 
-##### Toolbar
+#### Toolbar
 
 ![trick_dp_toolbar](users_guide/images/data_products/trick_dp_toolbar.jpg)
+
 These icon buttons eables easier access to those commonly used functions. The functionality of each button is the same as
 the menu item that shares the same icon. A tooltip of the button will be displayed if moving the mouse pointer over any
 of these buttons.
 
-##### Display areas
+#### Display areas
 
 There are 5 display areas that are @ref SimsRunsTreeArea "Sims/Runs Tree" (upper left), @ref DPTreeArea "DP Tree" (upper right),
 @ref RunSelectionsArea "Run Selections" (middle left), @ref DPSelectionsArea "DP Selections" (middle right) and the bottom is
 a message display area.
 
-Please note that all sim directories start with <b>SIM_</b>, all run directories starts with <b>RUN_</b> or <b>MONTE_RUN_</b>, and
-all data product files start with <b>DP_</b> and are placed in <b>DP_Product</b> directory within a <b>SIM_</b> directory.
-<br>
-<br>
+Please note that all sim directories start with <b>SIM</b>, all run directories starts with <b>RUN</b> or <b>MONTE_RUN</b>, and
+all data product files start with <b>DP</b> and are placed in <b>DP_Product</b> directory within a <b>SIM</b> directory.
 
-###### Sims/Runs Tree
+##### Sims/Runs Tree
 
-Launching trick_dp in a directory that contains SIM_ directories will cause those SIM_ directories to be displayed
-in this area as shown below. If no SIM_ directories exist in the launch directory, trick_dp will display SIMs from
+Launching trick_dp in a directory that contains SIM directories will cause those SIM directories to be displayed
+in this area as shown below. If no SIM directories exist in the launch directory, trick_dp will display SIMs from
 $TRICK_USER_HOME by default. If $TRICK_USER_HOME is not defined, SIMs from $HOME will be displayed. If this is not
 the first time to run trick_dp on this machine, all previously imported SIMs will be displayed also.
 
-SIMs initially appear unexpanded in the @ref SimsRunsTreeArea "Sims/Runs Tree". Double clicking a SIM_ node or
-single clicking the node icon on the left will show runs contained in that SIM_. Runs in black contain data and
+SIMs initially appear unexpanded in the @ref SimsRunsTreeArea "Sims/Runs Tree". Double clicking a SIM node or
+single clicking the node icon on the left will show runs contained in that SIM. Runs in black contain data and
 in grey contain no data.
 
-<center><b>Trick DP - Sims/Runs Tree</b></center>
+<b>Trick DP - Sims/Runs Tree</b>
+
 ![trick_dp_simrun_area](users_guide/images/data_products/trick_dp_simrun_area.jpg)
 
-###### Sims/Runs Tree Popup Menus
+##### Sims/Runs Tree Popup Menus
 
 ![trick_dp_simrun_popup1](users_guide/images/data_products/trick_dp_simrun_popup1.jpg)</td>
+
 - <b>Refresh</b>
     - Refreshes the highlighted directory.
 - <b>Opentree</b>
@@ -156,14 +161,15 @@ in grey contain no data.
 - <b>Remove</b>
     - Removes the highlighted directory from the tree. It does not physically remove the directory from your file system.
 
-###### Sims/Runs Tree Popup Menus
+##### Sims/Runs Tree Popup Menus
 
 ![trick_dp_simrun_popup2](users_guide/images/data_products/trick_dp_simrun_popup2.jpg)
+
 - <b>Add run(s)</b>
-    - Adds all RUN_ directories that contains data in all highlighted SIM_ directories to the @ref RunSelectionsArea "Run Selections" area.
+    - Adds all RUN directories that contains data in all highlighted SIM directories to the "Run Selections" area.
 - <b>Read DP List</b>
-    - Adds all DP_ files in that SIM_ directory to the @ref DPTreeArea "DP Tree" area if any of RUN_ directories in that
-      SIM_ directory contains data.
+    - Adds all DP files in that SIM directory to the @ref DPTreeArea "DP Tree" area if any of RUN directories in that
+      SIM directory contains data.
 - <b>Refresh</b>
     - Refreshes the highlighted directory.
 - <b>Opentree</b>
@@ -174,156 +180,123 @@ in grey contain no data.
     - Removes the selected directory from the tree. It does not physically remove the directory from your file system.
 
 ###### Sims/Runs Tree Popup Menus
+
 ![trick_dp_simrun_popup3](users_guide/images/data_products/trick_dp_simrun_popup3.jpg)
-- @anchor RunAddRuns <b>Add run(s)</b>
-    - Adds all highlighted RUN_ directories that contains data to the @ref RunSelectionsArea "Run Selections" area.
+
+- <b>Add run(s)</b>
+    - Adds all highlighted RUN directories that contains data to the "Run Selections" area.
 - <b>Quickplot...</b>
     - Launches the @ref TrickQP "Quickplot" application.
 - <b>Run Sim</b>
-    - Runs the sim from each sim directory using the input.py from the corresponding highlighted RUN_ directory.
+    - Runs the sim from each sim directory using the input.py from the corresponding highlighted RUN directory.
 
 ###### DP Tree
 
-DP_ files in DP_Product of SIM_ directories are displayed here in a tree structure. Double clicking a SIM_ node
-or single clicking the node icon on the left of a SIM_ node from the @ref SimsRunsTreeArea "Sims/Runs Tree" will make all DP_ files
-displayed here automatically. You also can add all DP_ files in a desired SIM_ directory by right clicking it
+DP files in DP_Product of SIM directories are displayed here in a tree structure. Double clicking a SIM node
+or single clicking the node icon on the left of a SIM node from the @ref SimsRunsTreeArea "Sims/Runs Tree" will make all DP files
+displayed here automatically. You also can add all DP files in a desired SIM directory by right clicking it
 from @ref SimsRunsTreeArea "Sims/Runs Tree" and selecting @ref ReadDPList "Read DP List" from the popup menu list.
 
-<center><b>Trick DP - DP Tree</b></center>
+<b>Trick DP - DP Tree</b>
+
 ![trick_dp_dptree_area](users_guide/images/data_products/trick_dp_dptree_area.jpg)
 
 ###### DP Tree Popup Menus
+
 Right clicking on a tree node at any level from the @ref DPTreeArea "DP Tree" as shown above causes a corresponding popup menu displayed.
 
-<center>
-<b>Trick DP - DP Tree Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>![trick_dp_tree_popup1](users_guide/images/data_products/trick_dp_tree_popup1.jpg)</td>
-<td>
+###### DP Tree Popup Menus
+
+![trick_dp_tree_popup1](users_guide/images/data_products/trick_dp_tree_popup1.jpg)
+
 - <b>Add DPs</b>
-    - Adds all DP_ files in the highlighted directories to the @ref DPSelectionsArea "DP Selections".
+    - Adds all DP files in the highlighted directories to the @ref DPSelectionsArea "DP Selections".
 - <b>Refresh</b>
     - Refreshes all highlighted directories.
 - <b>Remove</b>
     - Removes the highlighted directory from the tree. It does not physically remove the directory from your file system.
-</td>
-</tr>
 
-<tr>
-<td>![trick_dp_tree_popup2](users_guide/images/data_products/trick_dp_tree_popup2.jpg)</td>
-<td>
+###### DP Tree Popup Menus
+
+![trick_dp_tree_popup2](users_guide/images/data_products/trick_dp_tree_popup2.jpg)
+
 - <b>Add DPs</b>
-    - Adds all DP_ files in the highlighted directories to the @ref DPSelectionsArea "DP Selections".
+    - Adds all DP files in the highlighted directories to the @ref DPSelectionsArea "DP Selections".
 - <b>Refresh</b>
     - Refreshes all highlighted directories.
 - <b>Remove</b>
     - Removes the highlighted directory from the tree. It does not physically remove the directory from your file system.
-</td>
-</tr>
 
-<tr>
-<td>![trick_dp_tree_popup3](users_guide/images/data_products/trick_dp_tree_popup3.jpg)</td>
-<td>
+###### DP Tree Popup Menus
+
+![trick_dp_tree_popup3](users_guide/images/data_products/trick_dp_tree_popup3.jpg)
+
 - <b>Add DPs</b>
-    - Adds all DP_ files in the highlighted directories to the @ref DPSelectionsArea "DP Selections".
+    - Adds all DP files in the highlighted directories to the "DP Selections".
 - <b>Refresh</b>
     - Refreshes all highlighted directories.
-</td>
-</tr>
 
-<tr>
-<td>![trick_dp_tree_popup4](users_guide/images/data_products/trick_dp_tree_popup4.jpg)</td>
-<td>
+###### DP Tree Popup Menus
+
+![trick_dp_tree_popup4](users_guide/images/data_products/trick_dp_tree_popup4.jpg)
+
 - <b>Add DPs</b>
-    - Adds all highlighted DP_ files to the @ref DPSelectionsArea "DP Selections".
+    - Adds all highlighted DP files to the @ref DPSelectionsArea "DP Selections".
 - <b>Edit DP...</b>
-    - Opens the selected DP_ file with @ref TrickQP "Quickplot" application for editing.
-</td>
-</tr>
-</table>
-</center>
-
+    - Opens the selected DP file with @ref TrickQP "Quickplot" application for editing.
 
 ###### Run Selections
 
-All selected RUN_ directories for retriving data from for plotting are listed here. You can select a RUN_ or RUN_(s) by:
-- Double clicking a RUN_ directory in black from @ref SimsRunsTreeArea "Sims/Runs Tree"
-- Right clicking on highlighted RUN_ directories and selecting @ref RunAddRuns "Add Runs"
-- Right clicking on highlighted SIM_ directories and selecting @ref SimAddRuns "Add Runs"
-<center><b>Trick DP - Run Selections</b></center>
+All selected RUN directories for retriving data from for plotting are listed here. You can select a RUN or RUN(s) by:
+- Double clicking a RUN directory in black from @ref SimsRunsTreeArea "Sims/Runs Tree"
+- Right clicking on highlighted RUN directories and selecting @ref RunAddRuns "Add Runs"
+- Right clicking on highlighted SIM directories and selecting @ref SimAddRuns "Add Runs"
+<b>Trick DP - Run Selections</b>
+
 ![trick_dp_runselections_area](users_guide/images/data_products/trick_dp_runselections_area.jpg)
 
 ###### Run Selections Popup Menus
-Right clicking on a RUN_ from the list brings up a popup menu.
-<br>
 
-<center>
-<b>Trick DP - Run Selections Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>![trick_dp_selections_popup1](users_guide/images/data_products/trick_dp_selections_popup1.jpg)</td>
-<td>
+Right clicking on a RUN from the list brings up a popup menu.
+
+![trick_dp_selections_popup1](users_guide/images/data_products/trick_dp_selections_popup1.jpg)</td>
+
 - <b>Remove</b>
-    - Removes all of highlighted RUN_ from the list.
+    - Removes all of highlighted RUN from the list.
 - <b>Remove All</b>
-    - Removes all RUN_ directories from the list.
+    - Removes all RUN directories from the list.
 - <b>Quickplot...</b>
-    - Launches @ref TrickQP "Quickplot" application for the selected RUN_(s).
+    - Launches @ref TrickQP "Quickplot" application for the selected RUN(s).
 - <b>Configure Time Name...</b>
-    - Brings up the following input dialog to let users to configure the RUN_'s time name.
-    - By default, RUN_'s time name is @c sys.exec.out.time
-    ![trick_run_selections_input_timename](users_guide/images/data_products/trick_run_selections_input_timename.jpg)
-    @image html images/data_products/trick_run_selections_input_timename.jpg
-    @image rtf images/data_products/trick_run_selections_input_timename.jpg
-</td>
-</tr>
+    - Brings up the following input dialog to let users to configure the RUN's time name.
+    - By default, RUN's time name is sys.exec.out.time
 
-</table>
-</center>
+![trick_run_selections_input_timename](users_guide/images/data_products/trick_run_selections_input_timename.jpg)
 
 ###### DP Selections
 
-All selected DP_ files that tell data products how and what to display in plots and tables are listed here.
-<center><b>Trick DP - DP Selections</b></center>
+All selected DP files that tell data products how and what to display in plots and tables are listed here.
+<b>Trick DP - DP Selections</b>
 ![trick_dp_dpselections_area](users_guide/images/data_products/trick_dp_dpselections_area.jpg)
-<br>
-<br>
 
 ###### DP Selections Popup Menus
 
-Right clicking on a DP_ file from the list brings up a popup menu.
-<br>
+Right clicking on a DP file from the list brings up a popup menu.
 
-<center>
-<b>Trick DP - DP Selections Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>![trick_dp_selections_popup1](users_guide/images/data_products/trick_dp_selections_popup1.jpg)</td>
-<td>
+![trick_dp_selections_popup1](users_guide/images/data_products/trick_dp_selections_popup1.jpg)
+
 - <b>Edit DP...</b>
-    - Opens the selected DP_ file with @ref TrickQP "Quickplot" application for editing.
+    - Opens the selected DP file with @ref TrickQP "Quickplot" application for editing.
 - <b>Remove</b>
-    - Removes all of highlighted DP_ files from the list.
+    - Removes all of highlighted DP files from the list.
 - <b>Remove All</b>
-    - Removes all DP_ files from the list.
-</td>
-</tr>
-
-</table>
-</center>
-
+    - Removes all DP files from the list.
 
 ###### Message Display
 
 This display redirects all screen printout to here to let users know what it is been doing or what has gone wrong.
-<center><b>Trick DP - Message Display</b></center>
+<b>Trick DP - Message Display</b>
 ![trick_dp_msg_area](users_guide/images/data_products/trick_dp_msg_area.jpg)
-<br>
-<br>
 
 ### Trick QP - Quickplot Application
 
@@ -331,19 +304,21 @@ The trick_qp is designed for a quick peek at data in a particular RUN. It is als
 files that the trick_dp uses. Quickplot usage can be abused. It is best to take time to make a DP specification file using
 Quickplot, then use the trick_dp for plotting. To launch the quickplot program:
 
-- <b>UNIX Prompt></b> trick_dp&
+```
+<b>UNIX Prompt></b> trick_dp
+```
 
-Select a RUN_ directory (or multiple RUN_ directories if comparing data sets).
+Select a RUN directory (or multiple RUN directories if comparing data sets).
 Click the blue lightning bolt icon to launch Quickplot.
 
 OR
 
-- <b>UNIX Prompt></b> trick_qp RUN_<name> &
-
+```
+<b>UNIX Prompt></b> trick_qp RUN<name> &
+```
 
 #### Trick QP GUI
 
-<center><b>Trick QP</b></center>
 ![trick_qp](users_guide/images/data_products/trick_qp.jpg)
 
 Similar to Trick DP, the graphical user interface of Trick QP also contains the menu bar, toolbar and five display areas
@@ -353,42 +328,35 @@ as shown in the above image. The interface is explained with further details in 
 - @ref QPToolbar "6.4.2.1.2 Toolbar"
 - @ref QPDisplayAreas "6.4.2.1.3 Display areas"
 
-
-@anchor QPMenuBar
 ##### Menu bar
 
 This table shows all of the menus along with their menu items and functionalities related to the @ref TrickQP "Trick QP" menu bar:
 
-<center>
-<b>Trick QP - Menus</b>
-<table>
-<tr><th>Menu & Menu items</th><th>Functionality</th></tr>
-<tr>
-<td><b>File</b> @image html images/data_products/trick_qp_file_menu.jpg
-@image rtf images/data_products/trick_qp_file_menu.jpg</td>
-<td>
+##### Trick QP File Menu
+
+![trick_qp_file_menu](users_guide/images/data_products/trick_qp_file_menu.jpg)
+
 - <b>New DP...</b>
-    - Starts a new DP_ file.
+    - Starts a new DP file.
 - <b>Open DP...</b>
-    - Brings up the Open File dialog box to let the user to open a DP_ file.
+    - Brings up the Open File dialog box to let the user to open a DP file.
 - <b>Refresh...</b>
     - Refreshes all variables in "Vars" area.
 - <b>Save...</b>
-    - Saves to the currently opened DP_ file if available, otherwise, users can sepecify a file to save to.
+    - Saves to the currently opened DP file if available, otherwise, users can sepecify a file to save to.
 - <b>Save As...</b>
-    - Brings up the Save File dialog box to let the use to save to a specified DP_ file.
+    - Brings up the Save File dialog box to let the use to save to a specified DP file.
 - <b>Look and Feel</b>
     - Changes the Look and Feel for the GUI.
 - <b>Show Exit Confirmation Prompt</b>
     - Toggles whether to show the Confirm Exit dialog box before exiting the GUI.
 - <b>Exit</b>
     - Exits the GUI. If Show Exit Confirmation Prompt is checked, Confirm Exit dialog box would be displayed. Otherwise, exits immediately.
-</td>
-</tr>
-<tr>
-<td><b>Vars</b> @image html images/data_products/trick_qp_vars_menu.jpg
-@image rtf images/data_products/trick_qp_vars_menu.jpg</td>
-<td>
+
+##### Trick QP Vars Menu
+
+![trick_qp_vars_menu](users_guide/images/data_products/trick_qp_vars_menu.jpg)
+
 - <b>Add Var</b>
     - Adds the @ref VarsArea "Vars" highlighted variables to @ref DPContentArea "DP Content" on the right.
         - If nothing is highlighted or if "Plots" is highlighted:
@@ -405,22 +373,20 @@ This table shows all of the menus along with their menu items and functionalitie
     - Collaps the @ref VarsArea "Vars" highlighted variables.
 - <b>Change Units...</b>
     - Prompts for changing highlighted variables (first one if multiple variables selected) units.
-</td>
-</tr>
-<tr>
-<td><b>Runs</b> @image html images/data_products/trick_qp_runs_menu.jpg
-@image rtf images/data_products/trick_qp_runs_menu.jpg</td>
-<td>
+
+##### Trick QP Runs Menu
+
+![trick_qp_runs_menu](users_guide/images/data_products/trick_qp_runs_menu.jpg)
+
 - <b>Add Run...</b>
-    - Adds the highlighted RUN_ directory to "Runs" area.
+    - Adds the highlighted RUN directory to "Runs" area.
 - <b>Remove Run</b>
-    - Removes all highlighted RUN_ directories from "Runs" area.
-</td>
-</tr>
-<tr>
-<td><b>Plots</b> @image html images/data_products/trick_qp_plots_menu.jpg
-@image rtf images/data_products/trick_qp_plots_menu.jpg</td>
-<td>
+    - Removes all highlighted RUN directories from "Runs" area.
+
+##### Trick QP Plots Menu
+
+![trick_qp_plots_menu](users_guide/images/data_products/trick_qp_plots_menu.jpg)
+
 - <b>New Page</b>
     - Adds an empty new page.
 - <b>Remove All Pages</b>
@@ -431,24 +397,22 @@ This table shows all of the menus along with their menu items and functionalitie
     - Adds a new empty curve to the currently selected plot.
 - <b>New Varcase</b>
     - Adds a new varcase to the currently selected curve.
-</td>
-</tr>
-<tr>
-<td><b>Tables</b> @image html images/data_products/trick_qp_tables_menu.jpg
-@image rtf images/data_products/trick_qp_tables_menu.jpg</td>
-<td>
+
+##### Trick QP Tables Menu
+
+![trick_qp_tables_menu](users_guide/images/data_products/trick_qp_tables_menu.jpg)
+
 - <b>New Table</b>
     - Adds a new empty table.
 - <b>Remove All Tables</b>
     - Removes all tables.
 - <b>New Column</b>
     - Adds a new empty column to the currently selected table.
-</td>
-</tr>
-<tr>
-<td><b>Programs</b> @image html images/data_products/trick_qp_programs_menu.jpg
-@image rtf images/data_products/trick_qp_programs_menu.jpg</td>
-<td>
+
+##### Trick QP Programs Menu
+
+![trick_qp_programs_menu](users_guide/images/data_products/trick_qp_programs_menu.jpg)
+
 - <b>New Program</b>
     - Adds a new empty program.
     - See @ref DPExternalPrograms "External Programs" for more details about a program.
@@ -456,20 +420,18 @@ This table shows all of the menus along with their menu items and functionalitie
     - Removes all programs.
 - <b>New Output...</b>
     - Adds a new output for the currently selected program.
-</td>
-</tr>
-<tr>
-<td><b>Settings</b> @image html images/data_products/trick_qp_settings_menu.jpg
-@image rtf images/data_products/trick_qp_settings_menu.jpg</td>
-<td>
+
+##### Trick QP Programs Menu
+
+![trick_qp_settings_menu](users_guide/images/data_products/trick_qp_settings_menu.jpg)
+
 - <b>Plot Utility</b>
     - Selects either Fermi or Gnuplot for plotting.
-</td>
-</tr>
-<tr>
-<td><b>Actions</b> @image html images/data_products/trick_qp_actions_menu.jpg
-@image rtf images/data_products/trick_qp_actions_menu.jpg</td>
-<td>
+
+##### Trick QP Programs Menu
+
+![trick_qp_actions_menu](users_guide/images/data_products/trick_qp_actions_menu.jpg)
+
 - <b>Single Plot...</b>
     - Displays the data products independently for all data sets specified.
 - <b>Comparison Plot...</b>
@@ -482,32 +444,25 @@ This table shows all of the menus along with their menu items and functionalitie
     - Displays selected variable data in a table.
 - <b>Table Error...</b>
     - TBD.
-</td>
-</tr>
-<tr>
-<td><b>Help</b> @image html images/data_products/trick_qp_help_menu.jpg
-@image rtf images/data_products/trick_qp_help_menu.jpg</td>
-<td>
+
+##### Trick QP Programs Menu
+
+![trick_qp_help_menu](users_guide/images/data_products/trick_qp_help_menu.jpg)
+
 - <b>Help Contents</b>
     - Brings up on-line help.
 - <b>About...</b>
     - Shows the information about this application.
-</td>
-</tr>
-</table>
-</center>
 
-
-@anchor QPToolbar
 ##### Toolbar
-@image html images/data_products/trick_qp_toolbar.jpg
-@image rtf images/data_products/trick_qp_toolbar.jpg
+
+![trick_qp_toolbar](users_guide/images/data_products/trick_qp_toolbar.jpg)
+
 These icon buttons eables easier access to those commonly used functions. The functionality of each button is the same as
 the menu item that shares the same icon. A tooltip of the button will be displayed if moving the mouse pointer over any
 of these buttons.
 
 
-@anchor QPDisplayAreas
 ##### Display areas
 
 There are 5 display areas that are @ref VarsArea "Vars" (upper left), @ref DPContentArea "DP Content" (upper right),
@@ -515,28 +470,20 @@ There are 5 display areas that are @ref VarsArea "Vars" (upper left), @ref DPCon
 a message display area.
 
 
-@anchor VarsArea
-###### Vars
-All variables that are found in Trick log data files from the selected RUN_ directories are listed here. If variables shown in red, means that they
-do not exist in every RUN_ directory.
+##### Vars
 
-<center><b>Trick QP - Vars</b></center>
-@image html images/data_products/trick_qp_vars_area.jpg
-@image rtf images/data_products/trick_qp_vars_area.jpg
+All variables that are found in Trick log data files from the selected RUN directories are listed here. If variables shown in red, means that they do not exist in every RUN directory.
 
-@section LEVEL7 Vars Popup Menus
-Right clicking on a variable from the @ref VarsArea "Vars" as shown above causes a corresponding popup menu displayed. This menu is actually
-the same as Vars menu.
-<br>
+<b>Trick QP - Vars</b>
+![trick_qp_vars_area](users_guide/images/data_products/trick_vars_area.jpg)
 
-<center>
-<b>Trick QP - Vars Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>@image html images/data_products/trick_qp_vars_popup1.jpg
-@image rtf images/data_products/trick_qp_vars_popup1.jpg</td>
-<td>
+##### Vars Popup Menus
+
+Right clicking on a variable from the @ref VarsArea "Vars" as shown above causes a corresponding popup menu displayed. This menu is actually the same as Vars menu.
+
+##### Vars Popup Menus
+
+![trick_qp_vars_popup1](users_guide/images/data_products/trick_vars_popup1.jpg)
 - <b>Add Var</b>
     - Adds the @ref VarsArea "Vars" highlighted variables to @ref DPContentArea "DP Content" on the right.
         - If nothing is highlighted or if "Plots" is highlighted:
@@ -553,67 +500,50 @@ the same as Vars menu.
     - Collaps the @ref VarsArea "Vars" highlighted variables.
 - <b>Change Units...</b>
     - Prompts for changing highlighted variables (first one if multiple variables selected) units.
-</td>
-</tr>
 
-</table>
-</center>
-
-
-@anchor DPContentArea
 ###### DP Content
-DP Content area presents the content of a DP_ file graphically.
 
-<center><b>Trick QP - DP Content</b></center>
-@image html images/data_products/trick_qp_dpcontent_area.jpg
-@image rtf images/data_products/trick_qp_dpcontent_area.jpg
-<br>
+DP Content area presents the content of a DP file graphically.
 
-@section LEVEL7 DP Content Popup Menus
+<b>Trick QP - DP Content</b>
+
+![trick_qp_dpcontent_area](users_guide/images/data_products/trick_qp_dpcontent_area.jpg)
+
+###### DP Content Popup Menus
+
 Right clicking on a tree node at any level from the @ref DPContentArea "DP Content" as shown above causes a corresponding popup menu displayed.
 
+###### DP Content Popup Menus
 
-<center>
-<b>Trick QP - DP Content Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup1.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup1.jpg</td>
-<td>
+![trick_qp_dpcontent_popup1](users_guide/images/data_products/trick_qp_dpcontent_popup1.jpg)
+
 - <b>New Page</b>
     - Creates a new page node.
 - <b>Remove All Pages</b>
     - Removes all pages.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup2.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup2.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup2](users_guide/images/data_products/trick_qp_dpcontent_popup2.jpg)
+
 - <b>New Plot</b>
     - Creates a new plot node for the page.
 - <b>Remove</b>
     - Removes this page.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup3.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup3.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup3](users_guide/images/data_products/trick_qp_dpcontent_popup3.jpg)
+
 - <b>New Curve</b>
     - Creates a new curve node for the plot.
 - <b>Remove</b>
     - Removes this plot.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup4.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup4.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup4](users_guide/images/data_products/trick_qp_dpcontent_popup4.jpg)
+
 - <b>Add Var</b>
     - Adds the highlighted variable from @ref VarsArea "Vars" to this curve.
         - If more than one variables are highlighted, error window will be shown.
@@ -625,26 +555,22 @@ Right clicking on a tree node at any level from the @ref DPContentArea "DP Conte
 - <b>New Varcase</b>
     - Adds a new varcase node.
         - If there are already variables added for this curve, new varcase node can not be added.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup5.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup5.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup5](users_guide/images/data_products/trick_qp_dpcontent_popup5.jpg)
+
 - <b>Remove</b>
     - Removes this variable.
         - X variable can not be removed.
         - X variable can be replaced.
         - Y variable can be removed.
         - Y variable can not be replaced. You need to simply remove the Y variable, and then add a new variable.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup6.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup6.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup6](users_guide/images/data_products/trick_qp_dpcontent_popup6.jpg)
+
 - <b>Add Var</b>
     - Adds the highlighted variable from @ref VarsArea "Vars" to the varcase.
         - If more than one variables are highlighted, error window will be shown.
@@ -657,93 +583,75 @@ Right clicking on a tree node at any level from the @ref DPContentArea "DP Conte
         - X variable can be replaced.
         - Y variable can be removed.
         - Y variable can not be replaced. You need to simply remove the Y variable, and then add a new variable.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup7.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup7.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup7](users_guide/images/data_products/trick_qp_dpcontent_popup7.jpg)
+
 - <b>New Table</b>
     - Creates a new table without any columns.
 - <b>Remove All Tables</b>
     - Removes all tables.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup8.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup8.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup8](users_guide/images/data_products/trick_qp_dpcontent_popup8.jpg)
+
 - <b>Add Var</b>
     - Adds highlighted variables from @ref VarsArea "Vars" to this table. Each variable represents a column.
 - <b>Remove</b>
     - Removes this table.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup9.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup9.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup9](users_guide/images/data_products/trick_qp_dpcontent_popup9.jpg)
+
 - <b>Remove</b>
     - Removes this column.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup10.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup10.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup10](users_guide/images/data_products/trick_qp_dpcontent_popup10.jpg)
+
 - <b>Remove</b>
     - Removes the this hightlighted variable.
     - Also removes the column which it belongs to as each column has only on variable associated with it.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup11.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup11.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup11](users_guide/images/data_products/trick_qp_dpcontent_popup11.jpg)
+
 - <b>New Program</b>
     - Adds a new PROGRAM.
     - See @ref DPExternalPrograms "External Programs" for more details about a program.
 - <b>Remove All Programs</b>
     - Removes all programs. Currently only one program is supported.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup12.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup12.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup12](users_guide/images/data_products/trick_qp_dpcontent_popup12.jpg)
+
 - <b>Remove</b>
     - Removes the program.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup13.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup13.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup13](users_guide/images/data_products/trick_qp_dpcontent_popup13.jpg)
+
 - <b>Add Var</b>
     - Adds highlighted variables from @ref VarsArea "Vars" to Input.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup14.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup14.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup14](users_guide/images/data_products/trick_qp_dpcontent_popup14.jpg)
+
 - <b>Remove</b>
     - Removes the highlighted variable.
-</td>
-</tr>
 
-<tr>
-<td>@image html images/data_products/trick_qp_dpcontent_popup15.jpg
-@image rtf images/data_products/trick_qp_dpcontent_popup15.jpg</td>
-<td>
+###### DP Content Popup Menus
+
+![trick_qp_dpcontent_popup15](users_guide/images/data_products/trick_qp_dpcontent_popup15.jpg)
+
 - <b>New Output</b>
     - Brings up a window for users to enter the output name for the program.
     @image html images/data_products/trick_qp_dpcontent_popup16.jpg
@@ -751,84 +659,61 @@ Right clicking on a tree node at any level from the @ref DPContentArea "DP Conte
     - Accepts the entered name by clicking Ok and the output name will be added to @ref VarsArea "Vars" in red such as "out" as shown .
     @image html images/data_products/trick_qp_dpcontent_popup17.jpg
     @image rtf images/data_products/trick_qp_dpcontent_popup17.jpg
-</td>
-</tr>
 
-</table>
-</center>
+##### Trick QP Run Selections
+All selected RUN directories for retriving data from for plotting are listed here.
+
+![trick_qp_runs_area](users_guide/images/data_products/trick_qp_runs_area.jpg)
 
 
-@anchor QPRunsArea
-###### Runs
-All selected RUN_ directories for retriving data from for plotting are listed here.
-<center><b>Trick QP - Run Selections</b></center>
-@image html images/data_products/trick_qp_runs_area.jpg
-@image rtf images/data_products/trick_qp_runs_area.jpg
-<br>
-<br>
+###### Runs Popup Menus
 
-@section LEVEL7 Runs Popup Menus
-Right clicking on a RUN_ from the list brings up a corresponding popup menu.
+Right clicking on a RUN from the list brings up a corresponding popup menu.
 
-<center>
-<b>Trick QP - Runs Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>@image html images/data_products/trick_qp_runs_popup1.jpg
-@image rtf images/data_products/trick_qp_runs_popup1.jpg</td>
-<td>
+![trick_qp_runs_popup1](users_guide/images/data_products/trick_qp_runs_popup1.jpg)
+
 - <b>Remove</b>
-    - Removes all of highlighted RUN_ from the list.
+    - Removes all of highlighted RUN from the list.
 - <b>Configure Time Name...</b>
-    - Brings up the following input dialog to let users to configure the RUN_'s time name.
-    - By default, RUN_'s time name is @c sys.exec.out.time
+    - Brings up the following input dialog to let users to configure the RUN's time name.
+    - By default, RUN's time name is @c sys.exec.out.time
     @image html images/data_products/trick_run_selections_input_timename.jpg
     @image rtf images/data_products/trick_run_selections_input_timename.jpg
-</td>
-</tr>
 
-</table>
-</center>
-
-
-@anchor PropertyNotebookArea
 ###### Property Notebook
+
 All editable data entries for the selected node from @ref DPContentArea "DP Content" are displayed here.
 You are required to click <b>Apply Change</b> button to save all the changes made.
 Otherwise, all changes will be lost if browsing a different node and come back to it.
-<center><b>Trick QP - Property Notebeook</b></center>
-@image html images/data_products/trick_qp_notebook_area.jpg
-@image rtf images/data_products/trick_qp_notebook_area.jpg
+<b>Trick QP - Property Notebeook</b>
 
-@anchor MessageArea
+![trick_qp_notebook_area](users_guide/images/data_products/trick_qp_notebook_area.jpg)
+
 ###### Message Display
+
 This display redirects all screen printout to here to let users know what it is been doing or what has gone wrong.
-<center><b>Trick QP - Message Display</b></center>
-@image html images/data_products/trick_qp_msg_area.jpg
-@image rtf images/data_products/trick_qp_msg_area.jpg
-<br>
-<br>
+<b>Trick QP - Message Display</b>
 
-@see @ref TrickDP "Trick DP"
+![trick_qp_msg_area](users_guide/images/data_products/trick_qp_msg_area.jpg)
 
-
-@anchor ViewingData
 ### Viewing Data
+
 In this section, <b>SIM_cannon_analytic</b> that comes with Trick distribution and is located at $TRICK_HOME/trick_sims will be used.
 Assuming you already have had corresponding data recorded by executing the related sim. The data from a single run will be viewed
 using @ref TrickDP "Trick DP" together with @ref TrickQP "Trick QP". When plotting, single plotting is used. Please see Trick Tutorial
 for more examples that also have comparison or error plotting with multiple runs. You certainly can perform similar exercises using your own sim.
 
-
-@anchor TrickQPPlotting
 #### Plotting With Trick DP & Trick QP
 
 Begin by launching @ref TrickDP "Trick DP".
-- <b>UNIX Prompt></b> cd <path_to_sim_cannon_analytic>/SIM_cannon_analytic
-- <b>UNIX Prompt></b> trick_dp &
+
+```
+<b>UNIX Prompt></b> cd <path_to_sim_cannon_analytic>/SIM_cannon_analytic
+<b>UNIX Prompt></b> trick_dp &
+```
 
 ##### Plotting Time -vs- Postion
+
 1. Double click the pathname containing your sim directory if it is not expanded yet (or single click the symbol next to the name)
 1. Double click the @c SIM_cannon_analytic name in the @ref SimsRunsTreeArea "Sims/Runs Tree". This will reveal the @c RUN_test directory.
 1. Double click the @c RUN_test name or right click the @c RUN_test followed by selecting "Add run(s)".
@@ -852,10 +737,13 @@ Begin by launching @ref TrickDP "Trick DP".
    If click the plain white sheet icon located on the toolbar, a single window with two plots side by side should pop up:
     - "Apply Change" needs to be selected to save the changes made to the @ref PropertyNotebookArea "Proptery Notebook".
 
+![plot1](users_guide/images/data_products/plot1.jpg)
+
 @image html images/data_products/plot1.jpg
 @image rtf images/data_products/plot1.jpg
 
 ##### Plotting XPosition -vs- YPosition
+
 Now, let's change the default X variable from @c sys.exec.out.time to a different variable.
 1. Assuming the @ref TrickQP "Trick QP" application is still up, click the "New" plot icon located on the far left of the toolbar.
    Click "Ok" when asked if you want to start over. This will clear the plots from the @ref DPContentArea "DP Content".
@@ -864,32 +752,30 @@ Now, let's change the default X variable from @c sys.exec.out.time to a differen
    You will be asked to confirm the replacement. Click "Ok".
     - Now, the X variable is @c dyn.cannon.pos[0] and the Y variable is @c dyn.cannon.pos[1].
 1. To see the plot, click the white sheet icon on the toolbar.
-@image html images/data_products/plot3.jpg
-@image rtf images/data_products/plot3.jpg
 
+![plot3](users_guide/images/data_products/plot3.jpg)
 
-@anchor CreatingDPProductFile
 #### Creating DP Product File
+
 The information needed for the plot created earlier can be saved off to a file using @ref TrickQP "Trick QP" and can be reused by both
 @ref TrickDP "Trick DP" and @ref TrickQP "Trick QP". This example shows how to save XPosition -vs- YPosition plotting stated earlier
 to a file named as @c DP_cannon_xy.
 1. With the @ref TrickQP "Trick QP" GUI still up and the x -vs- y position still chosen, click the dyn.cannon.pos[1]
 variable located in the pane on the right. The dyn.cannon.pos[1] variable should be highlighted in dark blue.
-The “Y Var" notebook page should be visible in the lower right pane.
+The "Y Var" notebook page should be visible in the lower right pane.
 1. In the "Y Var" notebook page, select "Symbol Style->Circle" from the drop-down menu.
 1. In the "Y Var" notebook page, select "Symbol Size->Tiny" from the drop-down menu.
-1. Click the “Apply Change” button (you may need to scroll up/down to see all the fields/button).
-1. Save this information by clicking the menu option "File->Save As". Click “New Folder”
+1. Click the "Apply Change" button (you may need to scroll up/down to see all the fields/button).
+1. Save this information by clicking the menu option "File->Save As". Click "New Folder"
 button to create the DP_Product folder if necessary.
 Choose the directory button SIM_cannon_analytic/DP_Product". Enter file name as "DP_cannon_xy".
     - A file called @c DP_cannon_xy.xml is saved as it is in XML format.
 1. Close the quick plot GUI, but keep trick_dp up and running.
 
+#### Plotting with only Trick DP using a DP file
 
-@anchor TrickDPPlotting
-#### Plotting with only Trick DP using a DP_ file
 Now that @c DP_cannon_xy has been saved, the data can be viewed with @ref TrickDP "Trick DP".
-1. Assuming the @ref TrickDP "Trick DP" is still up and running from the previous steps, Click “Session->Refresh...”
+1. Assuming the @ref TrickDP "Trick DP" is still up and running from the previous steps, Click "Session->Refresh..."
 and double click SIM_cannon_analytic to reveal DP_cannon_xy.xml in the top right pane.
     - If the @ref TrickDP "Trick DP" is not up, go to the sim directory and launch it as:
         - <b>UNIX Prompt></b> trick_dp &
@@ -900,13 +786,12 @@ and double click SIM_cannon_analytic to reveal DP_cannon_xy.xml in the top right
 1. To see the trajectory again, click the plain white single sheet icon on the toolbar.
 Zoom in by holding the middle mouse button and drag across a section of the plot. Then release the
 mouse button. Notice that there is a tiny circle on each x-y point recorded.
-@image html images/data_products/plot4.jpg
-@image rtf images/data_products/plot4.jpg
 
+![plot4](users_guide/images/data_products/plot4.jpg)
 
-@anchor TrickDPPlotting
 #### Plotting with only Trick QP
-1. Go to the @c SIM_ directory we have worked on earlier and launch @ref TrickQP "Trick QP" as:
+
+1. Go to the @c SIM directory we have worked on earlier and launch @ref TrickQP "Trick QP" as:
     - <b>UNIX Prompt></b> trick_qp RUN_test &
     - Once @ref TrickQP "Trick QP" is up, you should notice that:
         - "<path_to_sim_cannon_analytic>/SIM_cannon_analytic/RUN_test" is listed in @ref QPRunsArea "Runs".
@@ -914,38 +799,35 @@ mouse button. Notice that there is a tiny circle on each x-y point recorded.
         - You can add more runs by clicking "Runs->Add Run..." if needed.
 1. Select variables from @ref VarsArea "Vars" for plotting as exercises done earlier.
 1. Or click "File->Open DP..." or click the open file icon on the toolbar.
-    - Select a DP_ file such as @c DP_cannon_xy.xml and click "Ok".
+    - Select a DP file such as @c DP_cannon_xy.xml and click "Ok".
         - If intertested file is not listed, make sure you are in the right directory.
         - The selected DP_ file is presented graphically in @DPContentArea "DP Content"
 1. To see the trajectory again, click the plain white single sheet on the toolbar.
 
-
-@anchor CreatingDPSessionFile
 #### Creating DP Session File
 
 1. Launch @ref TrickDP "Trick DP" as:
     - <b>UNIX Prompt></b> trick_dp &
-1. Select RUN_ directories from @ref SimsRunsTreeArea "Sims/Runs Tree" and add them to @ref RunSelectionsArea "Run Selections".
-1. Select DP_ files from @ref DPTreeArea "DP Tree" and add them to @ref DPSelectionsArea "DP Selections".
+1. Select RUN directories from @ref SimsRunsTreeArea "Sims/Runs Tree" and add them to @ref RunSelectionsArea "Run Selections".
+1. Select DP files from @ref DPTreeArea "DP Tree" and add them to @ref DPSelectionsArea "DP Selections".
 1. Click "Session->Save..." or click save icon on the toolbar to save the current session to a DP session file.
-    - By default, the session file is saved in your SIM_ directory.
+    - By default, the session file is saved in your SIM directory.
     - A file with xml extension is saved as the session file is in XML format.
 
 
-@anchor PlottingWithCommand
 #### Plotting from the Command Line
 Once you a DP session file created, you can view the data the way as you specified using "fxplot" or "gxplot" command.
-- Go to the SIM_ directory you have your session file saved.
+- Go to the SIM directory you have your session file saved.
     - <b>UNIX Prompt></b> fxplot <session_file>
     - Or
     - <b>UNIX Prompt></b> gxplot <session_file>
 - You should see plots as you specified in the file.
 
 
-@anchor UsingTables
 #### Using Tables
 
 ##### Using Tables Exercise A
+
 1. Go to the SIM_cannon_analytic directory and launch @ref TrickQP "Trick QP" as:
     - <b>UNIX Prompt></b> trick_qp RUN_test &
     - Only using @ref TrickQP "Trick QP" to simply the example. In some cases, you'll still need to start "trick_dp" and then "trick_qp".
@@ -957,10 +839,10 @@ Once you a DP session file created, you can view the data the way as you specifi
 1. Click the table icon on the toolbar or click "Actions->Table..." to view the data in a table.
     - You can save the current tabular data in a text file through the "Save" button on the left top corner.
 
-@image html images/data_products/plot5.jpg
-@image rtf images/data_products/plot5.jpg
+![plot5](users_guide/images/data_products/plot5.jpg)
 
 ##### Using Tables Exercise B
+
 1. Go to the SIM_cannon_analytic directory and launch @ref TrickQP "Trick QP" as:
     - <b>UNIX Prompt></b> trick_qp RUN_test &
 1. Click "Tables->New Table" or right click "Tables" under @ref DPContentArea "DP Content" followed by selecting "New Table".
@@ -971,17 +853,12 @@ Once you a DP session file created, you can view the data the way as you specifi
 1. Right click the highlighted variables and then select "Add Var"
     - Now 2 columns are inserted to the currently selected "Table": dyn.cannon.pos[0] and dyn.cannon.pos[1].
 1. Click the table icon on the toolbar or click "Actions->Table..." to view the data in a table.
-@image html images/data_products/plot6.jpg
-@image rtf images/data_products/plot6.jpg
 
+![plot6](users_guide/images/data_products/plot6.jpg)
 
-@anchor UsingExternalProgram
 #### Using External Program
-The external program $TRICK_HOME/trick_source/data_products/Apps/ExternalPrograms/dp_substract.c that comes with Trick distribution will
-be used in this section. This program takes 2 double inputs and returns the subtraction of these 2 inputs. Assuming the program is alreay
-built and the corresponding shared object is available for use.
-@see @ref DPExternalPrograms
 
+The external program $TRICK_HOME/trick_source/data_products/Apps/ExternalPrograms/dp_substract.c that comes with Trick distribution will be used in this section. This program takes 2 double inputs and returns the subtraction of these 2 inputs. Assuming the program is alreay built and the corresponding shared object is available for use.
 
 1. Go to the SIM_cannon_analytic directory and launch @ref TrickQP "Trick QP" as:
     - <b>UNIX Prompt></b> trick_qp RUN_test &
@@ -1000,10 +877,5 @@ built and the corresponding shared object is available for use.
     - The Y variable is @c out which is the subtraction of @c dyn.cannon.pos[0] and @c dyn.cannon.pos[1].
 1. Click the plain white single sheet icon on the toolbar to see the plot.
 
-@image html images/data_products/plot7.jpg
-@image rtf images/data_products/plot7.jpg
+![plot7](users_guide/images/data_products/plot7.jpg)
 
-
-
-@see @ref DataProducts "Data Products"
-*/
