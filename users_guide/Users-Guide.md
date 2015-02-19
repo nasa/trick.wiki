@@ -30,9 +30,9 @@
 6.8 [Monte Carlo](Monte-Carlo)  
 6.9 [Master Slave](Master-Slave)  
 6.10 [Data Record](Data-Record)  
-6.11 Checkpoints  
+6.11 [Checkpoints](Checkpoints)  
 6.12 MemoryManager  
-6.13 Integrator  
+6.13 [Integrator](Integrator)  
 6.14 Frame Logging  
 6.15 Debug Pause  
 6.16 Echo Jobs  
