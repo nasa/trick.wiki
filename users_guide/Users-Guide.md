@@ -26,8 +26,8 @@
 6.4 [Realtime](Realtime)  
 6.5 [Realtime Clock](Realtime-Clock)  
 6.6 [Realtime Sleep Timer](Realtime-Timer)  
-6.7 Real-time Injector  
-6.8 Monte Carlo  
+6.7 [Realtime Injector](Realtime-Injector)  
+6.8 [Monte Carlo](Monte-Carlo)  
 6.9 Master Slave  
 6.10 Data Record  
 6.11 Checkpoints  
