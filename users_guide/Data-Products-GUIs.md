@@ -34,6 +34,8 @@ as shown in the above image. The interface is explained with further details in 
 
 ##### Trick DP Menu bar
 
+###### Trick DP Session Menu
+
 ![trick_dp_session_menu](users_guide/images/data_products/trick_dp_session_menu.jpg)
 - <b>New...</b>
     - Starts a new session.
@@ -49,6 +51,8 @@ as shown in the above image. The interface is explained with further details in 
     - Toggles whether to show the Confirm Exit dialog box before exiting the GUI.
 - <b>Exit</b>
     - Exits the GUI. If Show Exit Confirmation Prompt is checked, Confirm Exit dialog box would be displayed. Otherwise, exits immediately.
+
+###### Trick DP Simrun Menu
 
 ![trick_dp_simrun_menu](users_guide/images/data_products/trick_dp_simrun_menu.jpg)
 - <b>Import Sim Dir...</b>
@@ -74,6 +78,8 @@ as shown in the above image. The interface is explained with further details in 
         - Fermi
         - Gnuplot
 
+###### Trick DP Actions Menu
+
 ![trick_dp_actions_menu](users_guide/images/data_products/trick_dp_actions_menu.jpg)
 - <b>Single Plot...</b>
     - Displays the data products independently for all data sets specified.
@@ -97,6 +103,8 @@ as shown in the above image. The interface is explained with further details in 
     - Launches the @ref TrickQP "Quickplot" application.
 - <b>Create PDF Booklet...</b>
     - Allows users to view, merge, or create a PDF file for the selected postscript file(s).
+
+###### Trick DP Help Menu
 
 ![trick_dp_help_menu](users_guide/images/data_products/trick_dp_help_menu.jpg)
 - <b>Help Contents</b>
@@ -138,16 +146,7 @@ in grey contain no data.
 
 ###### Sims/Runs Tree Popup Menus
 
-Right clicking on a tree node at any level from the "Sims/Runs Tree" as shown above causes a corresponding popup menu displayed.
-<br>
-
-<center>
-<b>Trick DP - Sims/Runs Tree Popup Menus</b>
-<table>
-<tr><th>Popup Menu</th><th>Description</th></tr>
-<tr>
-<td>![trick_dp_simrun_popup1](users_guide/images/data_products/trick_dp_simrun_popup1.jpg)</td>
-<td>
+![trick_dp_simrun_popup1](users_guide/images/data_products/trick_dp_simrun_popup1.jpg)</td>
 - <b>Refresh</b>
     - Refreshes the highlighted directory.
 - <b>Opentree</b>
@@ -156,15 +155,13 @@ Right clicking on a tree node at any level from the "Sims/Runs Tree" as shown ab
     - Collapses the highlighted directory.
 - <b>Remove</b>
     - Removes the highlighted directory from the tree. It does not physically remove the directory from your file system.
-</td>
-</tr>
 
-<tr>
-<td>![trick_dp_simrun_popup2](users_guide/images/data_products/trick_dp_simrun_popup2.jpg)</td>
-<td>
-- @anchor SimAddRuns <b>Add run(s)</b>
+###### Sims/Runs Tree Popup Menus
+
+![trick_dp_simrun_popup2](users_guide/images/data_products/trick_dp_simrun_popup2.jpg)
+- <b>Add run(s)</b>
     - Adds all RUN_ directories that contains data in all highlighted SIM_ directories to the @ref RunSelectionsArea "Run Selections" area.
-- @anchor ReadDPList <b>Read DP List</b>
+- <b>Read DP List</b>
     - Adds all DP_ files in that SIM_ directory to the @ref DPTreeArea "DP Tree" area if any of RUN_ directories in that
       SIM_ directory contains data.
 - <b>Refresh</b>
@@ -175,22 +172,15 @@ Right clicking on a tree node at any level from the "Sims/Runs Tree" as shown ab
     - Collapses the highlighted directory.
 - <b>Remove</b>
     - Removes the selected directory from the tree. It does not physically remove the directory from your file system.
-</td>
-</tr>
 
-<tr>
-<td>![trick_dp_simrun_popup3](users_guide/images/data_products/trick_dp_simrun_popup3.jpg)</td>
-<td>
+###### Sims/Runs Tree Popup Menus
+![trick_dp_simrun_popup3](users_guide/images/data_products/trick_dp_simrun_popup3.jpg)
 - @anchor RunAddRuns <b>Add run(s)</b>
     - Adds all highlighted RUN_ directories that contains data to the @ref RunSelectionsArea "Run Selections" area.
 - <b>Quickplot...</b>
     - Launches the @ref TrickQP "Quickplot" application.
 - <b>Run Sim</b>
     - Runs the sim from each sim directory using the input.py from the corresponding highlighted RUN_ directory.
-</td>
-</tr>
-</table>
-</center>
 
 ###### DP Tree
 
