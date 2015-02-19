@@ -10,8 +10,8 @@
 
 4 [Running a Simulation](Running-a-Simulation)  
 4.1 [Input File](Input-File)  
-4.2 Runtime GUIs  
-4.3 Runtime Output  
+4.2 [Runtime GUIs](Runtime-GUIs)  
+4.3 [Runtime Output](Runtime-Output)  
 
 6 Data Products (DP)  
 6.1 DP Session File Format  
