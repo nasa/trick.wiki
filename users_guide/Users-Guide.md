@@ -22,7 +22,7 @@
 6 [Simulation Capabilities](Simulation-Capabilities)  
 6.1 [Executive Scheduler](Executive-Scheduler)  
 6.2 [Input Processor](Input-Processor)  
-6.3 Event Manager  
+6.3 [Event Manager](Event-Manager)  
 6.4 Real-time  
 6.5 Real-time Clock  
 6.6 Real-time Sleep Timer  
