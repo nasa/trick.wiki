@@ -33,7 +33,7 @@ Run mode is also called the Scheduled loop.  The Scheduled loop calls the top_of
 - logging
 - advance_sim_time
 
-Receiving a freeze command diverts execution to the Freeze loop.  Execution is resumed in the scheduled loop when returing to run mode.
+Receiving a freeze command diverts execution to the Freeze loop.  Execution is resumed in the scheduled loop when returning to run mode.
 
 The loop is run until an exit condition is met.  The exit conditions include receiving an exit command, reaching the termination time, or a job returning a non-zero value to "trick_ret".  Upon meeting an exit condition, execution continues to the Shutdown phase.
 
@@ -41,7 +41,7 @@ The loop is run until an exit condition is met.  The exit conditions include rec
 
 **Figure 3 Freeze Loop**
 
-Execution is diverted to the Freeze loop when the Freeze command is set in the Scheduled loop.  When entering freeze the freeze_init jobs are called. The freeze loop cyclically calls the freeze scheduled jobs, freeze_automatic, and freeze jobs.  Elapsed freeze time is kept and cycle times for the freeze_scheduled jobs are followed.  freeze_automatic jobs are assumed to set their own next call time.  Freeze jobs are called at the end of the freeze_software_frame.  The loop is run until a run command is received or an exit condtion is met.  Upon receiving a run command, execution is returned to the Scheduled loop.  The exit conditions include receiving an exit command or a job returning a non-zero value to "trick_ret". Upon meeting an exit condition, execution continues to the Shutdown phase.
+Execution is diverted to the Freeze loop when the Freeze command is set in the Scheduled loop.  When entering freeze the freeze_init jobs are called. The freeze loop cyclically calls the freeze scheduled jobs, freeze_automatic, and freeze jobs.  Elapsed freeze time is kept and cycle times for the freeze_scheduled jobs are followed.  freeze_automatic jobs are assumed to set their own next call time.  Freeze jobs are called at the end of the freeze_software_frame.  The loop is run until a run command is received or an exit condition is met.  Upon receiving a run command, execution is returned to the Scheduled loop.  The exit conditions include receiving an exit command or a job returning a non-zero value to "trick_ret". Upon meeting an exit condition, execution continues to the Shutdown phase.
 
 ![Shutdown](users_guide/images/shutdown.png)
 
@@ -151,7 +151,7 @@ Calling exec_set_freeze_command() with a non-zero argument will start the simula
 trick.exec_set_freeze_on_frame_boundary(int on_off)
 ```
 
-Calling exec_set_freeze_on_frame_boundary() with a non-zero argument will force all freezes to synchronize with the software frame.  Freeze commands received in the middle of the frame will be saved and executed at the next avaialbe frame boundary.
+Calling exec_set_freeze_on_frame_boundary() with a non-zero argument will force all freezes to synchronize with the software frame.  Freeze commands received in the middle of the frame will be saved and executed at the next available frame boundary.
 
 ```
 # Python code
@@ -216,7 +216,7 @@ trick.exec_set_job_cycle(char * job_name, int instance_num, double in_cycle)
 double trick.exec_get_job_cycle(char * job_name)
 ```
 
-Each job cycle time is availabe to read and to set.  Some job classes ignore cycle times, i.e. initialization and shutdown.  The user may change the cycle time set in the S_define file with the exec_set_job_cycle() call.  The instance_num argument is used when jobs have the same name (see exec_set_job_onoff above).
+Each job cycle time is available to read and to set.  Some job classes ignore cycle times, i.e. initialization and shutdown.  The user may change the cycle time set in the S_define file with the exec_set_job_cycle() call.  The instance_num argument is used when jobs have the same name (see exec_set_job_onoff above).
 
 If there is a job tag specified for one of more jobs in the S_define file, you can set the cycle for all jobs with that tag by specifying the tag as the job_name argument.
 
@@ -239,7 +239,7 @@ Jobs in scheduled threads run in step with the main thread.  The main thread wil
 
 #### PROCESS_TYPE_ASYNC_CHILD Threads
 
-Asynchronous threads have 2 modes of operation depending on if a synchronization time is specified. A cycle syncrhonization time is set through the exec_set_thread_async_cycle_time call.
+Asynchronous threads have 2 modes of operation depending on if a synchronization time is specified. A cycle synchronization time is set through the exec_set_thread_async_cycle_time call.
 
 ```
 # Python code
@@ -248,7 +248,7 @@ trick.exec_set_thread_async_cycle_time( unsigned int thread_id , double cycle_ti
 
 If the synchronization cycle time is set to zero, then the asynchronous threads do not synchronize to the main thread.  Asynchronous jobs are often infinite loops.  If all jobs in an asynchronous thread finish, the thread is immediately restarted.  Execution frequencies for jobs in asynchronous threads are ignored.  All jobs are run each time an asynchronous thread is executed.  Asynchronous thread simulation time is set to the thread start time and is not updated while the thread is executing.
 
-If the synchronization cycle time is non zero, then the asynchronous thread attempts to synchronize to the main thread.  At the end of the synchronization cycle if the asynchronous thread has completed, then it will be triggered to run its next frame of jobs.  If the asynchronous thread has not completed, then it will not be triggered to run the next frame of jobs.  This condition is not considered an overrun and is not logged as one.  The non completed thread will be checked at the next syncrhonization cycle time for completion.  Between synchronization times, async threads maintain their own simulation time.  The simulation time on the thread may not match the main thread.
+If the synchronization cycle time is non zero, then the asynchronous thread attempts to synchronize to the main thread.  At the end of the synchronization cycle if the asynchronous thread has completed, then it will be triggered to run its next frame of jobs.  If the asynchronous thread has not completed, then it will not be triggered to run the next frame of jobs.  This condition is not considered an overrun and is not logged as one.  The non completed thread will be checked at the next synchronization cycle time for completion.  Between synchronization times, async threads maintain their own simulation time.  The simulation time on the thread may not match the main thread.
 
 #### PROCESS_TYPE_AMF_CHILD Threads
 
@@ -346,7 +346,7 @@ trick.exec_get_trap_sigfpe()
 trick.exec_get_trap_sigsegv()
 ```
 
-The set_trap routines listed above set a signal handler for the SIGBUS, SIGFPE, and SIGSEGV signals respectively.  The get_trap routines return the on/off status of the trap.  Trapping the signals allows the Trick to gracefully shutdown the simulation and to possibly write important information about the signal before exitting execution.  Turning off the traps will revert signal handling to the default system signal handler.  By default the traps for SIGBUS and SIGSEGV are true.  SIGFPE is not trapped by default.
+The set_trap routines listed above set a signal handler for the SIGBUS, SIGFPE, and SIGSEGV signals respectively.  The get_trap routines return the on/off status of the trap.  Trapping the signals allows the Trick to gracefully shutdown the simulation and to possibly write important information about the signal before exiting execution.  Turning off the traps will revert signal handling to the default system signal handler.  By default the traps for SIGBUS and SIGSEGV are true.  SIGFPE is not trapped by default.
 
 #### Printing a Stack (Call) Trace on Signal
 
