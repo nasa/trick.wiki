@@ -4,7 +4,7 @@ A Trick simulation may run with no UNIX environment. However, for simulation dev
 
 The user’s environment is very important to building a correct simulation and it can be complex at times. If you have questions, please contact a Trick representative.
 
-#### Adding ${TRICK_HOME}/bin to PATH
+### Adding ${TRICK_HOME}/bin to PATH
 
 ${TRICK_HOME}/bin can be added to the PATH environment variable for convenience. It is not necessary for compiling or running sims but allows you to call Trick's functions without using the full path of Trick's executables.
 
