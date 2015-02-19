@@ -2,16 +2,16 @@
 
 2 [Installing Trick](Installing-Trick)
 
-4 Building a Simulation  
-4.1 [Model Source Code](Model-Source-Code)  
-4.2 [Environment Variables](Environment-Variables)  
-4.3 Simulation Definition File (S_define)  
-4.4 Making the Simulation
+3 Building a Simulation  
+3.1 [Model Source Code](Model-Source-Code)  
+3.2 [Environment Variables](Environment-Variables)  
+3.3 Simulation Definition File (S_define)  
+3.4 Making the Simulation
 
-5 Running a Simulation (S_main_${TRICK_HOST_CPU}.exe)  
-5.1 Input File  
-5.2 Runtime GUIs  
-5.3 Runtime Output  
+4 Running a Simulation (S_main_${TRICK_HOST_CPU}.exe)  
+4.1 Input File  
+4.2 Runtime GUIs  
+4.3 Runtime Output  
 
 6 Data Products (DP)  
 6.1 DP Session File Format  
