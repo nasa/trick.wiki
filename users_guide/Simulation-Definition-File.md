@@ -69,7 +69,7 @@ class <sim_object_type_name> : public Trick::SimObject {
 ### Trick Header Comment
 
 This optional section of the S_define file is a C style comment found anywhere in the S_define file.
-CP will parse the %Trick Header comment looking for library dependencies and default data.  Library
+CP will parse the Trick Header comment looking for library dependencies and default data.  Library
 dependencies are model source code files that are added to the list of files to be compiled and
 linked into the simulation.  These dependencies differ from the ones found in the actual model source
 code in that they are the full relative path to the actual source code file, not the resulting object file.
@@ -143,7 +143,7 @@ Intrisic types are allowed as sim object data members.
 ### Job Declarations
 
 Jobs are the hands and feet of the simulation.  They are the building blocks for the
-simulation.  Jobs are C or C++ routines with special %Trick tags that determine scheduling,
+simulation.  Jobs are C or C++ routines with special Trick tags that determine scheduling,
 object dependencies, etc.
 
 Jobs only appear in the constructor of the sim object.
@@ -245,98 +245,93 @@ requires a job class.
 <b>KEY: Job Class Category Colors used in Table SD_1</b>
 <table>
 <tr bgcolor="#c0c0c0"><th>Category Color</th><th>The job classes in Table SD_1 are categorized as one of the following:</th></tr>
-<tr><td bgcolor="#ff8080">@b NON-CYCLIC</td><td>jobs that run once either at simulation startup or termination</td></tr>
-<tr><td bgcolor="#add8e6">@b FRAME-BOUNDARY</td><td>jobs that run cyclically before/after the scheduled job loop</td></tr>
-<tr><td bgcolor="#ccffff">@b INTEGRATOR</td><td>jobs that run first in the scheduled job loop for %Trick state integration</td></tr>
-<tr><td bgcolor="#ffff99">@b SELF-SCHEDULING</td><td>jobs in the scheduled job loop that must schedule themselves when to run</td></tr>
-<tr><td bgcolor="#ccffcc">@b CYCLIC</td><td>jobs in the scheduled job loop that run cyclically according to their specified cycle time</td></tr>
-<tr><td bgcolor="#e6ceff">@b FREEZE</td><td>jobs that are run during the freeze execution mode</td></tr>
-<tr><td bgcolor="#ffc285">@b CHECKPOINT</td><td>jobs that are run when a checkpoint is dumpded or loaded</td></tr>
+<tr><td bgcolor="#ff8080">NON-CYCLIC</td><td>jobs that run once either at simulation startup or termination</td></tr>
+<tr><td bgcolor="#add8e6">FRAME-BOUNDARY</td><td>jobs that run cyclically before/after the scheduled job loop</td></tr>
+<tr><td bgcolor="#ccffff">INTEGRATOR</td><td>jobs that run first in the scheduled job loop for Trick state integration</td></tr>
+<tr><td bgcolor="#ffff99">SELF-SCHEDULING</td><td>jobs in the scheduled job loop that must schedule themselves when to run</td></tr>
+<tr><td bgcolor="#ccffcc">CYCLIC</td><td>jobs in the scheduled job loop that run cyclically according to their specified cycle time</td></tr>
+<tr><td bgcolor="#e6ceff">FREEZE</td><td>jobs that are run during the freeze execution mode</td></tr>
+<tr><td bgcolor="#ffc285">CHECKPOINT</td><td>jobs that are run when a checkpoint is dumpded or loaded</td></tr>
 </table>
 
-<b>Table SD_1 %Trick-Provided Job Classes</b>
+<b>Table SD_1 Trick-Provided Job Classes</b>
 <table>
 <tr bgcolor="#c0c0c0"><th>Job Class Name</th><th>Description</th></tr>
-<tr><td bgcolor="#ff8080">@b default_data</td><td>Module executes only once at simulation time = zero.
+<tr><td bgcolor="#ff8080">default_data</td><td>Module executes only once at simulation time = zero.
     Called @e before input file is read.</td></tr>
-<tr><td bgcolor="#ff8080">@b initialization</td><td>Module executes only once at simulation time = zero.
+<tr><td bgcolor="#ff8080">initialization</td><td>Module executes only once at simulation time = zero.
     Called @e after input file is read.</td></tr>
-
 <tr bgcolor="add8e6"><td colspan="2" align="center">\<BEGIN EXECUTION FRAME\></td></tr>
-<tr><td bgcolor="add8e6">@b top_of_frame</td><td>Module runs at the beginning of every execution frame, before the scheduled job loop,
+<tr><td bgcolor="add8e6">top_of_frame</td><td>Module runs at the beginning of every execution frame, before the scheduled job loop,
     even before any child threads are started for the frame.</td></tr>
-
 <tr bgcolor="ccffcc"><td colspan="2" align="center">\<BEGIN SCHEDULED JOB LOOP\></td></tr>
-<tr><td bgcolor="#ccffff">@b pre_integration</td><td>Runs only once before the integration loop.
+<tr><td bgcolor="#ccffff">pre_integration</td><td>Runs only once before the integration loop.
     For example, in the case of a Runge Kutta 4, the derivative and integration jobs will be called
     four times during the integration steps.  A pre_integration job will execute a
     single time before this four step integration process has occurred.</td></tr>
 <tr bgcolor="ccffff"><td colspan="2" align="center">\<BEGIN INTEGRATION LOOP\></td></tr>
-<tr><td bgcolor="#ccffff">@b derivative</td><td>Equations of motion (EOM) derivative function.</td></tr>
-<tr><td bgcolor="#ccffff">@b integration</td><td>Equations of motion state integration function.</td></tr>
+<tr><td bgcolor="#ccffff">derivative</td><td>Equations of motion (EOM) derivative function.</td></tr>
+<tr><td bgcolor="#ccffff">integration</td><td>Equations of motion state integration function.</td></tr>
 <tr bgcolor="ccffff"><td colspan="2" align="center">\<END INTEGRATION LOOP\></td></tr>
-<tr><td bgcolor="#ccffff">@b post_integration</td><td>Runs only once after the integration loop.</td></tr>
-<tr><td bgcolor="#ccffff">@b dynamic_event</td><td>Runs after the integration loop
+<tr><td bgcolor="#ccffff">post_integration</td><td>Runs only once after the integration loop.</td></tr>
+<tr><td bgcolor="#ccffff">dynamic_event</td><td>Runs after the integration loop
     (after any post_integration jobs). Provides a continuous time dependent equation whose root
     defines a discontinuous event in the system EOM, evaluation of function returns an
     estimated delta time to reach the root.</td></tr>
-
-<tr><td bgcolor="ffff99">@b automatic</td><td>Module which reschedules its own next call time, and will run before other CYCLIC jobs in the frame.</td></tr>
-
-<tr><td bgcolor="#ccffcc">@b environment</td><td>Time dependent boundary conditions (mother nature).</td></tr>
-<tr><td bgcolor="#ccffcc">@b sensor</td><td> Simulated interface between dynamics and control simulation components.</td></tr>
-<tr><td bgcolor="#ccffcc">@b sensor_emitter</td><td>Same as sensor, but for the emitter portion of an integrated
+<tr><td bgcolor="ffff99">automatic</td><td>Module which reschedules its own next call time, and will run before other CYCLIC jobs in the frame.</td></tr>
+<tr><td bgcolor="#ccffcc">environment</td><td>Time dependent boundary conditions (mother nature).</td></tr>
+<tr><td bgcolor="#ccffcc">sensor</td><td> Simulated interface between dynamics and control simulation components.</td></tr>
+<tr><td bgcolor="#ccffcc">sensor_emitter</td><td>Same as sensor, but for the emitter portion of an integrated
     multi-component sensor system.</td></tr>
-<tr><td bgcolor="#ccffcc">@b sensor_reflector</td><td>Same as sensor, but for the reflector portion of an
+<tr><td bgcolor="#ccffcc">sensor_reflector</td><td>Same as sensor, but for the reflector portion of an
     integrated multi-component sensor system.</td></tr>
-<tr><td bgcolor="#ccffcc">@b sensor_receiver</td><td>Same as sensor, but for the receiver portion of an
+<tr><td bgcolor="#ccffcc">sensor_receiver</td><td>Same as sensor, but for the receiver portion of an
     integrated multi-component sensor system.</td></tr>
-<tr><td bgcolor="#ccffcc">@b scheduled</td><td>Typical flight software and hardware subsystems.</td></tr>
-<tr><td bgcolor="#ccffcc">@b effector</td><td>Simulated interface between control and force generator
+<tr><td bgcolor="#ccffcc">scheduled</td><td>Typical flight software and hardware subsystems.</td></tr>
+<tr><td bgcolor="#ccffcc">effector</td><td>Simulated interface between control and force generator
     simulation components.</td></tr>
-<tr><td bgcolor="#ccffcc">@b effector_emitter</td><td>Same as effector, but for the ~@~Yaction~@~Y portion of an
+<tr><td bgcolor="#ccffcc">effector_emitter</td><td>Same as effector, but for the action portion of an
     action-reaction effector system.</td></tr>
-<tr><td bgcolor="#ccffcc">@b effector_receiver</td><td>Same as effector, but for the ~@~Yreaction~@~Y portion of an
+<tr><td bgcolor="#ccffcc">effector_receiver</td><td>Same as effector, but for the reaction portion of an
     action-reaction effector system.</td></tr>
-<tr><td bgcolor="#ccffcc">@b logging</td><td>Simulation data recording or displaying.</td></tr>
-
-<tr><td bgcolor="#ffff99">@b automatic_last</td><td>Module which reschedules its own next call time, and will run after other CYCLIC jobs in the frame.</td></tr>
+<tr><td bgcolor="#ccffcc">logging</td><td>Simulation data recording or displaying.</td></tr>
+<tr><td bgcolor="#ffff99">automatic_last</td><td>Module which reschedules its own next call time, and will run after other CYCLIC jobs in the frame.</td></tr>
 <tr bgcolor="ccffcc"><td colspan="2" align="center">\<END SCHEDULED JOB LOOP\></td></tr>
-<tr><td bgcolor="add8e6">@b end_of_frame</td><td>Module runs at the end of every execution frame, after the scheduled job loop completes.</td></tr>
+<tr><td bgcolor="add8e6">end_of_frame</td><td>Module runs at the end of every execution frame, after the scheduled job loop completes.</td></tr>
 <tr bgcolor="add8e6"><td colspan="2" align="center">\<END EXECUTION FRAME\></td></tr>
-
-<tr><td bgcolor="#e6ceff">@b freeze_init</td><td>Module executes only once upon entering FREEZE mode.</td></tr>
+<tr><td bgcolor="#e6ceff">freeze_init</td><td>Module executes only once upon entering FREEZE mode.</td></tr>
 <tr bgcolor="e6ceff"><td colspan="2" align="center">\<BEGIN FREEZE FRAME\></td></tr>
 <tr bgcolor="e6ceff"><td colspan="2" align="center">\<BEGIN FREEZE LOOP\></td></tr>
-<tr><td bgcolor="#e6ceff">@b freeze_scheduled</td><td>Module executes cyclically during simulation FREEZE mode according to its specified cycle time.</td></tr>
+<tr><td bgcolor="#e6ceff">freeze_scheduled</td><td>Module executes cyclically during simulation FREEZE mode according to its specified cycle time.</td></tr>
 <tr bgcolor="e6ceff"><td colspan="2" align="center">\<END FREEZE LOOP\></td></tr>
-<tr><td bgcolor="#e6ceff">@b freeze</td><td>Module runs at end of every freeze frame, after the freeze loop completes.</td></tr>
+<tr><td bgcolor="#e6ceff">freeze</td><td>Module runs at end of every freeze frame, after the freeze loop completes.</td></tr>
 <tr bgcolor="e6ceff"><td colspan="2" align="center">\<END FREEZE FRAME\></td></tr>
-<tr><td bgcolor="#e6ceff">@b unfreeze</td><td>Module executes only once upon leaving FREEZE mode before returning to RUN mode.</td></tr>
-<tr><td bgcolor="#ffc285">@b checkpoint</td><td>Module executes only once @e before a checkpoint is @e dumped.</td></tr>
-<tr><td bgcolor="#ffc285">@b post_checkpoint</td><td>Module executes only once @e after a checkpoint is @e dumped.</td></tr>
-<tr><td bgcolor="#ffc285">@b preload_checkpoint</td><td>Module executes only once @e before a checkpoint is @e loaded.</td></tr>
-<tr><td bgcolor="#ffc285">@b restart</td><td>Module executes only once @e after a checkpoint is @e loaded.</td></tr>
-
-<tr><td bgcolor="#ff8080">@b shutdown</td><td>Module executes only once at simulation termination to allow a
+<tr><td bgcolor="#e6ceff">unfreeze</td><td>Module executes only once upon leaving FREEZE mode before returning to RUN mode.</td></tr>
+<tr><td bgcolor="#ffc285">checkpoint</td><td>Module executes only once @e before a checkpoint is @e dumped.</td></tr>
+<tr><td bgcolor="#ffc285">post_checkpoint</td><td>Module executes only once @e after a checkpoint is @e dumped.</td></tr>
+<tr><td bgcolor="#ffc285">preload_checkpoint</td><td>Module executes only once @e before a checkpoint is @e loaded.</td></tr>
+<tr><td bgcolor="#ffc285">restart</td><td>Module executes only once @e after a checkpoint is @e loaded.</td></tr>
+<tr><td bgcolor="#ff8080">shutdown</td><td>Module executes only once at simulation termination to allow a
     graceful shutdown.</td></tr>
 </table>
 </center>
 
 ##### Job Return Type
+
 All integration class jobs must return an integer value which represents the current integration
 pass identifier. If all integration passes are complete, the job must return a zero.
 
 All dynamic_event class jobs must return a double precision value representing the estimated time
 to go to the defined event, in seconds.
 
-All other jobs managed by the %Trick executive, not integration or dynamic_event, may return any
+All other jobs managed by the Trick executive, not integration or dynamic_event, may return any
 type. If a function is declared with an integer return value, the job must return a non-negative
 integer or else the executive will assume an error occurred an immediately terminate the simulation.
-If the job does not return an integer, %Trick will not take any action based on a return value. Note
+If the job does not return an integer, Trick will not take any action based on a return value. Note
 that initialization job return values are NOT checked by the executive.
 
 ##### Job Name
+
 This field specifies the job name of the job as defined in the job~@~Ys source code.
 
 C function and C++ member functions can be called as a jobs. Here is a quick example of a C and C++ 
