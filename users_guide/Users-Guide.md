@@ -37,10 +37,10 @@
 6.15 [Debug Pause](Debug-Pause)  
 6.16 [Echo Jobs](Echo-jobs)  
 6.17 [Variable Server](Variable-Server)  
-6.18 Status Message System  
-6.19 Command Line Arguments  
-6.20 Environment (Unix Shell)  
-6.21 Standard Template Library checkpointing  
+6.18 [Status Message System](Status-Message-System)  
+6.19 [Command Line Arguments](Command-Line-Arguments)  
+6.20 [Environment](Environment)  
+6.21 [Standard Template Library Checkpointing](STL-Checkpointing) 
 
 7 Simulation Utilities  
 7.1 Trickcomm  

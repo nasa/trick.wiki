@@ -1,17 +1,17 @@
 
-When running a %Trick simulation, unless specifically turned off, a server called the
+When running a Trick simulation, unless specifically turned off, a server called the
 "variable server" is always up and listening in a separate thread of execution. The
 variable server is privy to simulation parameters and their values since it resides
 in an asynchronous simulation thread. Threads share the same address space as their
 siblings and parent. Clients connect to the variable server in order to set/get
-values of %Trick processed variables. You may already be familiar with the %Trick
-applications that use the variable server: the simulation control panel, %Trick
-View (TV) , Event/Malfunction %Trick View (MTV) , and the stripchart.
+values of Trick processed variables. You may already be familiar with the Trick
+applications that use the variable server: the simulation control panel, Trick
+View (TV) , Event/Malfunction Trick View (MTV) , and the stripchart.
 
 The variable server is a convenient way for external applications to interact with
 the simulation. Any application that needs to set or get simulation parameters may
 do so through the variable server. The external application need not be on the same
-machine since the connection to the variable server is via a %Trick communication
+machine since the connection to the variable server is via a Trick communication
 TCP/IP socket.
 
 ### Variable Server Broadcast Channel
@@ -89,7 +89,7 @@ The information sent by each variable server is a tab delimited list of strings
 1. Simulation directory
 1. S_main command line name
 1. Input file
-1. %Trick version of simulation
+1. Trick version of simulation
 1. User defined tag
 1. Port (duplicate field for backwards compatibility)
 
@@ -103,7 +103,7 @@ int var_server_set_enabled(int on_off)
 int var_server_get_enabled()
 ```
 
-<b>Disabling the variable server will disable all %Trick runtime GUIs: simulation
+<b>Disabling the variable server will disable all Trick runtime GUIs: simulation
 control panel, TV, MTV, and stripchart.</b>
 
 These commands are for toggling information messages from the variable server (i.e., commands received from <i>ALL</i> clients).
@@ -145,7 +145,7 @@ trick.var_server_get_port()
 The variable server accepts commands in the form of strings. The variable server parses
 these commands using the Python input processor. So in theory, any Python valid syntax
 is acceptable to the variable server. This section lists the commands that are specific
-for the variable server. Commands are sent over a %Trick communication TCP/IP socket to
+for the variable server. Commands are sent over a Trick communication TCP/IP socket to
 the variable server. Multiple commands (newline separated) can be sent in the string
 over the socket. The variable server will send back information to the requesting client.
 
@@ -423,7 +423,7 @@ This sets an identifying name tag to be associated with the current client that 
 displayed. Information messages are displayed as a result of
 @link Trick::VariableServer::set_var_server_info_msg_on() set_var_server_info_msg_on() @endlink,
 @c var_server_log_on() or
-@c var_debug(). For instance, %Trick sets a name tag for each of its variable server clients (simulation control panel is "SimControl",
+@c var_debug(). For instance, Trick sets a name tag for each of its variable server clients (simulation control panel is "SimControl",
 TV is "TRICK_TV", etc.).
 
 #### Byteswapping
@@ -481,7 +481,7 @@ together.  (Hint: look for the "\n" delimter)
 If a syntax error occurs when processing the variable server client command, Python will print
 an error message to the screen, but nothing will be returned to the client.
 
-If a var_add command was issued for a non-existent variable, there will be a one time %Trick error
+If a var_add command was issued for a non-existent variable, there will be a one time Trick error
 message printed to the screen, but the resulting data sent to the client is still ok. The value
 returned for the non-existent variable is the string "BAD_REF".
 
@@ -506,7 +506,7 @@ Where the first 12 bytes are the message header:
 and the remaining bytes of the message contain the variable data:
 - variable_namelength is the string length of the variable name : a 4 byte integer (NOT present for var_binary_nonames)
 - variable_name is the ASCII variable name string : @e variable_namelength bytes of string (NOT present for var_binary_nonames)
-- variable_type is %Trick data type of the variable : a 4 byte integer (see Trick::MemoryManager::TRICK_TYPE)
+- variable_type is Trick data type of the variable : a 4 byte integer (see Trick::MemoryManager::TRICK_TYPE)
 - variable_size is number of bytes the variable occupies in memory : a 4 byte integer
 - variable_value is the variable's current value : @e variable_size bytes of @e variable_type
 
@@ -521,7 +521,7 @@ continue reading messages until all @e N received add up to 15.
 If a syntax error occurs when processing the variable server client command, Python will print
 an error message to the screen, but nothing will be returned to the client.
 
-If a var_add command was issued for a non-existent variable, there will be a one time %Trick error
+If a var_add command was issued for a non-existent variable, there will be a one time Trick error
 message printed to the screen, but the resulting data sent to the client is still ok. The message 
 returned for the non-existent variable will have a type of 24 and it's value will be the string "BAD_REF".
 
