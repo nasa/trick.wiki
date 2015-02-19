@@ -36,7 +36,7 @@
 6.14 [Frame Logging](Frame-Logging)  
 6.15 [Debug Pause](Debug-Pause)  
 6.16 [Echo Jobs](Echo-jobs)  
-6.17 Variable Server  
+6.17 [Variable Server](Variable-Server)  
 6.18 Status Message System  
 6.19 Command Line Arguments  
 6.20 Environment (Unix Shell)  
