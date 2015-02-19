@@ -2,7 +2,7 @@
 
 2 [Installing Trick](Installing-Trick)
 
-3 Building a Simulation  
+3 [Building a Simulation](Building-a-Simulation)  
 3.1 [Model Source Code](Model-Source-Code)  
 3.2 [Environment Variables](Environment-Variables)  
 3.3 [Simulation Definition File (S_define)](Simulation-Definition-File)  
