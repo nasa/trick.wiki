@@ -237,7 +237,7 @@ All other job classes categorized in Table SD_1 should NOT specify an execution 
 - FREEZE (purple color) are tied to the freeze frame (EXCEPT for freeze_scheduled class jobs which DO need the spec.)
 - CHECKPOINT (orange color) are tied to checkpointing and run only once.
 
-@section LEVEL5 Job Class
+##### Job Class
 The job class determines where in the simulation a job is run.  Each job in the S_define file
 requires a job class.  
 
@@ -258,10 +258,10 @@ requires a job class.
 <table>
 <tr bgcolor="#c0c0c0"><th>Job Class Name</th><th>Description</th></tr>
 <tr><td bgcolor="#ff8080">default_data</td><td>Module executes only once at simulation time = zero.
-    Called @e before input file is read.</td></tr>
+    Called before input file is read.</td></tr>
 <tr><td bgcolor="#ff8080">initialization</td><td>Module executes only once at simulation time = zero.
-    Called @e after input file is read.</td></tr>
-<tr bgcolor="add8e6"><td colspan="2" align="center">\<BEGIN EXECUTION FRAME\></td></tr>
+    Called after input file is read.</td></tr>
+<tr bgcolor="add8e6"><td colspan="2" align="center">BEGIN EXECUTION FRAME</td></tr>
 <tr><td bgcolor="add8e6">top_of_frame</td><td>Module runs at the beginning of every execution frame, before the scheduled job loop,
     even before any child threads are started for the frame.</td></tr>
 <tr bgcolor="ccffcc"><td colspan="2" align="center">\<BEGIN SCHEDULED JOB LOOP\></td></tr>
@@ -296,21 +296,21 @@ requires a job class.
     action-reaction effector system.</td></tr>
 <tr><td bgcolor="#ccffcc">logging</td><td>Simulation data recording or displaying.</td></tr>
 <tr><td bgcolor="#ffff99">automatic_last</td><td>Module which reschedules its own next call time, and will run after other CYCLIC jobs in the frame.</td></tr>
-<tr bgcolor="ccffcc"><td colspan="2" align="center">\<END SCHEDULED JOB LOOP\></td></tr>
+<tr bgcolor="ccffcc"><td colspan="2" align="center">END SCHEDULED JOB LOOP</td></tr>
 <tr><td bgcolor="add8e6">end_of_frame</td><td>Module runs at the end of every execution frame, after the scheduled job loop completes.</td></tr>
-<tr bgcolor="add8e6"><td colspan="2" align="center">\<END EXECUTION FRAME\></td></tr>
+<tr bgcolor="add8e6"><td colspan="2" align="center">END EXECUTION FRAME</td></tr>
 <tr><td bgcolor="#e6ceff">freeze_init</td><td>Module executes only once upon entering FREEZE mode.</td></tr>
-<tr bgcolor="e6ceff"><td colspan="2" align="center">\<BEGIN FREEZE FRAME\></td></tr>
-<tr bgcolor="e6ceff"><td colspan="2" align="center">\<BEGIN FREEZE LOOP\></td></tr>
+<tr bgcolor="e6ceff"><td colspan="2" align="center">BEGIN FREEZE FRAME</td></tr>
+<tr bgcolor="e6ceff"><td colspan="2" align="center">BEGIN FREEZE LOOP</td></tr>
 <tr><td bgcolor="#e6ceff">freeze_scheduled</td><td>Module executes cyclically during simulation FREEZE mode according to its specified cycle time.</td></tr>
-<tr bgcolor="e6ceff"><td colspan="2" align="center">\<END FREEZE LOOP\></td></tr>
+<tr bgcolor="e6ceff"><td colspan="2" align="center">END FREEZE LOOP</td></tr>
 <tr><td bgcolor="#e6ceff">freeze</td><td>Module runs at end of every freeze frame, after the freeze loop completes.</td></tr>
-<tr bgcolor="e6ceff"><td colspan="2" align="center">\<END FREEZE FRAME\></td></tr>
+<tr bgcolor="e6ceff"><td colspan="2" align="center">END FREEZE FRAME</td></tr>
 <tr><td bgcolor="#e6ceff">unfreeze</td><td>Module executes only once upon leaving FREEZE mode before returning to RUN mode.</td></tr>
-<tr><td bgcolor="#ffc285">checkpoint</td><td>Module executes only once @e before a checkpoint is @e dumped.</td></tr>
-<tr><td bgcolor="#ffc285">post_checkpoint</td><td>Module executes only once @e after a checkpoint is @e dumped.</td></tr>
-<tr><td bgcolor="#ffc285">preload_checkpoint</td><td>Module executes only once @e before a checkpoint is @e loaded.</td></tr>
-<tr><td bgcolor="#ffc285">restart</td><td>Module executes only once @e after a checkpoint is @e loaded.</td></tr>
+<tr><td bgcolor="#ffc285">checkpoint</td><td>Module executes only once before a checkpoint is dumped.</td></tr>
+<tr><td bgcolor="#ffc285">post_checkpoint</td><td>Module executes only once after a checkpoint is dumped.</td></tr>
+<tr><td bgcolor="#ffc285">preload_checkpoint</td><td>Module executes only once before a checkpoint is loaded.</td></tr>
+<tr><td bgcolor="#ffc285">restart</td><td>Module executes only once after a checkpoint is loaded.</td></tr>
 <tr><td bgcolor="#ff8080">shutdown</td><td>Module executes only once at simulation termination to allow a
     graceful shutdown.</td></tr>
 </table>
