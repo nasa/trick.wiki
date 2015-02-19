@@ -19,7 +19,7 @@
 5.3 [Plot Printing](Plot-Printing)  
 5.4 [Data Products GUIs](Data-Products-GUIs)  
 
-6 Simulation Capabilities  
+6 [Simulation Capabilities](Simulation-Capabilities)  
 6.1 [Executive Scheduler](Executive-Scheduler)  
 6.2 Input Processor  
 6.3 Event Manager  
