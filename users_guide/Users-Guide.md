@@ -28,7 +28,7 @@
 6.6 [Realtime Sleep Timer](Realtime-Timer)  
 6.7 [Realtime Injector](Realtime-Injector)  
 6.8 [Monte Carlo](Monte-Carlo)  
-6.9 Master Slave  
+6.9 [Master Slave](Master-Slave)  
 6.10 Data Record  
 6.11 Checkpoints  
 6.12 MemoryManager  
