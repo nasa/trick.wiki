@@ -8,7 +8,7 @@
 3.3 [Simulation Definition File (S_define)](Simulation-Definition-File)  
 3.4 [Making the Simulation](Making-the-Simulation)
 
-4 Running a Simulation (S_main_${TRICK_HOST_CPU}.exe)  
+4 [Running a Simulation](Running-a-Simulation)  
 4.1 Input File  
 4.2 Runtime GUIs  
 4.3 Runtime Output  
