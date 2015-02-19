@@ -33,9 +33,9 @@
 6.11 [Checkpoints](Checkpoints)  
 6.12 MemoryManager  
 6.13 [Integrator](Integrator)  
-6.14 Frame Logging  
-6.15 Debug Pause  
-6.16 Echo Jobs  
+6.14 [Frame Logging](Frame-Logging)  
+6.15 [Debug Pause](Debug-Pause)  
+6.16 [Echo Jobs](Echo-jobs)  
 6.17 Variable Server  
 6.18 Status Message System  
 6.19 Command Line Arguments  
