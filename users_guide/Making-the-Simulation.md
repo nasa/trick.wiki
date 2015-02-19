@@ -66,7 +66,7 @@ Build the model.
 UNIX Prompt> make
 ```
 
-That’s it.
+That's it.
 
 #### Example Of How To Add a Pre-compiled Library to the Simulation
 
@@ -99,6 +99,7 @@ Edit a file called "S_overrides.mk". Append to the TRICK_EXCLDUE variable.
 
 ```
 TRICK_EXCLUDE += /path/to/exclude:/another/path/to/exclude
+```
 
 ### Cleaning Up
 
