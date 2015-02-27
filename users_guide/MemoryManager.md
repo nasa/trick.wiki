@@ -619,3 +619,80 @@ A_store =
         {20, 21, 22, 23}
     };
 ```
+
+### Checkpoint Restore
+
+Restore the checkpoint from the given std::stream:
+```
+int Trick::MemoryManager::read_checkpoint (std::istream *in_s)
+```
+
+Restore the checkpoint from the named file.
+```
+int Trick::MemoryManager::read_checkpoint (const char *filename);
+```
+```
+int TMM_read_checkpoint( const char* filename);
+```
+
+Restore the checkpoint from the given character string.
+```
+int Trick::MemoryManager::read_checkpoint_from_string(const char *s);
+```
+```
+int Trick::MemoryManager::read_checkpoint_from_string(const char *s);
+```
+###Example: Checkpoint Restore from C++
+
+```
+#include "MemoryManager.hh"
+extern trick::MemoryManager* trick_MM;
+
+double* dbl_ptr;
+trick_MM->declare_extern_var( &dbl_ptr, "double* dbl_ptr");
+trick_MM->read_checkpoint_from_string(
+    "double trick_anon_local_0[10];"
+    "trick_anon_local_0 = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0};"
+    "dbl_ptr = &trick_anon_local_0;"
+);
+
+for (int ii=0; ii < 10; ii++) {
+    std::cout << dbl_ptr[ii] << " ";
+}
+std::cout << std::endl;
+```
+Output
+```
+1 2 3 4 5 6 7 8 9 10
+```
+
+### Checkpoint Flags
+A **Reduced Checkpoint** is a less verbose checkpoint. Zero-valued variables are not written to the checkpoint.
+
+```
+void Trick::MemoryManager::set_reduced_checkpoint (bool flag)
+```
+
+```
+void TMM_reduced_checkpoint(int flag);
+```
+
+###Hexfloat Checkpoint
+Floating point values are written in a form that preserves absolute precision.
+
+```
+void Trick::MemoryManager::set_hexfloat_checkpoint (bool flag)
+```
+
+```
+void  TMM_hexfloat_checkpoint(int flag);
+```
+
+### Debugging
+```
+void Trick::MemoryManager::set_debug_level(int level)
+void  TMM_set_debug_level(int level);
+```
+
+
+
