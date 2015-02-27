@@ -504,7 +504,7 @@ double (*A)[3][4] = (double(*)[3][4]) TMM_declare_var_s("double A[3][4]");
 (*A)[2][3] = 23.0;
 ```
 
-![Figure1](images/MM_figure_1.jpg)
+![Figure1](users_guide/images/MM_figure_1.jpg)
 
 ####Checkpoint of Constrained Array
 
@@ -547,7 +547,7 @@ A[2][2] = 22.0;
 A[2][3] = 23.0;
 ```
 
-![Figure2](images/MM_figure_2.jpg)
+![Figure2](users_guide/images/MM_figure_2.jpg)
 
 ####Checkpoint of Unconstrained Array
 ```
@@ -600,7 +600,7 @@ A[2][2] = 22.0;
 A[2][3] = 23.0;
 ```
 
-![Figure3](images/MM_figure_3.jpg)
+![Figure3](users_guide/images/MM_figure_3.jpg)
 
 ####The Checkpoint
 ```
