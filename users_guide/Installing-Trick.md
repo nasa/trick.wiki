@@ -33,7 +33,7 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 
 #### Installing Linux Prerequisites
 
-For rpm based Linux distributions this  yum statement will install all but one package Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
+For rpm based Linux distributions this  yum statement will install all but clang/llvm that Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
 
 ```
 yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
@@ -41,7 +41,7 @@ yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
 ```
 Note: the java version may change from the time of this writing.
 
-For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install all but one package Trick depends on.
+For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install all clang/llvm that Trick depends on.
 
 ```
 sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
