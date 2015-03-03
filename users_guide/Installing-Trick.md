@@ -19,6 +19,7 @@ Trick makes use of some free third party utilities. All the following products a
 Product | Version | Description
 ------- | ------- | -----------
 gcc and g++ | 4.x | Compiler
+clang/llvm  | 3.3 | Compiler for Interface Code Generator
 java        | 1.6  | Java virtual machine used for Trick GUIs
 make        | 3.78 | Handles all makes within Trick
 openmotif   | 2.2.0 | X Window stuff
@@ -26,9 +27,13 @@ perl        | 5.6  | Used for CP, ICG, MIS and various utilities
 python      | 2.6 | Used for input processor
 swig        | 1.3.29 | Used for input processor interface
 
+#### Clang/LLVM compiler and libraries
+
+One program within Trick requires the clang/llvm to compile and link the clang/llvm development libraries.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.
+
 #### Installing Linux Prerequisites
 
-For rpm based Linux distributions this single yum statement will install all packages Trick depends on.  This set of prerequisites was taken from RedHat 6 OS.
+For rpm based Linux distributions this  yum statement will install all but one package Trick depends on.  This set of prerequisites was taken from RedHat 6 OS.
 
 ```
 yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
@@ -36,7 +41,7 @@ yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
 ```
 Note: the java version may change from the time of this writing.
 
-For dpkg based Linux distributions such as Ubuntu 14.10 this single apt-get statement will install all packages Trick depends on.
+For dpkg based Linux distributions such as Ubuntu 14.10 this  apt-get statement will install all but one package Trick depends on.
 
 ```
 sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
