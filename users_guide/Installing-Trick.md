@@ -29,11 +29,11 @@ swig        | 1.3.29 | Used for input processor interface
 
 #### Clang/LLVM compiler and libraries
 
-One program within Trick requires the clang/llvm to compile and link the clang/llvm development libraries.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang see the "--clang" configure option below.
 
 #### Installing Linux Prerequisites
 
-For rpm based Linux distributions this  yum statement will install all but one package Trick depends on.  This set of prerequisites was taken from RedHat 6 OS.
+For rpm based Linux distributions this  yum statement will install all but one package Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
 
 ```
 yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
@@ -41,7 +41,7 @@ yum install bison flex gcc gcc-c++ java-1.7.0-openjdk libxml2-devel make \
 ```
 Note: the java version may change from the time of this writing.
 
-For dpkg based Linux distributions such as Ubuntu 14.10 this  apt-get statement will install all but one package Trick depends on.
+For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install all but one package Trick depends on.
 
 ```
 sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
