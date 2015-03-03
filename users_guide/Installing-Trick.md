@@ -29,7 +29,7 @@ swig        | 1.3.29 | Used for input processor interface
 
 #### Clang/LLVM compiler and libraries
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang see the "--clang" configure option below.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang/llvm see the "--llvm" configure option below.
 
 #### Installing Linux Prerequisites
 
@@ -70,13 +70,7 @@ UNIX Prompt> ./configure [OPTIONS]
 UNIX Prompt> ./configure --help
 ```
 
-The configuration script allows the user to specify the location of many of the compilation tools and libraries that Trick uses. Here are the current options in alphabetical order.
-
-#### Bison
-
---bison=/path/to/bison [/usr/bin/bison]
-
-Bison is parser generator. Bison is only required for Trick developers.
+The configuration script allows the user to specify the location of many of the compilation tools and libraries that Trick uses. The more common options are listed below.  For a full list of configure options run "./configure --help".
 
 #### C compiler
 
@@ -90,17 +84,11 @@ The C compiler. This specifies the default C compiler. The TRICK_CC environment 
 
 The C++ compiler. This specifies the default C++ compiler. The TRICK_CPPC environment variable overrides this value.
 
-#### Distributed MultiThreaded Checkpointing
+#### Clang/LLVM location
 
---dmtcp=/path/to/dmtcp []
+--llvm=/path/to/llvm_root []
 
-The Distributed MultiThreaded Checkpointing (DMTCP) feature is an optional checkpoining tool used by Trick.
-
-#### Flex
-
---flex=/path/to/flex [/usr/bin/flex]
-
-Flex is the fast lexical analyser generator. Flex is only required for Trick developers.
+The clang/LLVM root directory.  This specifies the root directory of the clang/llvm toolset.  clang/LLVM is required when building Trick from source.
 
 #### GNU Scientific Library
 
@@ -114,29 +102,11 @@ The GNU scientific library provides random number generators used by the Trick m
 
 The Google Test application is used in Trick unit testing. Gtest is only required for Trick developers.
 
-#### Linker
-
---ld=/path/to/ld [/usr/bin/c++]
-
-The linker defaults to the same as the C++ compiler.
-
 #### Motif
 
 --motif=/path/to/motif [/usr or /sw]
 
 The openmotif home location. Motif is a required package for Trick compiles.
-
-#### Perl
-
---perl=/path/to/perl [/usr/bin/perl]
-
-Specify an alternative perl Interpreter.
-
-#### Python
-
---python=/path/to/python [/usr/bin/python]
-
-Specify an alternative python Interpreter.
 
 #### SWIG
 
