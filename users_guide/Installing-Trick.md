@@ -120,18 +120,42 @@ The Google Test application is used in Trick unit testing. Gtest is only require
 
 The openmotif home location. Motif is a required package for Trick compiles.
 
+#### Installation Location Prefix
+
+--prefix=/path/to/install/to [/usr/local]
+
+The prefix is the root directory Trick will copy to with make install.
+
 #### SWIG
 
 --swig=/path/to/swig [/usr/bin/swig]
 
 The location of the SWIG executable. SWIG 1.3.29 or greater is required for Trick to compile.
 
-### Recompiling Trick After Installing
+### Compiling Trick
 
-To re-compile Trick post-install:
+To compile Trick:
 
 ```
 UNIX Prompt> cd ${TRICK_HOME}
-UNIX Prompt> make clean
 UNIX Prompt> make
+```
+
+### Installing Trick
+
+The configure script will default Trick installation to /usr/local.  That can be changed using the configure script.
+
+```
+UNIX Prompt> make install
+```
+### Uninstalling Trick
+
+```
+UNIX Prompt> make uninstall
+```
+
+### Cleaning Trick Object Code
+
+```
+UNIX Prompt> make clean
 ```
