@@ -62,10 +62,9 @@ void * Trick::MemoryManager:: declare_var (TRICK_TYPE type,
 ```
 Where:
 
-- [**TRICK_TYPE**](MemoryManager-TRICK_TYPE) is an enmeration type that specifies data types.
-Available types are provided in the following table.
+- **type** specifies the data-type. See [TRICK_TYPE](MemoryManager-TRICK_TYPE).
 - **class_name** is name of a user-defined type. This parameter is only applicable
-if *type* is **TRICK_STRUCTURED**, otherwise it is ignored.
+  if *type* is **TRICK_STRUCTURED**, otherwise it is ignored.
 - **n_stars** is simply the number of pointers (asterisks) in the declaration.
 - **var_name** Optional name of the variable being created.
 - **n_cdims** Number of array dimensions.
