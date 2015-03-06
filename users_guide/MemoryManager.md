@@ -43,6 +43,10 @@ The declaration information is specified entirely in a declaration string.
 void * Trick::MemoryManager:: declare_var (const char *declaration);
 ```
 
+Where:
+
+- declaration is a [declaration string](MemoryManager-Declaration-String).
+
 The next variation of declare_var is a convenience function to allocate an anonymous,
 one dimensional array:
 
@@ -64,7 +68,7 @@ Where:
 
 - **type** specifies the data-type. See [TRICK_TYPE](MemoryManager-TRICK_TYPE).
 - **class_name** is name of a user-defined type. This parameter is only applicable
-  if *type* is **TRICK_STRUCTURED**, otherwise it is ignored.
+  if *type* is TRICK_STRUCTURED, otherwise it is ignored.
 - **n_stars** is simply the number of pointers (asterisks) in the declaration.
 - **var_name** Optional name of the variable being created.
 - **n_cdims** Number of array dimensions.
@@ -94,29 +98,6 @@ and as the two C++ examples above.
 
 double *D = (double*)TMM_declare_var_s("double[3]");
 double *D = (double*)TMM_declare_var_1d("double",3);
-```
-
-###Declaration Strings
-A declaration string provides a description of the contents of a chunk of memory. 
-
-A MemoryManager declaration string consists of four parts from left to right:
-
-1. One type specifier
-2. Zero or more asterisks (pointers)
-3. Zero or one (variable) names
-4. Zero or more bracketed integers 
-
-####Intrinsic Type Specifiers
-"char", "unsigned char", "short", "unsigned short", "int", "unsigned int", "long",
-"unsigned", "float", "double", "long long", "unsigned long long", "bool", "wchar_t"
-
-####User Defined Type Specifiers
-
-```
-<user-defined-type> ::= NAME
-                      | <user-defined-type> ":" ":" NAME
-
-NAME ::=  [_a-zA-Z][_a-zA-Z0-9:]*
 ```
 
 ### Allocation Examples
