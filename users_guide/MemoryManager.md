@@ -1,43 +1,51 @@
 ## Trick Memory Manager
 
-The Job of Trick Memory Management :
-
-- Maintain a list of memory allocations and their associated names, and data types (a.k.a variables).
-- Provide services based on the cataloged information such as:
-  -  Creating new data type instances. (Memory allocation).
-  -  Catalog pre-existing memory allocations.
-  -  Writing values in memory to a file or stream. (checkpointing).
-  -  Reading values from a file (or stream) back into memory (checkpoint-restore).
-  -  Debugging help.
+The Memory Manager
+- Maintains a list of memory objects with their associated data-types and optional names.
+- Provides services based on this information such as:
+  -  Creating and cataloging new data-type instances. (Memory allocation).
+  -  Cataloging pre-existing memory objects.
+  -  Writing the definitions and values of these memory objects to a checkpoint file or stream.
+  -  Reading the definitions and values from a checkpoint file or stream and restoring the original
+     objects back into memory
+  -  Debugging to see exactly what is happening.
   -  C and C++ interfaces.
 
-Makes other services possible, such as :
-
+This makes other services possible, such as :
 - Data recording
 - Variable Server
+  - Trick Sim Control Panel
+  - Trick Strip Chart
+  - TrickView (TV) Variable Viewer
+  - Third-party simulation clients
 
-### Memory Managers C and C++ Interfaces
-
-The C++ header MemoryManager header file is: *MemoryManager.hh*
-The C interface header file is: *memorymanager_c_intf.h*
-
-Both are located at:
-$TRICK_HOME/trick_source/sim_services/MemoryManager/include/
-
-Within a Trick simulation there is only one Memory Manager, named **trick_MM**.
-Before calling it directly in C++, you will need to add the following:
+### Memory Manager Interfaces
+A Trick simulation contains exactly one Memory Manager. One can access it as follows:
 
 ```
+#include "MemoryManager.hh"
 extern Trick::MemoryManager* trick_MM;
 ```
+From 'C' code, the Memory Manager can be accessed using a set of wrapper functions
+declared in *memorymanager_c_intf.h*
 
-### Memory Allocation
+### Registering an Object
+The Memory Manager can either register a supplied object or it can allocate an
+object as described by its declaration, and then register it. Here *object* just
+means a chunk of memory that one would get by calling malloc, new, or mmap.
+Registering the object associates it with a type-declaration and a name.
 
-To allocate Trick-managed memory several variations of
-void * Trick::MemoryManager::declare_var() is available.
+To allocate and then register an object, one would use a variant of the Memory
+Manager member-function *declare_var()*. To register an existing object, one
+would use a variant of *declare_extern_var()*. For each variant of declare_var()
+there is a corresponding variant of declare_extern_var(). Their argument lists
+are identical except that the first argument of declare_extern_var() is a pointer
+to the supplied object.
 
-The following is the variation most commonly used by Trick simulation developers.
-The declaration information is specified entirely in a declaration string.
+The following are the three variants of  *declare_var()* :
+
+The first is the most commonly used. The declaration information is
+specified entirely in a declaration string.
 
 ```
 void * Trick::MemoryManager:: declare_var (const char *declaration);
@@ -47,14 +55,14 @@ Where:
 
 - declaration is a [declaration string](MemoryManager-Declaration-String).
 
-The next variation of declare_var is a convenience function to allocate an anonymous,
+The next variation is a convenience function to allocate an anonymous,
 one dimensional array:
 
 ```
 void * Trick::MemoryManager:: declare_var (const char *type_spec, int n_elems);
 ```
 
-The following variation is the the most flexible.
+The final variation is the the most flexible, but also the most complex.
 
 ```
 void * Trick::MemoryManager:: declare_var (TRICK_TYPE type,
@@ -74,21 +82,16 @@ Where:
 - **n_cdims** Number of array dimensions.
 - **cdims** Sizes of each dimension.
 
-### Example Memory Allocation using C++ Interface
+### Example Allocations using C and C++ Interfaces
 
+The following two *declare_var* calls do exactly the same thing.
 
 ```
 #include "MemoryManager.hh"
 extern trick::MemoryManager* trick_MM;
-```
-The following two calls do exactly the same thing.
-
-```
 double *D = (double*)trick_MM->declare_var("double[3]");
 double *D = (double*)trick_MM->declare_var("double",3);
 ```
-
-### Example Memory Allocation using C Interface
 
 The following two calls do exactly the same thing as each other,
 and as the two C++ examples above.
@@ -265,20 +268,38 @@ To ask the Memory Manager to catalog a chunk of memory that has already been all
 
 C++ Interface
 ```
-void * Trick::MemoryManager:: declare_extern_var (void* address, const char *declaration);
+void * Trick::MemoryManager::declare_extern_var ( void* address,
+                                                  const char *declaration);
 
-void * Trick::MemoryManager: declare_extern_var(void *address, const char *element_definition, int n_elems);
+void * Trick::MemoryManager: declare_extern_var( void *address,
+                                                const char *element_definition,
+                                                int n_elems);
 
-void * Trick::MemoryManager: declare_extern_var(void *address, TRICK_TYPE type, std::string class_name, int n_stars, std::string var_name, int n_cdims, int *cdims);
+void * Trick::MemoryManager: declare_extern_var( void *address,
+                                                 TRICK_TYPE type,
+                                                 std::string class_name,
+                                                 int n_stars,
+                                                 std::string var_name,
+                                                 int n_cdims,
+                                                 int *cdims);
 ```
 
 C Interface
 ```
-void* TMM_declare_ext_var_s( void* addr, const char* declaration);
+void* TMM_declare_ext_var_s( void* addr,
+                             const char* declaration);
 
-void* TMM_declare_ext_var_1d( void* addr, const char* elem_decl, int e_elems);
+void* TMM_declare_ext_var_1d( void* addr,
+                              const char* elem_decl,
+                              int e_elems);
 
-void* TMM_declare_ext_var( void* addr, TRICK_TYPE type, const char*class_name, int n_stars, const char* var_name, int n_cdims, int *cdims);
+void* TMM_declare_ext_var( void* addr,
+                           TRICK_TYPE type,
+                           const char*class_name,
+                           int n_stars,
+                           const char* var_name,
+                           int n_cdims,
+                           int *cdims);
 ```
 
 ###Local and External Memory
