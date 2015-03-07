@@ -45,17 +45,13 @@ to the supplied object.
 The following are the three variants of  *declare_var()* :
 
 The first is the most commonly used. The declaration information is
-specified entirely in a declaration string.
+specified entirely in a [declaration string](MemoryManager-Declaration-String).
 
 ```
 void * Trick::MemoryManager:: declare_var (const char *declaration);
 ```
 
-Where:
-
-- declaration is a [declaration string](MemoryManager-Declaration-String).
-
-The next variation is a convenience function to allocate an anonymous,
+The next variant is a convenience function to allocate an anonymous,
 one dimensional array:
 
 ```
@@ -73,7 +69,6 @@ void * Trick::MemoryManager:: declare_var (TRICK_TYPE type,
                                            int *cdims);
 ```
 Where:
-
 - **type** specifies the data-type. See [TRICK_TYPE](MemoryManager-TRICK_TYPE).
 - **class_name** is name of a user-defined type. This parameter is only applicable
   if *type* is TRICK_STRUCTURED, otherwise it is ignored.
@@ -98,14 +93,13 @@ and as the two C++ examples above.
 
 ```
 #include "memorymanager_c_intf.h"
-
 double *D = (double*)TMM_declare_var_s("double[3]");
 double *D = (double*)TMM_declare_var_1d("double",3);
 ```
 
 ### Allocation Examples
 
-Allocation of an anonymous singleton of type double:
+Allocation of an anonymous double:
 
 ```
 double *D = (double*)TMM_declare_var_s("double");
@@ -123,7 +117,7 @@ Allocation of an anonymous array of 3 pointers to double:
 double **D = (double**) TMM_declare_var_s("double*[3]");
 ```
 
-Allocation of a named singleton of type double:
+Allocation of a named double:
 
 ```
 double *D = (double*)TMM_declare_var_s("double mydbl"); 
@@ -135,7 +129,7 @@ Allocation of a named array of 3 Pointers to double:
 double **D = (double**)TMM_declare_var_s("double* mydbl[3]");
 ```
 
-Allocation of a named singleton of user-defined type "BAR":
+Allocation of a named object of user-defined type "BAR":
 
 ```
 BAR *D = (BAR*)TMM_declare_var_s("BAR mydbl");
