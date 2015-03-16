@@ -1,8 +1,7 @@
-###Declaration Strings
-A declaration string provides a description of the contents of a chunk of memory. 
+###Memory Manager Declaration
+A declaration provides a data type description of a chunk of memory.
 
-A MemoryManager declaration string consists of four parts from left to right:
-
+A MemoryManager declaration consists of four parts from left to right:
 1. One type specifier
 2. Zero or more asterisks (pointers)
 3. Zero or one (variable) names
