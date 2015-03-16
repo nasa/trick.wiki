@@ -159,7 +159,7 @@ TV records the value of every variable in the variable table each time the Varia
 The Settings dialog can be accessed via the **File** menu and allows the user to alter the behavior of TV.
 See [Runtime GUIs](https://github.com/nasa/Trick/wiki/Runtime-GUIs) for a detailed description of Application Behavior and Cycle Period options.
 
-![](https://github.com/nasa/Trick/wiki/users_guide/images/tv/Settings.jpg)
+![](https://github.com/nasa/Trick/wiki/users_guide/images/tv/Settings.png)
 
 ###### Variable Tree Order
 
