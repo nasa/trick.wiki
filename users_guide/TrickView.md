@@ -3,7 +3,7 @@ Trick View (hereafter referred to as TV) is a graphical user interface that allo
 #### Launching
 TV can be launched via one of:
 
-- From the [Simulation Control Panel](SimControlPanel), under the **Actions** menu.
+- From the [Simulation Control Panel](https://github.com/nasa/Trick/wiki/SimControlPanel), under the **Actions** menu.
 
 ![Launching Trick View from the Simulation Control Panel](https://github.com/nasa/Trick/wiki/users_guide/images/tv/Launch.jpg)
 
