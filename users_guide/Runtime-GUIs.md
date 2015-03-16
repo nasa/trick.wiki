@@ -4,7 +4,7 @@ Trick provides the following graphical user interfaces:
 
 Send control commands to and view the status of a simulation.
 
-### Trick View
+### [Trick View](../TrickView)
 
 Browse and modify a simulation's variables while it's running. Launch integrated strip charts.
 
