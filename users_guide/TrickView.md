@@ -1,28 +1,26 @@
-### Trick View
-
 Trick View (hereafter referred to as TV) is a graphical user interface that allows users to view and modify Trick-managed variables in a simulation while it is running. It also provides for the launching of integrated strip charts and can save and restore lists of variables and their associated strip charts.
 
 #### Launching
 TV can be launched via one of:
 
-- From the [Simulation Control Panel](SimControlPanel.md), under the **Actions** menu.
+- From the [Simulation Control Panel](SimControlPanel), under the **Actions** menu.
 
 ![](https://github.com/nasa/Trick.wiki/users_guide/images/tv/Launch.jpg)
 
- - From the command line:
-   `tv [options]`
+ - From the command line:  
+   `tv [options]`  
    The TV launch script is located in $TRICK_HOME/bin. Pass `--help` for a description of available options.
 
-For additional launching options, see [Automatically Launching Applications](Runtime-GUIs.md).
+For additional launching options, see [Automatically Launching Applications](Runtime-GUIs#automatically-launching-applications).
 
 #### Automatically Opening Files
 
 Files that are to be automatically opened when TV launches can be specified via one of:
 
-- From the command line, use the `--open` option.
+- From the command line, use the `--open` option.  
   File paths are relative to the directory from which TV launches.
 
-- From the input file or user model code, use `Trick::TrickView::set_auto_open_file`.
+- From the input file or user model code, use `Trick::TrickView::set_auto_open_file`.  
   File paths are relative to the directory containing the S_main executable.
 
 Opening a TV file will overwrite the current cycle period or any argument to `--cycle` with the value from the file, subject to the minimum cycle period.
@@ -31,10 +29,10 @@ Opening a TV file will overwrite the current cycle period or any argument to `--
 
 Files that are to be automatically opened and set when TV launches can be specified via one of:
 
-- From the command line, use the `--openSet` option.
+- From the command line, use the `--openSet` option.  
   File paths are relative to the directory from which TV launches.
 
-- From the input file or user model code, use `Trick::TrickView::set_auto_open_and_set_file`.
+- From the input file or user model code, use `Trick::TrickView::set_auto_open_and_set_file`.  
   File paths are relative to the directory containing the S_main executable.
 
 Opening a TV file will overwrite the current cycle period or any argument to `--cycle` with the value from the file, subject to the minimum cycle period.
@@ -43,10 +41,10 @@ Opening a TV file will overwrite the current cycle period or any argument to `--
 
 Files that are to be automatically set when TV launches can be specified via one of:
 
-- From the command line, use the `--set` option.
+- From the command line, use the `--set` option.  
   File paths are relative to the directory from which TV launches.
 
-- From the input file or user model code, use `Trick::TrickView::set_auto_set_file`.
+- From the input file or user model code, use `Trick::TrickView::set_auto_set_file`.  
   File paths are relative to the directory containing the S_main executable.
 
 #### Strip-Chart-Only Mode
@@ -92,10 +90,10 @@ The monitor button displays the current state of the monitor and allows the user
 
 The variable buttons affect variables in the variable table. From left to right, they are:
 
-- **Strip Chart**
+- **Strip Chart**  
   Launches a strip chart that will plot all selected variables on the same graph while the simulation is running.
 
-- **Delete**
+- **Delete**  
   Removes the selected variables from the variable table and all strip charts.
 
 ##### Variable Hierarchy Tree
@@ -130,7 +128,7 @@ Multiple, non-contiguous selections are allowed and may be used to affect mass v
 
 ###### Invalid References
 
-Variables that the Variable Server failed to resolve display values of **<Invalid Reference>** and are highlighted in red. Such a variable's value and units cannot be changed, but its name can still be modified for the purpose of adding new variables.
+Variables that the Variable Server failed to resolve display values of **\<Invalid Reference\>** and are highlighted in red. Such a variable's value and units cannot be changed, but its name can still be modified for the purpose of adding new variables.
 
 ##### Manual Entry Field
 
@@ -142,7 +140,7 @@ Note that pointers cannot be dereferenced using the pointer dereference operator
 
 ##### Purge Button
 
-The purge button removes all variables from the variable table that have a value of **<Invalid Reference>**.
+The purge button removes all variables from the variable table that have a value of **\<Invalid Reference\>**.
 
 ##### Resolve Button
 
@@ -159,7 +157,7 @@ TV records the value of every variable in the variable table each time the Varia
 ##### Settings
 
 The Settings dialog can be accessed via the **File** menu and allows the user to alter the behavior of TV.
-See [Runtime GUIs](Runtime-GUIs.md) for a detailed description of Application Behavior and Cycle Period options.
+See [Runtime GUIs](https://github.com/nasa/Trick/wiki/Runtime-GUIs) for a detailed description of Application Behavior and Cycle Period options.
 
 ![](https://github.com/nasa/Trick.wiki/users_guide/images/tv/Settings.jpg)
 
@@ -167,13 +165,13 @@ See [Runtime GUIs](Runtime-GUIs.md) for a detailed description of Application Be
 
 The order in which the variable hierarchy is displayed has three options:
 
-- **None**
+- **None**  
   Top-level variables are sorted alphabetically A to Z. Lower-level variables are sorted according to their order of declaration within the simulation.
 
-- **Ascending Alphabetical**
+- **Ascending Alphabetical**  
   Variables are sorted alphabetically A to Z.
 
-- **Descending Alphabetical**
+- **Descending Alphabetical**  
   Variables are sorted alphabetically Z to A.
 
 ###### Variable Addition
@@ -204,26 +202,26 @@ Strip charts allow users to plot variables in the variable table in real-time. T
 
 The domain axis panel allows the user to affect the range of the domain axis.
 
-- **All**
+- **All**  
   The domain axis will continuously adjust to contain the entirety of all plotted variables' domain values.
 
-- **Strip**
+- **Strip**  
   The domain axis will continuously scroll such that the latest sub-set (as set by the adjacent text box) of domain values is contained.
 
-- **Fixed**
+- **Fixed**  
   The domain axis will not automatically change.
 
 ##### Display Panel
 
 The display panel allows the user to specify whether or not the chart should display certain features.
 
-- **Lines**
+- **Lines**  
   When enabled, lines will be drawn between the data points.
 
-- **Points**
+- **Points**  
   When enabled, the data points themselves will be drawn.
 
-- **Legend**
+- **Legend**  
   When enabled, the chart's legend will be shown.
 
 ##### Variables Panel
@@ -234,26 +232,26 @@ The variables panel allows the user to add and remove dependent variables, and t
 
 Right-clicking the plot area will display a context menu with the following options:
 
-- **Properties**
+- **Properties**  
   Opens a dialog allowing the user to customize the plot as described below.
 
-- **Copy**
+- **Copy**  
   Copies the plot to the clipboard, allowing the user to paste the content into other applications.
 
-- **Save As...**
+- **Save As...**  
   Opens a dialog allowing the user to save the plot as a PNG file.
 
-- **Print...**
+- **Print...**  
   Opens a dialog allowing the user to print the plot.
 
-- **Zoom In**
+- **Zoom In**  
   Zooms in either or both axes. This can also be achieved by left-click-dragging a box from its top-left to bottom-right
   corner.
 
-- **Zoom Out**
+- **Zoom Out**  
   Zooms out either or both axes. This can also be achieved by left-click-dragging any other way than described above.
 
-- **Auto Range**
+- **Auto Range**  
   Automatically adjusts one or both axes.
 
 ##### Chart Properties Dialog
@@ -279,7 +277,7 @@ The **Other** tab allows the user to set the background color of the area surrou
 
 TV files allow the user to store the states of the variable table and any existing strip charts to persistent memory. This saves configuration time for commonly used variable lists and strip chart selections.
 
-TV files are stored as XML, the schema for which can be found at <a href="../../java/src/trick/tv/resources/tv.xsd">tv.xsd</a>. Trick 15 TV files are not backwards compatible with any previous version of Trick. However, a script exists to convert Trick 13 TV files. See ${TRICK_HOME}/bin/convert_tv_file.
+TV files are stored as XML, the schema for which can be found at [here](https://github.com/nasa/Trick/trick_source/java/src/trick/tv/resources/tv.xsd). Trick 15 TV files are not backwards compatible with any previous version of Trick. However, a script exists to convert Trick 13 TV files. See ${TRICK_HOME}/bin/convert_tv_file.
 
 While it is possible to manually modify TV files, users do so at their own risk. TV only checks that a file is well-formed. No further validation is performed.
 
