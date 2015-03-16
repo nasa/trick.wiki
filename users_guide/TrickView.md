@@ -61,25 +61,25 @@ Note that you must provide a TV file to be automatically opened as described abo
 
 The GUI pictured below may have a different look and feel based on the architecture of the machine on which it is running, but the functionality will remain the same.
 
-![](https://github.com/nasa/Trick/wiki/users_guide/images/tv/TrckView.jpg)
+![](https://github.com/nasa/Trick/wiki/users_guide/images/tv/TrickView.jpg)
 
 ##### File Buttons
 
-The file buttons provide for persistent storage of lists of variables of interest. From left to right, they are:
+The file buttons provide persistent storage of variable lists. From left to right, they are:
 
-- **New**
+- **New**  
   Clears the variable table.
 
-- **Open**
+- **Open**  
   Opens a dialog allowing the user to select a TV file. The variable table will be cleared and replaced by the variables from the file. The saved cycle period and any strip charts will be restored.
 
-- **Open And Set**
+- **Open And Set**  
   Opens a dialog allowing the user to select a TV file. The variable table will be cleared and replaced by the variables from the file. Additionally, the variables will be set to their corresponding values in the file. The saved cycle period and any strip charts will be restored.
 
-- **Set**
+- **Set**  
   Opens a dialog allowing the user to select a TV file. The variables listed in the file will be set to their corresponding values in the file. The variable table, cycle period, and any strip charts will be unaffected.
 
-- **Save**
+- **Save**  
   Opens a dialog allowing the user to specify a file name. The variables in the variable table and their associated information, the cycle period, and any strip charts will be written to the file.
 
 ##### Monitor Button
