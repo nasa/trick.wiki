@@ -33,14 +33,27 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 
 #### Installing Linux Prerequisites
 
-For rpm based Linux distributions this  yum statement will install everything but clang/llvm and java that Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
+For rpm based Linux distributions this yum statement will install everything but clang/llvm and java that Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
 
 ```
 yum install bison flex gcc gcc-c++ libxml2-devel make \
- openmotif openmotif-devel perl-Data-Dumper python-devel perl swig zlib-devel
+ openmotif openmotif-devel python-devel perl swig zlib-devel
 ```
-The javac compiler must be installed.  The java packages to install differs between RedHat/Fedora versions.
 
+For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install everything except clang/llvm that Trick depends on.
+
+```
+sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
+ libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
+```
+
+##### Java
+
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+OpenJDK is available through the system package installer.
+ 
 For RedHat 6/7
 
 ```
@@ -53,13 +66,12 @@ For Fedora 21 (March 2015)
 yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
 ```
 
-For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install everything except clang/llvm that Trick depends on.
+For Ubuntu 14.10 (March 2015)
 
 ```
-sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
- libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
+sudo apt-get openjdk-7-jdk
 ```
-Note: the java version may change from the time of this writing.
+Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confusion.  Both the Oracle JDK and OpenJDK use the alternatives program to tell the system which java to use.  But the OpenJDK packages are inconsistent in their alternatives priority settings, leading to unintuitive installation results.
 
 #### Installing Mac Prerequisites
 
