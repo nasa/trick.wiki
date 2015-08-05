@@ -29,7 +29,24 @@ swig        | 1.3.29 | Used for input processor interface
 
 #### Clang/LLVM compiler and libraries
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  Go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang/llvm see the "--llvm" configure option below.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the system package managers on most OSes.
+
+For RedHat based OSes install [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) (EPEL) to access clang/llvm rpms.
+```
+yum install llvm-static clang-devel
+```
+For Ubuntu based OSes clang/llvm is available in the main repository.
+```
+apt-get install llvm llvm-dev clang libclang-dev
+```
+For Macs, clang/llvm is available through Homebrew.
+```
+brew install llvm --with-clang
+# configure Trick with the following option
+./configure --with-llvm=/usr/local/opt/llvm
+```
+
+Alternatively, go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang/llvm see the "--with-llvm" configure option below.
 
 #### Installing Linux Prerequisites
 
@@ -75,7 +92,20 @@ Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confus
 
 #### Installing Mac Prerequisites
 
-Lots of stuff here.
+(June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
+
+1.  Download Xcode
+2.  xcode-select --install
+3.  open xcode, go to preferences->locations->select command line tools  
+Install Homebrew (assumes bash)  
+4.  ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+5.  brew install caskroom/bask/brew-cask
+6.  brew cask install java
+7.  brew cask install xquartz
+8.  brew install llvm --with-clang
+9.  brew install swig  
+Configure Trick to use llvm from brew install directory  
+10. ./configure --with-llvm=/usr/local/opt/llvm
 
 ### Trick Installation
 
@@ -98,51 +128,35 @@ The configuration script allows the user to specify the location of many of the 
 
 #### C compiler
 
---cc=/path/to/cc [/usr/bin/cc]
-
-The C compiler. This specifies the default C compiler. The TRICK_CC environment variable overrides this value.
+Set the CC environment variable before running configure.  The TRICK_CC environment variable will override this value.
 
 #### C++ compiler
 
---cxx=/path/to/cxx [/usr/bin/c++]
-
-The C++ compiler. This specifies the default C++ compiler. The TRICK_CPPC environment variable overrides this value.
+Set the CXX environment variable before running configure.  The TRICK_CPPC environment variable overrides this value.
 
 #### Clang/LLVM location
 
---llvm=/path/to/llvm_root []
+--with-llvm=/path/to/llvm_root []
 
 The clang/LLVM root directory.  This specifies the root directory of the clang/llvm toolset.  clang/LLVM is required when building Trick from source.
 
 #### GNU Scientific Library
 
---gsl=/path/to/gsl []
+--witn-gsl=/path/to/gsl []
 
 The GNU scientific library provides random number generators used by the Trick math library. It is an optional package.
 
 #### Google Test
 
---gtest=/path/to/gtest []
+--with-gtest=/path/to/gtest []
 
 The Google Test application is used in Trick unit testing. Gtest is only required for Trick developers.
-
-#### Motif
-
---motif=/path/to/motif [/usr or /sw]
-
-The openmotif home location. Motif is a required package for Trick compiles.
 
 #### Installation Location Prefix
 
 --prefix=/path/to/install/to [/usr/local]
 
 The prefix is the root directory Trick will copy to with make install.
-
-#### SWIG
-
---swig=/path/to/swig [/usr/bin/swig]
-
-The location of the SWIG executable. SWIG 1.3.29 or greater is required for Trick to compile.
 
 ### Compiling Trick
 
