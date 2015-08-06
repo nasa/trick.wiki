@@ -31,9 +31,9 @@ swig        | 1.3.29 | Used for input processor interface
 
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the system package managers on most OSes.
 
-For RedHat based OSes install [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) (EPEL) to access clang/llvm rpms.
+For RedHat based OSes install [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) (EPEL) to access clang/llvm rpms.  For RedHat 7 install the following packages
 ```
-yum install llvm-static clang-devel
+yum install llvm llvm-devel llvm-static clang clang-devel
 ```
 For Ubuntu based OSes clang/llvm is available in the main repository.
 ```
