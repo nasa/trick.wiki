@@ -99,7 +99,7 @@ Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confus
 3.  open xcode, go to preferences->locations->select command line tools  
 Install Homebrew (assumes bash)  
 4.  ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-5.  brew install caskroom/bask/brew-cask
+5.  brew install caskroom/cask/brew-cask
 6.  brew cask install java
 7.  brew cask install xquartz
 8.  brew install llvm --with-clang
