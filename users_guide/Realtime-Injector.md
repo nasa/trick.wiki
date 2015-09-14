@@ -7,6 +7,7 @@ as a top of frame job ensuring thread-safe variable operations.
 
 ```
 trick.rti_add( char * var_name , long long value)
+trick.rti_add( char * var_name , double value)
 trick.rti_fire( unsigned int thread_id)
 ```
 
