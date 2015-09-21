@@ -38,6 +38,7 @@ template < typename U > class Ca : public B<U> {
         U ca ;
 } ;
 
+// Trick does not currently write out the %template statement for specifically inherited template
 #ifdef SWIG
 %template(Bshort) B<short> ;
 #endif
@@ -51,6 +52,8 @@ class Cb : public B<short> {
         double cb ;
 } ;
 
+// Trick does not create %template statements for lower level inherited classes.  B<float>
+// is created by Cb<float>
 #ifdef SWIG
 %template(Bfloat) B<float> ;
 #endif
