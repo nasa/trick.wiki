@@ -62,7 +62,7 @@ class D {
     public:
         // Trick sees these template variables and auto generates
         // %template(Bdouble) B< double >
-        // %template(Cafloat) Ca< floaSystemMessageCache: init
+        // %template(Cafloat) Ca< float >
         B< double > my_b;
         Ca< float > my_ca;
         Cb my_cb;
