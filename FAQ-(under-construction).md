@@ -3,6 +3,7 @@
 * [Does Trick work with MatLab/Simulink?](#trickMatlab)
 * [Does Trick work with Core Flight Software (CFS)?](#trickCFS)
 * [Will Trick be ported to Windows?](#trickWindows)
+* [I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?](#trickMacPackageManager)
 
 ##Simulation Building
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
@@ -30,6 +31,8 @@ Yes, Trick and CFS can work together.  However, the software interfacing Trick a
 ####<a name="trickWindows">Will Trick be ported to Windows?</a>
 Not an option until Windows is POSIX compliant.  POSIX compatibility in Windows is highly unlikely.
 
+####<a name="trickMacPackageManager">I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?</a>
+Homebrew.
 ***
 ###Simulation Building
 ####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
