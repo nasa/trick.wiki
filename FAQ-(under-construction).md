@@ -5,9 +5,7 @@
 
 ***
 ####<a name="templateLimitations">Input file template limitations</a>
-Trick input files understand a lot about templates, but there are a couple of limitations when using them.  
-
-1.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
+Trick input files understand a lot about templates, but there is a limitations when using them.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
 
 ```c++
 template < typename T > class A {
