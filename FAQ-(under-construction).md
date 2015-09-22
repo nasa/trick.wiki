@@ -1,6 +1,8 @@
 ##Trick Versions
 * [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
 
+##Simulation Building
+* [How can I create a model library to save compilation time?](#simBuildLibrary)
 ##Input File
 * [Can I access class protected/private variables?](#inputfilePrivate)
 * [Are there faster ways to implement events?](#inputfileFasterEvents)
@@ -14,7 +16,51 @@
 ###Trick Versions
 ####<a name="trickVersions">What are the differences between Trick versions 13, 15, and 16?</a>
 The difference between Trick 13 and 15 is Trick 13 is closed source, and Trick 15 is open source.  99% of Trick 13 matched Trick 15 with the exception of a couple of 3rd party directories we do now maintain and cannot open source.  The main difference between Trick 15 and 16 (as of 9/22/15) is the organization of files found in Trick.  We have moved many of the files in Trick to better match the directory and file naming conventions of typical Linux/Mac OSX programs.  There is very little functionality changes between 15 and 16.
-  
+
+***
+###Simulation Building
+####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
+Collections of models, or even one model, may be compiled into a library to use with simulations.  Each model set may be organized differently, but all simulation compatible libraries follow the same concepts.  These instructions were written 9/22/15.
+
+1.  Create a file named S_source.hh.  The contents of S_source.hh contains a list of header files a simulation may need input file and/or memory manager access.  Memory manager access includes the ability to data record and checkpoint variables.
+
+2.  Create a bootstrap Makefile that runs Trick's trick-ICG and convert_swig utilities on the S_source.hh file to create the auto generated I/O code giving Trick input file and memory manager access.  The bootstrap makefile should also include a rule to create a library specific makefile.  The library specific makefile will include rules to compile all of the library object code files as well as rules to compile the auto-generated code outputted by trick-ICG and convert_swig.  Here is an example of a bootstrap makefile.
+
+```makefile
+ICG_EXE = ${TRICK_HOME}/bin/trick-ICG
+CONVERT_SWIG = ${TRICK_HOME}/libexec/trick/convert_swig
+
+MY_MODEL_LIB_HOME = -I${MY_MODEL_LIB}/models
+TRICK_CFLAGS += ${MY_MODEL_LIB_HOME}
+TRICK_CXXFLAGS += ${MY_MODEL_LIB_HOME}
+
+all: Makefile_my_model_lib
+# create_my_model_object_code_rules is a script to create the library specific makefile
+Makefile_my_model_lib: ICG convert_swig
+    ./create_my_model_object_code_rules
+    $(MAKE) -f Makefile_my_model_lib
+ICG:
+    $(ICG_EXE) ${TRICK_CXXFLAGS} S_source.hh
+convert_swig: ICG
+    ${TRICK_HOME}/libexec/trick/make_makefile_swig
+clean:
+    rm -rf build trick Makefile_my_model_lib
+```
+3.  A script to generate the makefile to compile the model source and auto-generated code as well as bundle all objects into a library.  Here are some pseudo code makefile rules.
+
+```makefile
+# Some possible patterns to build library objects.  These lines will not work generically
+objs/model_object0.o : model_src_file.cpp
+    ${TRICK_CPPC) ${TRICK_CXXFLAGS) -I${<D} -I${<D}/../include -c $< -o $@
+# For auto generated attribute code
+objs/attr_object0.o : build/<path to model_home>/io_header.cpp
+    ${TRICK_CPPC) ${TRICK_CXXFLAGS) -c $< -o $@
+# For SWIG auto generated code
+objs/swig_object0.o : build/<path to model_home>/header.i
+    ${SWIG} ${TRICK_INCLUDE} ${TRICK_DEFINES} ${TRICK_VERSIONS} -c++ -python -includeall -ignoremissing -w201,362,389,451 -outdir ${PWD}/trick -o build/<path to model_home>/header.i
+    ${TRICK_CPPC) ${TRICK_CXXFLAGS} ${SWIG_CFLAGS} -c build/<path to model_home>/py_header.cpp -o $@ 
+```
+
 ***
 ###Input File
 ####<a name="inputfilePrivate">Can I access class protected/private variables?</a>
