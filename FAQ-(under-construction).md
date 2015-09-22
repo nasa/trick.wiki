@@ -1,3 +1,6 @@
+##Trick Versions
+* [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
+
 ##Input File
 * [Can I access class protected/private variables?](#inputfilePrivate)
 * [Are there faster ways to implement events?](#inputfileFasterEvents)
@@ -7,6 +10,11 @@
 * [Are there input file template limitations?](#templateLimtations)
 * [How do I use inherited templates in the input file?](#templateInherit)
 
+***
+###Trick Versions
+####<a name="trickVersions">What are the differences between Trick versions 13, 15, and 16?</a>
+The difference between Trick 13 and 15 is Trick 13 is closed source, and Trick 15 is open source.  99% of Trick 13 matched Trick 15 with the exception of a couple of 3rd party directories we do now maintain and cannot open source.  The main difference between Trick 15 and 16 (as of 9/22/15) is the organization of files found in Trick.  We have moved many of the files in Trick to better match the directory and file naming conventions of typical Linux/Mac OSX programs.  There is very little functionality changes between 15 and 16.
+  
 ***
 ###Input File
 ####<a name="inputfilePrivate">Can I access class protected/private variables?</a>
