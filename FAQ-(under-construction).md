@@ -28,7 +28,7 @@ Yes, Trick and Mathlab/Simulink can work together.  Mathworks has developed a pa
 Yes, Trick and CFS can work together.  However, the software interfacing Trick and CFS is not actively maintained, nor is the software available as open source software at this time.
 
 ####<a name="trickWindows">Will Trick be ported to Windows?</a>
-Not an option unless Windows is POSIX compliant.  POSIX compatibility in Windows is currently highly unlikely.
+Not an option until Windows is POSIX compliant.  POSIX compatibility in Windows is highly unlikely.
 
 ***
 ###Simulation Building
