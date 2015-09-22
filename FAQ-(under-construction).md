@@ -2,6 +2,7 @@
 * [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
 * [Does Trick work with MatLab/Simulink?](#trickMatlab)
 * [Does Trick work with Core Flight Software (CFS)?](#trickCFS)
+* [Will Trick be ported to Windows?](#trickWindows)
 
 ##Simulation Building
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
@@ -25,6 +26,9 @@ Yes, Trick and Mathlab/Simulink can work together.  Mathworks has developed a pa
 
 ####<a name="trickCFS">Does Trick work with Core Flight Software (CFS)</a>
 Yes, Trick and CFS can work together.  However, the software interfacing Trick and CFS is not actively maintained, nor is the software available as open source software at this time.
+
+####<a name="trickWindows">Will Trick be ported to Windows?</a>
+Not an option unless Windows is POSIX compliant.  POSIX compatibility in Windows is currently highly unlikely.
 
 ***
 ###Simulation Building
