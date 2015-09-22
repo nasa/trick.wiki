@@ -1,9 +1,40 @@
-###Templates
+##Input File
+* [Accessing class protected/private variables](#inputfilePrivate)
+
+##Templates
 
 * [Input file template limitations](#templateLimtations)
 * [Inheriting from Templates and SWIG](#templateInherit)
 
 ***
+###Input File
+####<a name="inputfilePrivate">Accessing class protected/private variables</a>
+If the Trick memory manager and init attribute function is made a friend of a class, we are able to access protected/private variables in the input file through the memory manager.
+
+```c++
+class A {
+  // This class triggers Trick to process protected/private variables
+  friend class InputProcessor ;
+  // This friend function follows this naming convention "void init_attr ## <class_name>()"
+  friend void init_attrA() ;
+  private:
+    int ii ;
+} ;
+```
+
+Input File statements
+```python
+# Direct access will fail
+my_sim_object.a.ii = 1  #fails
+var = my_sim_object.a.ii  #fails
+
+# Use the var_set and var_get commands to access protected/private variables
+trick.var_set("my_sim_object.a.ii", 1)
+var = trick.var_get("my_sim_object.a.ii")
+```
+
+***
+###Templates
 ####<a name="templateLimitations">Input file template limitations</a>
 Trick input files understand a lot about templates, but there is a limitations when using them.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
 
@@ -27,7 +58,7 @@ var = my_sim_object.b.a[1].t = 2 # fails
 
 # use these memory manager calls instead
 trick.var_set("my_sim_object.b.a[1].t", 1)
-var = trick.get_value_by_ref_name("my_sim_object.b.a[1].t")
+var = trick.var_get("my_sim_object.b.a[1].t")
 ```
 
 ####<a name="templateInherit">Inheriting from Templates and SWIG</a>
