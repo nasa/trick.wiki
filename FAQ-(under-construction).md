@@ -7,6 +7,7 @@
 * [Which versions of Java work with Trick?](#trickJava)
 
 ##Simulation Building
+* [Do I need internet access to build Trick? (curl command fails)](#simBuildInternet)
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
 
 ##Input File
@@ -40,6 +41,10 @@ At the time of this writing (9/22/15) we only test with Java 1.8.  Although the 
 
 ***
 ###Simulation Building
+
+####<a name="simBuildInternet">Do I need internet access to build Trick? (curl command fails)</a>
+Trick java GUIs rely on several 3rd party java jar files.  These are normally downloaded during the initial compilation of Trick.  If you are compiling on a machine without internet access you may copy the directory ${TRICK_HOME}/libexec/trick/java/lib to a machine that does have internet access and run make on that machine.  Copy the downloaded jar files back to the machine without internet access.   
+
 ####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
 Collections of models, or even one model, may be compiled into a library to use with simulations.  Each model set may be organized differently, but all simulation compatible libraries follow the same concepts.  These instructions were written 9/22/15.
 
