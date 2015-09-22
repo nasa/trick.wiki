@@ -1,6 +1,7 @@
 ##General
 * [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
 * [Does Trick work with MatLab/Simulink?](#trickMatlab)
+* [Does Trick work with Core Flight Software (CFS)?](#trickCFS)
 
 ##Simulation Building
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
@@ -21,6 +22,10 @@ The difference between Trick 13 and 15 is Trick 13 is closed source, and Trick 1
 
 ####<a name="trickMatlab">Does Trick work with Matlab/Simulink?</a>
 Yes, Trick and Mathlab/Simulink can work together.  Mathworks has developed a package to generate Trick friendly code from their models.  Mathworks hosts an introduction [video to interface Trick with Matlab/Simulink](http://www.mathworks.com/videos/connecting-simulink-with-other-simulation-frameworks-86546.html)
+
+####<a name="trickCFS">Does Trick work with Core Flight Software (CFS)</a>
+Yes, Trick and CFS can work together.  However, the software interfacing Trick and CFS is not actively maintained, nor is the software available as open source software at this time.
+
 ***
 ###Simulation Building
 ####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
