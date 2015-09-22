@@ -8,6 +8,7 @@
 
 ##Simulation Building
 * [Do I need internet access to build Trick? (curl command fails)](#simBuildInternet)
+* [How can I exclude code from being processed by Trick?](#simBuildExclude)
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
 
 ##Input File
@@ -44,6 +45,55 @@ At the time of this writing (9/22/15) we only test with Java 1.8.  Although the 
 
 ####<a name="simBuildInternet">Do I need internet access to build Trick? (curl command fails)</a>
 Trick java GUIs rely on several 3rd party java jar files.  These are normally downloaded during the initial compilation of Trick.  If you are compiling on a machine without internet access you may copy the directory ${TRICK_HOME}/libexec/trick/java/lib to a machine that does have internet access and run make on that machine.  Copy the downloaded jar files back to the machine without internet access.   
+
+####<a name="simBuildExclude">How can I exclude code from being processed by Trick?</a>
+Trick allows you to exclude header files from Trick processing at multiple levels
+
+By directory using TRICK_ICG_EXCLUDE makefile or environment variable:
+
+```
+export TRICK_ICG_EXCLUDE = dir1:dir2
+```
+By file using Trick header comment tag
+
+```c++
+// Classic header
+/* 
+PURPOSE: (some code)
+ICG: (No)
+*/
+
+// Doxygen style header
+/*
+@trick_parse(dependencies_only)
+*/
+```
+Ignore comments throughout the header
+```c++
+// Classic header 
+/*
+PURPOSE: (some code)
+ICG: (NO_COMMENT)
+*/
+
+// Doxygen style header
+/*
+@trick_parse(attributes)
+*/
+```
+Ignore individual classes
+```c++
+// Classic header
+/*
+PURPOSE: (some code)
+ICG_EXCLUDE_CLASS: (class_name)
+*/
+
+//Doxygen style header
+/*
+@trick_exclude_typename(class_name)
+*/
+```
 
 ####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
 Collections of models, or even one model, may be compiled into a library to use with simulations.  Each model set may be organized differently, but all simulation compatible libraries follow the same concepts.  These instructions were written 9/22/15.
