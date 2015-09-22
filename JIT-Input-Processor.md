@@ -116,8 +116,17 @@ A JIT input file may be used with a python input file or in place of a python in
 trick.jit_compile_and_run("RUN_cpp_input/input.cpp")
 trick.jit_compile_and_run("RUN_cpp_input/input.cpp", "run_event_1")
 
+# a c++ library can be compiled and c++ code executed separately.
 trick.jit_compile("RUN_cpp_input/input.cpp")
-trick.jit_run("RUN_cpp_input/input.cpp", "run_event_1")
+trick.jit_run("RUN_cpp_input/jitlib/libinput.so", "run_event_1")
 
+# executing a c++ function from input.cpp at a later time.  Note: The add_read call will still be
+# processed in python causing a real time hit.
+trick.add_read(150, """trick.jit_run("RUN_cpp_input/jitlib/libinput.so", "run_event_1")""")
+```
 
+To use a JIT input file in place of the normal python input file, use the C++ input file on the command line.
+
+```
+./S_main_<TRICK_HOST_CPU>.exe RUN_cpp_input/input.cpp
 ```
