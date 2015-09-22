@@ -1,10 +1,10 @@
 ###Templates
 
-* [Input file template limitations](#templatelimtations)
-* [Inheriting from Templates and SWIG](#inherittemplates)
+* [Input file template limitations](#templateLimtations)
+* [Inheriting from Templates and SWIG](templateInherit)
 
 ***
-####<a name="inherittemplates">Input file template limitations</a>
+####<a name="templateLimitations">Input file template limitations</a>
 Trick input files understand a lot about templates, but there are a couple of limitations when using them.  
 
 1.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
@@ -32,7 +32,7 @@ trick.var_set("my_sim_object.b.a[1].t", 1)
 var = trick.get_value_by_ref_name("my_sim_object.b.a[1].t")
 ```
 
-####<a name="inherittemplates">Inheriting from Templates and SWIG</a>
+####<a name="templateInherit">Inheriting from Templates and SWIG</a>
 
 First, here is some documentation on how [SWIG handles templates](http://www.swig.org/Doc1.3/SWIGPlus.html#SWIGPlus_nn30).  When inheriting from a template, we need to tell SWIG about the template using the SWIG %template statement.  The %template statement gives each template/argument combination a name.  The name can be anything, it only has to be unique.  In some cases Trick will write these %template lines out for the user.  In other cases, the user will have manually write the %template statement themselves.
 
