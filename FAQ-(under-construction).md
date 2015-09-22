@@ -1,5 +1,6 @@
 ##Input File
 * [Can I access class protected/private variables?](#inputfilePrivate)
+* [Are there faster ways to implement events?](#inputfileFasterEvents)
 
 ##Templates
 
@@ -32,6 +33,10 @@ var = my_sim_object.a.ii  #fails
 trick.var_set("my_sim_object.a.ii", 1)
 var = trick.var_get("my_sim_object.a.ii")
 ```
+####<a name="inputfileFasterEvents">Are there faster ways to implement events?</a>
+Trick has a couple of alternatives to an input file events.  Each method is faster executing than a regular input processor event, but are not as flexible.
+
+1.  Just in Time (JIT) input file.  A [JIT input file](JIT-Input-Processor) is C++ code that is compiled and run during simulation execution. 
 
 ***
 ###Templates
