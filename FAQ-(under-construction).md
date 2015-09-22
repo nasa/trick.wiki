@@ -14,9 +14,6 @@
 ##Input File
 * [Can I access class protected/private variables?](#inputfilePrivate)
 * [Are there faster ways to implement events?](#inputfileFasterEvents)
-
-##Templates
-
 * [Are there input file template limitations?](#templateLimtations)
 * [How do I use inherited templates in the input file?](#templateInherit)
 
@@ -180,8 +177,6 @@ Trick has a couple of alternatives to an input file events.  Each method is fast
 1.  [Just in Time (JIT) input file](JIT-Input-Processor).  A JIT input file is C++ code that is compiled and run during simulation execution.
 2.  [Realtime Injection](Realtime-Injector).  The realtime injector stages variable assignments and executes them in bulk at the top of a software frame. 
 
-***
-###Templates
 ####<a name="templateLimitations">Are there input file template limitations?</a>
 Trick input files understand a lot about templates, but there is a limitations when using them.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
 
