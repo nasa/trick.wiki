@@ -4,6 +4,7 @@
 * [Does Trick work with Core Flight Software (CFS)?](#trickCFS)
 * [Will Trick be ported to Windows?](#trickWindows)
 * [I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?](#trickMacPackageManager)
+* [Which versions of Java work with Trick?](#trickJava)
 
 ##Simulation Building
 * [How can I create a model library to save compilation time?](#simBuildLibrary)  
@@ -33,6 +34,10 @@ Not an option until Windows is POSIX compliant.  POSIX compatibility in Windows 
 
 ####<a name="trickMacPackageManager">I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?</a>
 Homebrew.
+
+####<a name="trickJava">Which versions of Java work with Trick?</a>
+At the time of this writing (9/22/15) we only test with Java 1.8.  Although the current java code may compile under 1.7 or older, future compatibility is not guaranteed.
+
 ***
 ###Simulation Building
 ####<a name="simBuildLibrary">How can I create a model library to save compilation time?</a>
