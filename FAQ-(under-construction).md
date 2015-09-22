@@ -2,7 +2,7 @@
 * [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
 
 ##Simulation Building
-* [How can I create a model library to save compilation time?](#simBuildLibrary)
+* [How can I create a model library to save compilation time?](#simBuildLibrary)  
 ##Input File
 * [Can I access class protected/private variables?](#inputfilePrivate)
 * [Are there faster ways to implement events?](#inputfileFasterEvents)
