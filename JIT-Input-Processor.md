@@ -5,7 +5,7 @@ A JIT input file is a C++ input file that can be used along side a python input 
 3. Events and malfunctions written in C++ and inputted through a JIT input file will not impact real-time operations as much as python events.
 4. A JIT input file can be loaded and executed from a python input file.  you don’t have to choose one type or the other.
 
-An example JIT input file
+An example JIT input file from SIM_Ball++_L1/RUN_cpp_input/input.cpp
 
 ```c++
 /*
@@ -105,4 +105,19 @@ extern "C" int run_me() {
 
     return 0 ;
 }
+```
+
+A JIT input file may be used with a python input file or in place of a python input file.  To use a JIT input file from within a python script use the following calls
+
+```python
+# jit_compile_and_run specifies the c++ input file, and an optional function name to run.  The function
+# must fit the c++ prototype 'extern "C" int function()'.  If no function name is given, the function
+# "run_me" is searched for and ran.
+trick.jit_compile_and_run("RUN_cpp_input/input.cpp")
+trick.jit_compile_and_run("RUN_cpp_input/input.cpp", "run_event_1")
+
+trick.jit_compile("RUN_cpp_input/input.cpp")
+trick.jit_run("RUN_cpp_input/input.cpp", "run_event_1")
+
+
 ```
