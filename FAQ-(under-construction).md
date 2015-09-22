@@ -36,7 +36,8 @@ var = trick.var_get("my_sim_object.a.ii")
 ####<a name="inputfileFasterEvents">Are there faster ways to implement events?</a>
 Trick has a couple of alternatives to an input file events.  Each method is faster executing than a regular input processor event, but are not as flexible.
 
-1.  Just in Time (JIT) input file.  A [JIT input file](JIT-Input-Processor) is C++ code that is compiled and run during simulation execution. 
+1.  [Just in Time (JIT) input file](JIT-Input-Processor).  A JIT input file is C++ code that is compiled and run during simulation execution.
+2.  [Realtime Injection](Realtime-Injector).  The realtime injector stages variable assignments and executes them in bulk at the top of a software frame. 
 
 ***
 ###Templates
