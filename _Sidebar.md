@@ -1,3 +1,4 @@
-[Installing Trick](Installing-Trick)  
-[User Guide](Users-Guide)   
+[User Guide](Users-Guide)
+* [Installing Trick](Installing-Trick) 
+ 
 [FAQ](FAQ-%28under-construction%29)
