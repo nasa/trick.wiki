@@ -1,3 +1,5 @@
+Quick Links  
+
 [User Guide](Users-Guide)
 * [Installing Trick](Installing-Trick) 
 * [Input File](Input-File)
