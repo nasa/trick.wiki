@@ -1,4 +1,8 @@
-Inheriting from Templates and SWIG
+##Templates
+
+* [Inheriting from Templates and SWIG](#inherittemplates)
+
+###<a name="inherittemplates">Inheriting from Templates and SWIG</a>
 
 First, here is some documentation on how [SWIG handles templates](http://www.swig.org/Doc1.3/SWIGPlus.html#SWIGPlus_nn30).  When inheriting from a template, we need to tell SWIG about the template using the SWIG %template statement.  The %template statement gives each template/argument combination a name.  The name can be anything, it only has to be unique.  In some cases Trick will write these %template lines out for the user.  In other cases, the user will have manually write the %template statement themselves.
 
