@@ -1,14 +1,14 @@
 ##Input File
-* [Accessing class protected/private variables](#inputfilePrivate)
+* [Can I access class protected/private variables?](#inputfilePrivate)
 
 ##Templates
 
-* [Input file template limitations](#templateLimtations)
-* [Inheriting from Templates and SWIG](#templateInherit)
+* [Are there input file template limitations?](#templateLimtations)
+* [How do I use inherited templates in the input file?](#templateInherit)
 
 ***
 ###Input File
-####<a name="inputfilePrivate">Accessing class protected/private variables</a>
+####<a name="inputfilePrivate">Can I access class protected/private variables?</a>
 If the Trick memory manager and init attribute function is made a friend of a class, we are able to access protected/private variables in the input file through the memory manager.
 
 ```c++
@@ -35,7 +35,7 @@ var = trick.var_get("my_sim_object.a.ii")
 
 ***
 ###Templates
-####<a name="templateLimitations">Input file template limitations</a>
+####<a name="templateLimitations">Are there input file template limitations?</a>
 Trick input files understand a lot about templates, but there is a limitations when using them.  Input files cannot access a fixed array of template types directly.  There are memory manager calls accessible from the input file that may be used to to read and write arrayed templates.
 
 ```c++
@@ -61,7 +61,7 @@ trick.var_set("my_sim_object.b.a[1].t", 1)
 var = trick.var_get("my_sim_object.b.a[1].t")
 ```
 
-####<a name="templateInherit">Inheriting from Templates and SWIG</a>
+####<a name="templateInherit">How do I use inherited templates in the input file?</a>
 
 First, here is some documentation on how [SWIG handles templates](http://www.swig.org/Doc1.3/SWIGPlus.html#SWIGPlus_nn30).  When inheriting from a template, we need to tell SWIG about the template using the SWIG %template statement.  The %template statement gives each template/argument combination a name.  The name can be anything, it only has to be unique.  In some cases Trick will write these %template lines out for the user.  In other cases, the user will have manually write the %template statement themselves.
 
