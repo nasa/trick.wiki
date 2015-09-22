@@ -1,7 +1,7 @@
 ###Templates
 
 * [Input file template limitations](#templateLimtations)
-* [Inheriting from Templates and SWIG](templateInherit)
+* [Inheriting from Templates and SWIG](#templateInherit)
 
 ***
 ####<a name="templateLimitations">Input file template limitations</a>
