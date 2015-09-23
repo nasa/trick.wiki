@@ -1,9 +1,8 @@
 <h2>General</h2>
 * [What are the differences between Trick versions 13, 15, and 16?](#trickVersions)
-* [Does Trick work with MatLab/Simulink?](#trickMatlab)
+* [Does Trick work with MATLAB/Simulink?](#trickMatlab)
 * [Does Trick work with Core Flight Software (CFS)?](#trickCFS)
 * [Will Trick be ported to Windows?](#trickWindows)
-* [I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?](#trickMacPackageManager)
 * [Which versions of Java work with Trick?](#trickJava)
 
 <h2>Simulation Building</h2>
@@ -20,6 +19,9 @@
 <h2>Simulation Runtime</h2>
 * [TODO: My simulation is overrunning realtime, how do I determine which job is causing the overrun?](#runtimeOverrun)
 
+<h2>Miscellaneous</h2>
+* [I have a new Mac, which package manager works best with Trick, Homebrew, Fink, or Macports?](#trickMacPackageManager)
+
 ---
 <h3>General</h3>
 <h4><a name="trickVersions">What are the differences between Trick versions 13, 15, and 16?</a></h4>
@@ -27,13 +29,13 @@ The difference between Trick 13 and 15 is Trick 13 is closed source, and Trick 1
 99% of Trick 13 matched Trick 15 with the exception of a couple of 3rd party directories we do now
 maintain and cannot open source.  The main difference between Trick 15 and 16 (as of 9/22/15) is
 the organization of files found in Trick.  We have moved many of the files in Trick to better match
-the directory and file naming conventions of typical Linux/Mac OSX programs.  There is very little
+the directory and file naming conventions of typical Linux/Mac OS X programs.  There is very little
 functionality changes between 15 and 16.
 
-<h4><a name="trickMatlab">Does Trick work with Matlab/Simulink?</a></h4>
-Yes, Trick and Mathlab/Simulink can work together.  Mathworks has developed a package to generate
-Trick friendly code from their models.  Mathworks hosts an introduction [video to interface Trick
- with Matlab/Simulink](http://www.mathworks.com/videos/connecting-simulink-with-other-simulation-frameworks-86546.html)
+<h4><a name="trickMatlab">Does Trick work with MATLAB/Simulink?</a></h4>
+Yes, Trick and MATLAB/Simulink can work together.  MathWorks has developed a package to generate
+Trick friendly code from their models.  MathWorks hosts an introduction [video to interface Trick
+ with MATLAB/Simulink](http://www.mathworks.com/videos/connecting-simulink-with-other-simulation-frameworks-86546.html)
 
 <h4><a name="trickCFS">Does Trick work with Core Flight Software (CFS)</a></h4>
 Yes, Trick and CFS can work together.  However, the software interfacing Trick and CFS is not
@@ -41,10 +43,6 @@ actively maintained, nor is the software available as open source software at th
 
 <h4><a name="trickWindows">Will Trick be ported to Windows?</a></h4>
 Not an option until Windows is POSIX compliant.  POSIX compatibility in Windows is highly unlikely.
-
-<h4><a name="trickMacPackageManager">I have a new Mac, which package manager works best with Trick,
-Homebrew, Fink, or Macports?</a></h4>
-Homebrew.
 
 <h4><a name="trickJava">Which versions of Java work with Trick?</a></h4>
 At the time of this writing (9/22/15) we only test with Java 1.8.  Although the current java code may compile under 1.7 or older, future compatibility is not guaranteed.
@@ -322,3 +320,11 @@ class D {
         Cb my_cb;
 } ;
 ```
+
+---
+<h3>Miscellaneous</h3>
+
+<h4><a name="trickMacPackageManager">I have a new Mac, which package manager works best with Trick,
+Homebrew, Fink, or Macports?</a></h4>
+Homebrew.
+
