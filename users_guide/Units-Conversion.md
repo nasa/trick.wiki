@@ -1,7 +1,7 @@
 
 The measurement units field for each parameter requires the following syntax:
 
-( <units_spec> )
+`( <units_spec> )`
 
 Each units specification may be a units primitive,
 or a combination of units primitives.
@@ -11,9 +11,9 @@ kilometers, etc.
 
 The rules for combining units primitives are as follows:
 
-<units_product>[/<units_product>[/<units_product>...]] where <units_product> is defined as:
+`<units_product>[/<units_product>[/<units_product>...]]` where `<units_product>` is defined as:
 
-<units_primitive>[2|3][ *<units_primitive>[2|3] [ *<units_primitive>[2|3] ...] ]
+`<units_primitive>[2|3][ *<units_primitive>[2|3] [ *<units_primitive>[2|3] ...] ]`
 
 Where the units primitives are:
 
