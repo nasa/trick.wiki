@@ -117,11 +117,11 @@ LIBRARY DEPENDENCY:
 
 For references to objects outside the current source directory, the directory paths must be specified relative to the bin_${TRICK_HOST_CPU} directory. In this example, the that.c function might also have its own library dependency list, but the that.c dependencies do not need to appear in the this.c dependency list. The CP will automatically search and sort all the object code dependencies; the developer just has to make sure all dependencies are listed in the appropriate files.
 
-There are two ways to specify dependencies to actual libraries, i.e. lib*.a files:
+There are two ways to specify dependencies to actual libraries, i.e. lib\*.a files:
 
-* <relative path>="">/<libraryname>.a
+`* <relative path>="">/<libraryname>.a`
         If you use a relative path to the library, Trick will search the TRICK_CFLAGS for a directory that contains source code for the library. Once Trick locates the source code, it will automatically build the library and link it in the simulation.
-* <libraryname>.a
+`* <libraryname>.a`
         If you do NOT specify a relative path, Trick will NOT build the library for you. It will simply search your -L paths in your TRICK_USER_LINK_LIBS for the library. If found, it will link the library into the simulation.
 
 You may also have Trick link in a shared (lib*.so) library. You must supply the *.so extension. Trick will not automatically build a shared library, but it is smart enough to use it during link time.
