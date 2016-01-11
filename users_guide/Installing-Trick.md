@@ -37,7 +37,7 @@ yum install llvm llvm-devel llvm-static clang clang-devel
 ```
 For Ubuntu based OSes clang/llvm is available in the main repository.
 ```
-apt-get install llvm llvm-dev clang libclang-dev
+sudo apt-get install llvm llvm-dev clang libclang-dev
 ```
 For Macs, clang/llvm is available through Homebrew.
 ```
@@ -83,10 +83,10 @@ For Fedora 21 (March 2015)
 yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
 ```
 
-For Ubuntu 14.10 (March 2015)
+For Ubuntu 15.04 (January 2016)
 
 ```
-sudo apt-get openjdk-7-jdk
+sudo apt-get install openjdk-7-jdk
 ```
 Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confusion.  Both the Oracle JDK and OpenJDK use the alternatives program to tell the system which java to use.  But the OpenJDK packages are inconsistent in their alternatives priority settings, leading to unintuitive installation results.
 
