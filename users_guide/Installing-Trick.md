@@ -57,10 +57,10 @@ yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
 ```
 
-For dpkg based Linux distributions such as Ubuntu 14.10 (February 2015) this  apt-get statement will install everything except clang/llvm that Trick depends on.
+For dpkg based Linux distributions such as Ubuntu 15.04 (January 2016) this  apt-get statement will install everything except clang/llvm that Trick depends on.
 
 ```
-sudo apt-get install bison flex g++ libx11-dev libxml2-dev libxt-dev \
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
 ```
 
