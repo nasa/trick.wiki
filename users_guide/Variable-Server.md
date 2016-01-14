@@ -168,6 +168,12 @@ variable as the desired return units.  Multiple variables may be added to the li
 back to the client.  The format of the returned values are described below, Ascii Format
 or binary format.
 
+Simulation time as a decimal number in "seconds" is available through a special var_add command.  This time marks the simulation time at the start of the variable server's task to copy variables.
+
+```
+trick.var_add("time")
+```
+
 #### Time Homogeneous or Synchronous Data
 
 ##### Copying Data Out of Simulation.
