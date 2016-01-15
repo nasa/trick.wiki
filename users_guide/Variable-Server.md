@@ -544,12 +544,12 @@ int main() {
 
 The information sent by each variable server is a tab delimited list of strings
 1. Hostname
-1. Port
-1. User
-1. Process ID (PID)
-1. Simulation directory
-1. S_main command line name
-1. Input file
-1. Trick version of simulation
-1. User defined tag
-1. Port (duplicate field for backwards compatibility)
+2. Port
+3. User
+4. Process ID (PID)
+5. Simulation directory
+6. S_main command line name
+7. Input file
+8. Trick version of simulation
+9. User defined tag
+10. Port (duplicate field for backwards compatibility)
