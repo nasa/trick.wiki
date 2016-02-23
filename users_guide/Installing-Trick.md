@@ -93,6 +93,7 @@ Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confus
 #### Installing Mac Prerequisites
 
 (June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
+(Update Feb 2016) It has been reported that llvm requires --with-libcxx
 
 1.  Download Xcode
 2.  xcode-select --install
@@ -102,7 +103,7 @@ Install Homebrew (assumes bash)
 5.  brew install caskroom/cask/brew-cask
 6.  brew cask install java
 7.  brew cask install xquartz
-8.  brew install llvm --with-clang
+8.  brew install llvm --with-clang --with-libcxx
 9.  brew install swig  
 Configure Trick to use llvm from brew install directory  
 10. ./configure --with-llvm=/usr/local/opt/llvm
