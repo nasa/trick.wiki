@@ -33,6 +33,11 @@ PURPOSE:
    (((Name) (Company) (Date) [(other info)])
    [((Name) (Company) (Date) [(other info)])]]
 [ICG: (No|Nocomment)]
+
+Introduced in Trick 16
+@trick_parse(everything|attributes|dependencies_only)
+@trick_exclude_typename(Type)
+
 */
 
 typedef enum {
@@ -158,6 +163,20 @@ Specifying a python_module name will place any class/struct and function definit
 
 Trick handles all compiler directives (#if, #ifdef, #endif, #define, #include, etc.) ICG also uses the -D and -U command line arguments for defines and undefines, respectively.
 
+##### trick_parse
+
+The trick_parse directive is a doxygen style field serving the same functionality as the PURPOSE keyword and ICG: (No).  The trick_parse directive like all doxygen style directives are prefixed with either a "\" or an "@" character.
+
+@trick_parse(everything):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment, and treat all comments following variable definitions as Trick comments.
+
+@trick_parse(attributes):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Create I/O attributes for the classes and structures in the file, but do not read comments following variable definitions.
+
+@trick_parse(dependencies_only):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Do not process the file any further.
+
+##### trick_exclude_typename
+
+@trick_exclude_typename(type) is equivalent to ICG_IGNORE_TYPES in a doxygen style field. The trick_exlude field lists the structs or classes to be ignored.  Multiple trick_exclude_typename fields may be used to ignore multiple types.
+  
 ##### Enumerated Type Definitions
 
 Trick provides complete support for enumerated types. Simple mathematical expressions using enumerated types are supported as well.
