@@ -6,7 +6,6 @@ I just want to know how to do things in the input file:
 ```python
 trick.stop(<time>)
 ```
-
 # Checkpointing
 ```python
 trick.checkpoint_pre_init(True|False)
@@ -33,7 +32,6 @@ trick.exec_set_thread_cpu_affinity(<thread_id>, <cpu_num>)
 trick.exec_set_thread_priority(<thread_id>, <priority>)
 # Set thread rendezvous type
 trick.exec_set_thread_process_type(<thread_id>, trick.PROCESS_TYPE_SCHEDULED | trick.PROCESS_TYPE_AMF_CHILD | trick.PROCESS_TYPE_ASYNC_CHILD)
-
 
 # enable/disable a thread.  Not widely used.
 trick.exec_set_thread_enabled(<thread_id>, True|False)
