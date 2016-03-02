@@ -2,23 +2,42 @@
 
 I just want to know how to do things in the input file:
 
-# Simulation Controls
+## Simulation Controls
 ```python
+# Set a simulation stop time
 trick.stop(<time>)
+# Set a initial simulation time.
+trick.exec_set_time(<time>)
+
+# Set the software frame
+trick.exec_set_software_frame(<time>)
+# Set the software frame while in freeze mode
+trick.exec_set_freeze_frame(<time>)
+
+# Process a string of commands at a later simulation time
+trick.add_read(<time>,"<command string>") 
+
+
 ```
-# Checkpointing
+## Checkpointing
 ```python
+# Save a checkpoint before the initialization jobs execute
 trick.checkpoint_pre_init(True|False)
+# Save a checkpoint after the initialization jobs execute
 trick.checkpoint_post_init(True|False)
+# Save a checkpoint when the simulation ends
 trick.checkpoint_end(True|False)
+# Save a checkpoint at a time in the future
 trick.checkpoint(<time>)
+# Save a checkpoint now
+trick.checkpoint()
 ```
 
-# Data Recording:
+## Data Recording:
 
-# Realtime
+## Realtime
 
-# Thread Control
+## Thread Control
 ```python
 # Sets the thread rendezvous cycle time
 trick.exec_set_thread_amf_cycle_time(<thread_id>, <cycle_time>)
