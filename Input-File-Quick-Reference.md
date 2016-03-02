@@ -34,6 +34,14 @@ trick.exec_set_job_cycle(<job_name>, <instance_num>, <cycle>)
 ```python
 # Attach a debugger to the process if a signal is caught. default False
 trick.exec_set_attach_debugger(True|False)
+# Debugger command to use when attaching. default "gdb"
+trick.exec_set_debugger_command(<command_string>)
+# Trap SIGBUS signals. default True
+trick.exec_set_trap_sigbus(True|False)
+# Trap SIGFPE signals. default False
+trick.exec_set_trap_sigfpe(True|False)
+# Trap SIGSEGV signals. default True
+trick.exec_set_trap_sigsegv(True|False)
 ```
 
 ## Checkpointing
