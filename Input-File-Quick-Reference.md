@@ -9,6 +9,13 @@ trick.stop(<time>)
 # Set a initial simulation time. default 0.0
 trick.exec_set_time(<time>)
 
+# Start simulation in freeze mode. default False
+trick.exec_set_freeze_command(True|False)
+# Freeze only when simulation reaches end of software frame. default False
+trick.exec_set_freeze_on_frame_boundary(True|False)
+# Set <CTRL-C> to toggle sim to freeze/run. default False
+trick.exec_set_enable_freeze(True|False)
+
 # Set the software frame. default 1.0
 trick.exec_set_software_frame(<time>)
 # Set the software frame while in freeze mode. default 1.0
