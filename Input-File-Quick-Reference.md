@@ -27,9 +27,18 @@ trick.exec_set_thread_amf_cycle_time(<thread_id>, <cycle_time>)
 trick.exec_set_thread_async_cycle_time(<thread_id>, <cycle_time>)
 # Wait for asynchronous thread to complete before terminating simulation
 trick.exec_set_thread_async_wait(<thread_id>, <cycle>)
-trick.exec_set_thread_rt_semaphores( 
+# Assign thread to run on specific processor
+trick.exec_set_thread_cpu_affinity(<thread_id>, <cpu_num>)
+# Set thread execution priority
+trick.exec_set_thread_priority(<thread_id>, <priority>)
+# Set thread rendezvous type
+trick.exec_set_thread_process_type(<thread_id>, trick.PROCESS_TYPE_SCHEDULED | trick.PROCESS_TYPE_AMF_CHILD | trick.PROCESS_TYPE_ASYNC_CHILD)
+
 
 # enable/disable a thread.  Not widely used.
-trick.exec_set_thread_enabled(<thread_id>, 0|1)
+trick.exec_set_thread_enabled(<thread_id>, True|False)
+
+# Deprecated
+trick.exec_set_thread_rt_semaphores(<thread_id>, True|False) 
 ```
 
