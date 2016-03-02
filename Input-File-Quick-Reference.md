@@ -6,7 +6,8 @@ I just want to know how to do things in the input file:
 ```python
 # Set a simulation stop time. default 9x10e18
 trick.stop(<time>)
-# Set a initial simulation time. default 0.0
+trick.exec_set_terminate_time(<time>)
+# Set a initial simulation time. default 0.0 Rarely used.
 trick.exec_set_time(<time>)
 
 # Start simulation in freeze mode. default False
@@ -16,29 +17,42 @@ trick.exec_set_freeze_on_frame_boundary(True|False)
 # Set <CTRL-C> to toggle sim to freeze/run. default False
 trick.exec_set_enable_freeze(True|False)
 
+# Set the number of time divisions (tics) in a second. default 1000000
+trick.exec_set_time_tic_value(<num_tics>)
 # Set the software frame. default 1.0
 trick.exec_set_software_frame(<time>)
 # Set the software frame while in freeze mode. default 1.0
 trick.exec_set_freeze_frame(<time>)
+# Release the processor for an instant while waiting on events. default True
+trick.exec_set_rt_nap(True|False)
 
 # Process a string of commands at a later simulation time
-trick.add_read(<time>,"<command string>") 
+trick.add_read(<time>,"<command string>")
 ```
 
 ## SimObject and Job control
 ```python
+# Several calls use an instance_num parameter.  If jobs have the same name in a sim_object they will be numbered with an instance_num.  instance_num starts at 1.  Unique job names will have instance_num = 1
+
 # Turn a simobject on/off
 trick.exec_set_sim_object_on_off(<sim_object_name>, True|False)
 <sim_object>.enable()
 <sim_object>.disable()
-# Turn a job on/off.  If jobs have the same name in a sim_object they will be numbered with an instance_num.  instance_num starts at 0.  Unique job names will have isntance_num = 0  
+
+# Finding a job by name
+trick.exec_get_job(<job_name>, <instance_num>)
+# Turn a job on/off.
 trick.exec_set_job_onoff(<job_name>, <instance_num>, True|False)
+trick.exec_get_job(<job_name>, <instance_num>).enable()
+trick.exec_get_job(<job_name>, <instance_num>).disable()
 # Set a job cycle
 trick.exec_set_job_cycle(<job_name>, <instance_num>, <cycle>)
 ```
 
 ## Debugging
 ```python
+# Print stack trace if signal is caught. default True
+trick.exec_set_stack_trace(True|False)
 # Attach a debugger to the process if a signal is caught. default False
 trick.exec_set_attach_debugger(True|False)
 # Debugger command to use when attaching. default "gdb"
@@ -63,11 +77,27 @@ trick.checkpoint_end(True|False)
 trick.checkpoint(<time>)
 # Save a checkpoint now
 trick.checkpoint()
+
+# Set the CPU to use for checkpoints
+trick.checkpoint_cpu(<cpu_num>)
+
+# Save a checkpoint periodically during simulation execution
+trick.checkpoint_safestore_set_enabled(True|False)
 ```
 
-## Data Recording:
+## Data Recording
+
+## Memory Allocation
+```python
+# return the address of a variable by name
+trick.get_address(<var_name>)
+```
 
 ## Realtime
+```python
+# Lock all process memory into RAM.
+trick.exec_set_lock_memory(True|False)
+```
 
 ## Thread Control
 ```python
@@ -84,6 +114,12 @@ trick.exec_set_thread_priority(<thread_id>, <priority>)
 # Set thread rendezvous type. default trick.PROCESS_TYPE_SCHEDULED
 # <process_type> = trick.PROCESS_TYPE_SCHEDULED | trick.PROCESS_TYPE_AMF_CHILD | trick.PROCESS_TYPE_ASYNC_CHILD
 trick.exec_set_thread_process_type(<thread_id>, <process_type>)
+
+# Return a thread object
+trick.exec_get_thread(<thread_id>)
+# Set thread trigger mechanism. default trick.TT_MUTEX
+# mechanism = trick.TT_MUTEX | trick.TT_FLAG | trick.TT_EVENTFD | trick.TT_FUTEX
+trick.exec_get_thread(<thread_id>).trigger_container.setThreadTrigger(<mechanism>)
 
 # enable/disable a thread.  Not widely used.
 trick.exec_set_thread_enabled(<thread_id>, True|False)
