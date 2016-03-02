@@ -81,11 +81,45 @@ trick.checkpoint()
 # Set the CPU to use for checkpoints
 trick.checkpoint_cpu(<cpu_num>)
 
-# Save a checkpoint periodically during simulation execution
+# Save a checkpoint periodically during simulation execution. default False
 trick.checkpoint_safestore_set_enabled(True|False)
+# Set the safestore checkpoint period. default 9x10e18
+trick.checkpoint_safestore(<period>)
 ```
 
 ## Data Recording
+```python
+# create a new data recording group
+drg = trick.DRAscii(<group_name>)
+drg = trick.DRBinary(<group_name>)
+drg = trick.DRHDF5(<group_name>)
+# add parameter to data recording group
+drg.add_variable(<var_name>
+# Set cycle rate of recording. default 0.1
+drg.set_cycle(<period>)
+# Set recording frequency
+# <freq> = trick.DR_Always | trick.DR_Changes | trick.DR_Changes_Step
+drg.freq = <freq>
+# Set the job class of recording job. default "logging"
+drg.set_job_class(<job_class_name>)
+# Set the execution phase of the recording job. default 60000
+drg.set_phase(<phase_num>)
+# Set execution thread to record on. default 0
+drg.set_thread(<thread_id>)
+# Set floating point recording to single or double position. default False
+drg.set_single_prec_only(True|False)
+
+# Enable (dynamically) the data recording group
+drg.enable()
+# Disable (dynamically) the data recording group
+drg.disable()
+
+
+# Add recording group to simulation
+# <buffering> = trick.DR_Buffer | trick.DR_No_Buffer | trick.Ring_Buffer | trick.Thread_Buffer
+trick.add_data_record_group( drg , <buffering>)
+
+```
 
 ## Memory Allocation
 ```python
