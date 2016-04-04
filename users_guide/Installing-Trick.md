@@ -18,7 +18,7 @@ Trick makes use of some free third party utilities. All the following products a
 
 Product | Version | Description
 ------- | ------- | -----------
-gcc and g++ | 4.x | Compiler
+gcc and g++ | 4.8+ | Compiler
 clang/llvm  | 3.3 | Compiler for Interface Code Generator
 java        | 1.6  | Java virtual machine used for Trick GUIs
 make        | 3.78 | Handles all makes within Trick
@@ -29,68 +29,80 @@ swig        | 1.3.29 | Used for input processor interface
 
 #### Clang/LLVM compiler and libraries
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the system package managers on most OSes.
+clang/llvm packages are available through the OS package managers.  clang/llvm may also be installed by downloading and installing it directly from the llvm website [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html).  As of this writing (April 2016) clang/llvm version 3.4.2 is the minimum version.  To tell Trick where to find clang/llvm see the "--with-llvm" configure option below.
 
-For RedHat based OSes install [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) (EPEL) to access clang/llvm rpms.  For RedHat 7 install the following packages
-```
-yum install llvm llvm-devel llvm-static clang clang-devel
-```
-For Ubuntu based OSes clang/llvm is available in the main repository.
-```
-sudo apt-get install llvm llvm-dev clang libclang-dev
-```
-For Macs, clang/llvm is available through Homebrew.
-```
-brew install llvm --with-clang
-# configure Trick with the following option
-./configure --with-llvm=/usr/local/opt/llvm
-```
-
-Alternatively, go to [http://llvm.org/releases/download.html](http://llvm.org/releases/download.html) and download the latest clang/llvm package.  As of this writing (March 2015) clang/llvm version 3.3 through 3.6 are acceptable.  To tell Trick where to find clang/llvm see the "--with-llvm" configure option below.
-
-#### Installing Linux Prerequisites
-
-For rpm based Linux distributions this yum statement will install everything but clang/llvm and java that Trick depends on.  This set of prerequisites was taken from RedHat 6 OS (February 2015).
-
-```
-yum install bison flex gcc gcc-c++ libxml2-devel make \
- openmotif openmotif-devel python-devel perl swig zlib-devel
-```
-
-For dpkg based Linux distributions such as Ubuntu 15.04 (January 2016) this  apt-get statement will install everything except clang/llvm that Trick depends on.
-
-```
-sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
- libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
-```
-
-##### Java
+#### Java
 
 The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
 At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
-OpenJDK is available through the system package installer.
- 
-For RedHat 6/7
-
-```
-yum install java-1.7.0-openjdk
-```
-
-For Fedora 21 (March 2015)
-
-```
-yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
-```
-
-For Ubuntu 15.04 (January 2016)
-
-```
-sudo apt-get install openjdk-7-jdk
-```
 Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confusion.  Both the Oracle JDK and OpenJDK use the alternatives program to tell the system which java to use.  But the OpenJDK packages are inconsistent in their alternatives priority settings, leading to unintuitive installation results.
 
-#### Installing Mac Prerequisites
+#### RedHat Enterprise Linux (RHEL) 7
+
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) repository.  Download and install the 'epel-release' package.
+
+```bash
+
+yum install llvm llvm-devel llvm-static clang clang-devel
+yum install bison flex gcc gcc-c++ libxml2-devel make \
+ openmotif openmotif-devel python-devel perl swig zlib-devel
+```
+
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Alternatively OpenJDK is available through yum
+
+```
+yum install java-1.8.0-openjdk
+```
+
+#### RedHat Enterprise Linux (RHEL) 6
+
+Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [https://access.redhat.com/documentation/en/red-hat-software-collections/](Software Collections) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
+
+```
+wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
+rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
+yum install scl-utils
+yum install devtoolset-3-gcc-c++
+source /opt/rh/devtoolset-3/enable
+```
+
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) repository.  Download and install the 'epel-release' package.
+
+```bash
+
+yum install llvm llvm-devel llvm-static clang clang-devel
+
+yum install bison flex gcc gcc-c++ libxml2-devel make \
+ openmotif openmotif-devel python-devel perl swig zlib-devel
+```
+
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Alternatively OpenJDK is available through yum
+
+```
+yum install java-1.8.0-openjdk
+```
+
+#### Ubuntu 15.10
+
+The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Trick's Interface Code Generation utility.  Trick cannot run under Ubuntu 15.10.
+
+#### Ubuntu 15.04
+
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  All of the packages requried for Trick may be installed through apt-get.
+
+```
+sudo apt-get install llvm llvm-dev clang libclang-dev
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
+ libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
+```
+#### Mac 10.11 (El Capitan)
 
 (June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
 (Update Feb 2016) It has been reported that llvm requires --with-libcxx
