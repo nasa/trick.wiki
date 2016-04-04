@@ -40,7 +40,7 @@ Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confus
 
 #### RedHat Enterprise Linux (RHEL) 7
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) repository.  Download and install the 'epel-release' package.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
 
@@ -60,7 +60,7 @@ yum install java-1.8.0-openjdk
 
 #### RedHat Enterprise Linux (RHEL) 6
 
-Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [https://access.redhat.com/documentation/en/red-hat-software-collections/](Software Collections) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
+Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
 
 ```
 wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
@@ -70,7 +70,7 @@ yum install devtoolset-3-gcc-c++
 source /opt/rh/devtoolset-3/enable
 ```
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [https://fedoraproject.org/wiki/EPEL](Extra Packages for Enterprise Linux) repository.  Download and install the 'epel-release' package.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
 
