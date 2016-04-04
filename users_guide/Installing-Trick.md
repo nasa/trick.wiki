@@ -67,7 +67,11 @@ wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwa
 rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
 yum install scl-utils
 yum install devtoolset-3-gcc-c++
+
+# Bash script to set PATH and other environment variables to use devtoolset-3
 source /opt/rh/devtoolset-3/enable
+
+# There is no csh equivalent to the enable script. The user should add /opt/rh/devtoolset-3/root/usr/bin to their path in front of /usr/bin.
 ```
 
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
