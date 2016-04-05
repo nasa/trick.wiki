@@ -43,8 +43,9 @@ Note: Installing both the Oracle JDK and OpenJDK may lead to problems and confus
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
-
+# From the EPEL repository
 yum install llvm llvm-devel llvm-static clang clang-devel
+# From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
 ```
@@ -65,9 +66,15 @@ Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's
 ```
 wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
 rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
+# From the base repository
 yum install scl-utils
+# From the software collections repository
 yum install devtoolset-3-gcc-c++
+```
 
+An easy way to include the software collection executables in the current shell is to source the enable script.
+
+```
 # Bash script to set PATH and other environment variables to use devtoolset-3
 source /opt/rh/devtoolset-3/enable
 
@@ -92,10 +99,17 @@ Alternatively OpenJDK is available through yum
 ```
 yum install java-1.8.0-openjdk
 ```
+#### Fedora 23, 22
+
+See RHEL 7 instructions above.
+
+#### Ubuntu 16.04
+
+To be tested soon
 
 #### Ubuntu 15.10
 
-The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Trick's Interface Code Generation utility.  Trick cannot run under Ubuntu 15.10.
+The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Trick's Interface Code Generation utility.  Trick does not compile under Ubuntu 15.10.
 
 #### Ubuntu 15.04
 
