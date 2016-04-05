@@ -55,7 +55,7 @@ At the time of this writing (March 2015) the Oracle JDK 1.8 is available from th
 
 Alternatively OpenJDK is available through yum
 
-```
+```bash
 yum install java-1.8.0-openjdk
 ```
 
@@ -63,7 +63,7 @@ yum install java-1.8.0-openjdk
 
 Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
 
-```
+```bash
 wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
 rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
 # From the base repository
@@ -74,7 +74,7 @@ yum install devtoolset-3-gcc-c++
 
 An easy way to include the software collection executables in the current shell is to source the enable script.
 
-```
+```bash
 # Bash script to set PATH and other environment variables to use devtoolset-3
 source /opt/rh/devtoolset-3/enable
 
@@ -96,7 +96,7 @@ At the time of this writing (March 2015) the Oracle JDK 1.8 is available from th
 
 Alternatively OpenJDK is available through yum
 
-```
+```bash
 yum install java-1.8.0-openjdk
 ```
 #### Fedora 23, 22
@@ -115,7 +115,7 @@ The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Tr
 
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  All of the packages requried for Trick may be installed through apt-get.
 
-```
+```bash
 sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
