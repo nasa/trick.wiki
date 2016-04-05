@@ -84,9 +84,9 @@ source /opt/rh/devtoolset-3/enable
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
-
+# From the EPEL repository
 yum install llvm llvm-devel llvm-static clang clang-devel
-
+# From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
 ```
