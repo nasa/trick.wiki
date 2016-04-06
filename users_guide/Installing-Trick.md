@@ -78,7 +78,8 @@ An easy way to include the software collection executables in the current shell 
 # Bash script to set PATH and other environment variables to use devtoolset-3
 source /opt/rh/devtoolset-3/enable
 
-# There is no csh equivalent to the enable script. This set of setenv commands accomplishes the same.
+# There is no csh equivalent to the enable script. 
+# This set of setenv commands accomplishes the same.
 setenv PATH /opt/rh/devtoolset-3/root/usr/bin:${TRICK_HOME}/bin:${PATH}
 setenv MANPATH /opt/rh/devtoolset-3/root/usr/share/man
 setenv INFOPATH /opt/rh/devtoolset-3/root/usr/share/info
