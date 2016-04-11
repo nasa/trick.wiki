@@ -45,6 +45,11 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 ```bash
 # From the EPEL repository
 yum install llvm llvm-devel llvm-static clang clang-devel
+```
+
+Trick also requires development packages from the base repository
+
+```bash
 # From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
@@ -93,6 +98,11 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 ```bash
 # From the EPEL repository
 yum install llvm llvm-devel llvm-static clang clang-devel
+```
+
+Trick also requires development packages from the base repository
+
+```bash
 # From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
@@ -144,6 +154,10 @@ Install Homebrew (assumes bash)
 9.  brew install swig  
 Configure Trick to use llvm from brew install directory  
 10. ./configure --with-llvm=/usr/local/opt/llvm
+
+#### Windows 10
+
+In the summer of 2016 Windows 10 will include a Linux subsystem.  Will Trick compile in Windows?
 
 ### Trick Installation
 
