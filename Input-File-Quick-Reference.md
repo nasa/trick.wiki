@@ -51,6 +51,9 @@ trick.exec_set_job_cycle(<job_name>, <instance_num>, <cycle>)
 
 ## Debugging
 ```python
+# Turn on/off echoing job names as they are executed.
+trick.echo_jobs_on()
+trick.echo_jobs_off()
 # Print stack trace if signal is caught. default True
 trick.exec_set_stack_trace(True|False)
 # Attach a debugger to the process if a signal is caught. default False
