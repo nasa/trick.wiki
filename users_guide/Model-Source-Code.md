@@ -50,11 +50,11 @@ typedef enum {
     unsigned char|unsigned short|unsigned int|unsigned long|unsigned long long|
     float|double [*]* param_name [[dim]]* ;
         /* [**|*i|*o|*io] trick_io([**|*i|*o|*io]) trick_chkpnt_io([**|*i|*o|*io])
-           measurement_units [<min_val..max_val]] description */
+           trick_units([measurement_units]) description */
 
     any_other_type [*]* param_name [[dim]]* ;
         /* [**|*i|*o|*io] trick_io([**|*i|*o|*io]) trick_chkpnt_io([**|*i|*o|*io])
-           measurement_units [<min_val..max_val]] description */
+           trick_units(measurement_units) description */
 } struct_name ;
 
 class <class_name> {
@@ -67,10 +67,12 @@ class <class_name> {
     char|short|int|long|long long|
     unsigned char|unsigned short|unsigned int|unsigned long|unsigned long long|
     float|double [*]* param_name [[dim]]* ;
-        /* [**|*i|*o|*io] measurement_units [<min_val..max_val]] description */
+        /* [**|*i|*o|*io] trick_io([**|*i|*o|*io]) trick_chkpnt_io([**|*i|*o|*io])
+           trick_units([measurement_units]) description */
 
     any_other_type [*]* param_name [[dim]]* ;
-        /* [**|*i|*o|*io] measurement_units [<min_val..max_val]] description */
+        /* [**|*i|*o|*io] trick_io([**|*i|*o|*io]) trick_chkpnt_io([**|*i|*o|*io])
+           trick_units([measurement_units])measurement_units description */
 } ;
 ```
 ##### Comment Header
@@ -343,7 +345,7 @@ Checkpoint I/O may be set separately by adding trick_chkpnt_io([**|*i|*o|*io]) t
 * *io specifies that both input and output are allowed for the checkpointing.
 
 ###### The Measurement Units Specification
-    The second field is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. The following sections describe the new and the previous units specifications in header files, respectively.
+    The second field, trick_units([measurement_units]), is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. The following sections describe the new and the previous units specifications in header files, respectively.
 
 Measurement units may be any combination of the below units. Prefixes are allowed only for Metric units.
 
