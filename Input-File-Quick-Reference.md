@@ -54,6 +54,12 @@ trick.exec_set_job_cycle(<job_name>, <instance_num>, <cycle>)
 # Turn on/off echoing job names as they are executed.
 trick.echo_jobs_on()
 trick.echo_jobs_off()
+
+# Turn on/off pausing execution before each job is run
+trick.debug_pause_on() ;
+trick.debug_pause_off() ;
+trick.debug_pause_signal() ; # signal sim to advance to next job while paused.
+
 # Print stack trace if signal is caught. default True
 trick.exec_set_stack_trace(True|False)
 # Attach a debugger to the process if a signal is caught. default False
