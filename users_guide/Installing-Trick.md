@@ -122,7 +122,7 @@ See RHEL 7 instructions above.
 
 #### Ubuntu 16.04beta
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  DO NOT use the clang/llvm available through apt.  That clang/llvm set will not build Trick successfuly.  Download [Clang for x86_64 Ubuntu 16.04](http://llvm.org/releases/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz).  Configure Trick to use this clang with "./configure --with-llvm=/full/path/to/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04"
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  DO NOT use the clang/llvm available through apt.  That clang/llvm set will not build Trick successfuly.  Download [Clang 3.8.0 for x86_64 Ubuntu 16.04](http://llvm.org/releases/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz) from llvm.org.  Configure Trick to use this clang with "./configure --with-llvm=/full/path/to/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04"
 
 The other packages required for Trick may be installed through apt-get.
 
