@@ -19,8 +19,8 @@ Trick makes use of some free third party utilities. All the following products a
 Product | Version | Description
 ------- | ------- | -----------
 gcc and g++ | 4.8+ | Compiler
-clang/llvm  | 3.3 | Compiler for Interface Code Generator
-java        | 1.6  | Java virtual machine used for Trick GUIs
+clang/llvm  | 3.4 | Compiler for Interface Code Generator
+java        | 1.8  | Java virtual machine used for Trick GUIs
 make        | 3.78 | Handles all makes within Trick
 openmotif   | 2.2.0 | X Window stuff
 perl        | 5.6  | Used for CP, ICG, MIS and various utilities
