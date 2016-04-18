@@ -137,10 +137,13 @@ The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Tr
 
 #### Ubuntu 15.04
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  All of the packages required for Trick may be installed through apt-get.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  The instructions below install clang 3.6. 
+
+All of the packages required for Trick may be installed through apt-get. 
 
 ```bash
 sudo apt-get install llvm llvm-dev clang libclang-dev
+sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
 ```
