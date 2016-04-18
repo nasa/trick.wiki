@@ -135,7 +135,7 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 ```bash
 sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
- libmotif-common libmotif-dev openjdk-7-jdk python2.7-dev swig zlib1g-dev
+ libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
 ```
 #### Mac 10.11 (El Capitan)
 
