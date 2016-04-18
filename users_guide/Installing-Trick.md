@@ -127,7 +127,6 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 The other packages required for Trick may be installed through apt-get.
 
 ```bash
-sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
 ```
