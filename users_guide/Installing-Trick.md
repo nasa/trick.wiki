@@ -120,7 +120,7 @@ yum install java-1.8.0-openjdk
 
 See RHEL 7 instructions above.
 
-#### Ubuntu 16.04beta
+#### Ubuntu 16.04beta, 15.10
 
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  DO NOT use the clang/llvm available through apt.  That clang/llvm set will not build Trick successfuly.  Download [Clang 3.8.0 for x86_64 Ubuntu 16.04](http://llvm.org/releases/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz) from llvm.org.  Configure Trick to use this clang with "./configure --with-llvm=/full/path/to/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04"
 
@@ -130,10 +130,6 @@ The other packages required for Trick may be installed through apt-get.
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
 ```
-
-#### Ubuntu 15.10
-
-The clang/llvm and gcc packages in Ubuntu 15.10 will not successfully compile Trick's Interface Code Generation utility.  Trick does not compile under Ubuntu 15.10.
 
 #### Ubuntu 15.04
 
