@@ -45,14 +45,17 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 ```bash
 # From the EPEL repository
 yum install llvm llvm-devel llvm-static clang clang-devel
+
 ```
 
-Trick also requires development packages from the base repository
+Trick also requires development packages from the base and epel repositories
 
 ```bash
 # From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
+#UDUnits is required and is in the EPEL repository
+yum install udunits2 udunits2-devel
 ```
 
 The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
@@ -100,12 +103,14 @@ Trick requires the clang/llvm compiler to compile and link the Trick Interface C
 yum install llvm llvm-devel llvm-static clang clang-devel
 ```
 
-Trick also requires development packages from the base repository
+Trick also requires development packages from the base and epel repositories
 
 ```bash
 # From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make \
  openmotif openmotif-devel python-devel perl swig zlib-devel
+#UDUnits is required and is in the EPEL repository
+yum install udunits2 udunits2-devel
 ```
 
 The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
@@ -152,6 +157,7 @@ sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
+sudo apt-get install libudunits2-dev
 ```
 #### Mac 10.11 (El Capitan)
 
@@ -167,9 +173,10 @@ Install Homebrew (assumes bash)
 6.  brew cask install java
 7.  brew cask install xquartz
 8.  brew install llvm --with-clang --with-libcxx
-9.  brew install swig  
+9.  brew install swig
+10. brew install udunits  
 Configure Trick to use llvm from brew install directory  
-10. ./configure --with-llvm=/usr/local/opt/llvm
+11. ./configure --with-llvm=/usr/local/opt/llvm
 
 #### Windows 10
 
