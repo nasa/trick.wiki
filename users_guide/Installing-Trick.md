@@ -26,6 +26,7 @@ openmotif   | 2.2.0 | X Window stuff
 perl        | 5.6  | Used for CP, ICG, MIS and various utilities
 python      | 2.6 | Used for input processor
 swig        | 1.3.29 | Used for input processor interface
+udunits     | 2.x | Used for measurement units conversions
 
 #### Clang/LLVM compiler and libraries
 
