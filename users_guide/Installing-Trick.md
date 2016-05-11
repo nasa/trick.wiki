@@ -176,7 +176,7 @@ Install Homebrew (assumes bash)
 8.  brew install llvm --with-clang --with-libcxx
 9.  brew install swig
 10. brew install udunits
-11. brew install openmotif  
+11. brew install homebrew/x11/openmotif  
 Configure Trick to use llvm from brew install directory  
 12. ./configure --with-llvm=/usr/local/opt/llvm
 
