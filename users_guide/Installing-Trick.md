@@ -175,9 +175,10 @@ Install Homebrew (assumes bash)
 7.  brew cask install xquartz
 8.  brew install llvm --with-clang --with-libcxx
 9.  brew install swig
-10. brew install udunits  
+10. brew install udunits
+11. brew install openmotif  
 Configure Trick to use llvm from brew install directory  
-11. ./configure --with-llvm=/usr/local/opt/llvm
+12. ./configure --with-llvm=/usr/local/opt/llvm
 
 #### Windows 10
 
