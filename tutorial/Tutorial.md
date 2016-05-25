@@ -71,7 +71,7 @@ The commands following `%` % are ones that you should execute.
 
 ##3.1 Cannonball Problem Stated
 
-![Cannon](images/CannonInit.png)
+![Cannon](tutorial/images/CannonInit.png)
 
 **Figure 1 Cannonball**
 
@@ -266,7 +266,7 @@ the following information for the member:
 
 These are each described in **Figure 2** and in the sections below.
 
-![Data Member Comments](images/DataMemberComments.png)
+![Data Member Comments](tutorial/images/DataMemberComments.png)
 
 **Figure 2 - Data Member Comments**
 
@@ -667,7 +667,7 @@ The pieces are in order. The simulation is ready to be built!
 
 ###3.6.1 Setting `$TRICK_CFLAGS` and `$TRICK_CXXFLAGS`
 
-![TRICK_CFLAGS WARNING](images/Warning_TRICK_CFLAGS.png)
+![TRICK_CFLAGS WARNING](tutorial/images/Warning_TRICK_CFLAGS.png)
 
 Before we continue with the magical building of the cannonball, **PLEASE** take
 the time to understand this section. It will save you much heartache and time.
@@ -692,7 +692,7 @@ For example, the `S_define` file listed above, `#includes` the relative path:
 `trick_models` directory that we created in our `$HOME` directory. The complete
 path to our cannon.h header file should be:
 
-![Trick Path Construction](images/TrickPaths.png)
+![Trick Path Construction](tutorial/images/TrickPaths.png)
 
 So, we need to specify the base-path(s), to the compilers, and to Trick by adding
 -I*dir* options, that contain the base-paths, to `$TRICK_CFLAGS` and
@@ -748,7 +748,7 @@ If you typed everything perfectly... Trick is installed properly... there are no
 bugs in the tutorial... the stars are aligned... and Trick is in a good mood...
 You should, ultimately see :
 
-![Simulation Make Complete](images/SimMakeComplete.png)
+![Simulation Make Complete](tutorial/images/SimMakeComplete.png)
 
 Now, take a look at the sim directory. Is there an `S_main*.exe` file ??? If so,
 cool deal. If not, scream!, then take a look at section 3.6.2.1. If all went
@@ -854,7 +854,7 @@ recording editor --- aka Dr. Dre) or you may create it manually.
 % trick-dre &
 ```
 
-![Data Recording Editor](images/dre.png)
+![Data Recording Editor](tutorial/images/dre.png)
 
 **Figure 3 - Data Recording Editor (dre)**
 
@@ -931,7 +931,7 @@ single window with two plots should pop up. (See Figure 4)
 * **Step 8.** When you are done with the plots you created, close the **Trick
 Plot** window which will also close the window with your plot(s).
 
-![Plot of Time vs Position](images/PlotTimeVsPosition.png)
+![Plot of Time vs Position](tutorial/images/PlotTimeVsPosition.png)
 
 **Figure 4 - Quick Plot Time -vs- Position**
 
@@ -948,7 +948,7 @@ will be fixed later.
 * **Step 5.** When you are done, close the **Trick Plot** window.
 *
 
-![Plot of X vs Y Position](images/PlotXvsYPosition.png)
+![Plot of X vs Y Position](tutorial/images/PlotXvsYPosition.png)
 
 **Figure 5 - Quick Plot X -vs- Y Position**
 
@@ -1001,7 +1001,7 @@ is a tiny square on each x-y point recorded.
 window and Trick DP.
 
 
-![Plot Zoomed X vs Y Position](images/PlotZoomedXYPosition.png)
+![Plot Zoomed X vs Y Position](tutorial/images/PlotZoomedXYPosition.png)
 
 **Figure 6 Zoomed X -vs- Y Position - `DP_cannon_xy`**
 
@@ -1227,7 +1227,7 @@ You may now run the sim and verify that TV pops up automatically.
 
 The type of model that we created in the last section relied on the fact that the cannon ball problem has an closed-form solution:
 
-![Figure 1 - Cannonball](images/analytic_soln_eqs.png)
+![Figure 1 - Cannonball](tutorial/images/analytic_soln_eqs.png)
 
 from which we can immediately calculate the cannon ball state
 [position, velocity] at any arbitrary time. In real-world simulation
@@ -1261,11 +1261,11 @@ Suppose we want to model a skydiver plummeting to Earth. In our model we decide 
 
 The force of gravity can be calculated using Newton's law of gravitation:
 
-![Figure 1 - Newton's Law of Gravitation](images/NewtonsLawOfGravitation.png)
+![Figure 1 - Newton's Law of Gravitation](tutorial/images/NewtonsLawOfGravitation.png)
 
 and the drag force can be calculated using the drag equation:
 
-![Figure 1 - Drag Equation](images/DragEquation.png)
+![Figure 1 - Drag Equation](tutorial/images/DragEquation.png)
 
 Notice that the force of gravity is dependent upon the skydiver's position, which is an integration result. Therefore the force of gravity needs to be calculated in the derivative class job, prior to summing the forces.
 
