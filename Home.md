@@ -21,7 +21,7 @@ the wiki pages.
 
 ### Tutorial
 
-The Trick tutorial explaining how to start using Trick can be found in the docs directory.
+The [Trick tutorial](https://github.com/nasa/Trick/wiki/Tutorial) explains how to start using Trick.
 
 ### License
 
