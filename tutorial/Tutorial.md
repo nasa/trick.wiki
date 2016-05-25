@@ -67,7 +67,7 @@ non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
 will make incremental improvements to our Trick-based simulation, introducing new
 concepts as we go.
 
-The commands following `%` % are ones that you should execute.
+The commands following `%` should typed in and executed.
 
 ##3.1 Cannonball Problem Stated
 
