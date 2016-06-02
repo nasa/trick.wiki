@@ -247,11 +247,16 @@ UNIX Prompt> make
 
 ### Installing Trick
 
-The configure script will default Trick installation to /usr/local.  That can be changed using the configure script.
+Most users use Trick in the directory it is compiled in.  This allows multiple versions of Trick to exist on the same machine.  Add ${TRICK_HOME}/bin to the $PATH environment variable for convenient access to Trick's executables.
+
+Alternatively you may want to install Trick on your system.
 
 ```
 UNIX Prompt> make install
 ```
+
+The configure script will default Trick installation to /usr/local.  That can be changed using the configure script.
+
 ### Uninstalling Trick
 
 ```
