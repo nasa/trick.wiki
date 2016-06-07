@@ -1536,7 +1536,7 @@ class CannonSimObject : public Trick::SimObject {
         ("initialization") cannon_init( &cannon ) ;
         ("default_data") cannon_default_data( &cannon ) ;
         ("derivative") cannon_deriv( &cannon) ;
-        ("integration" trick_ret= cannon_integ( & cannon);
+        ("integration") trick_ret= cannon_integ( & cannon);
     }
 };
 
@@ -1579,8 +1579,8 @@ Run the simulation to completion
 
 Let us compare the analytical "perfect" simulation with latest version using Trick integration.
 
-1. Start the trick data products: `% trick_dp &`.
-There should be the two SIMs in the "Sims/Runs" pane of trick_dp:
+1. Start the trick data products: `% trick-dp &`.
+There should be the two SIMs in the "Sims/Runs" pane of trick-dp:
 
     1. `SIM_cannon_analytic`, and
     2. `SIM_cannon_integ`.
