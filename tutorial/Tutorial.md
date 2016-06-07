@@ -1421,6 +1421,7 @@ use Trick, it should be fine.
   PURPOSE: ( Trick integration )
 *********************************************************************/
 #include "cannon/include/cannon.h"
+#include "cannon/include/cannon_proto.h"
 #include <math.h>
 
 int cannon_deriv(CANNON* C) {
@@ -1458,10 +1459,10 @@ won't be pretty.
 /*********************************************************************
   PURPOSE: ( Try Trick integration )
 *********************************************************************/
-
+#include <stddef.h>
 #include "sim_services/Integrator/include/integrator_c_intf.h"
 #include "cannon/include/cannon.h"
-
+#include "cannon/include/cannon_proto.h"
 
 int cannon_integ(CANNON* C) {
     int ipass;
@@ -1508,7 +1509,9 @@ Because we've created two new functions, we need to add their prototypes to our
 % vi cannon_proto.h
 ```
 
-Add the following two lines into `cannon_proto.h` just above `int cannon_default_data(CANNON*);`
+Delete or comment-out the prototype: `int cannon_analytic(CANNON*);`
+
+Then, add the following two lines into `cannon_proto.h` just above `int cannon_default_data(CANNON*);`
 
 ```
 int cannon_integ(CANNON*) ;
@@ -1545,6 +1548,8 @@ IntegLoop dyn_integloop (0.01) dyn ;
 ```
 
 ###4.3.5 Update `input.py` File
+
+Add the following line at the top of the file:
 
 ```
 dyn_integloop.getIntegrator(trick.Runge_Kutta_4, 4)
