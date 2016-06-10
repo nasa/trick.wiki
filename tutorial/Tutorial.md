@@ -1460,7 +1460,7 @@ won't be pretty.
   PURPOSE: ( Try Trick integration )
 *********************************************************************/
 #include <stddef.h>
-#include "sim_services/Integrator/include/integrator_c_intf.h"
+#include "trick/integrator_c_intf.h"
 #include "cannon/include/cannon.h"
 #include "cannon/include/cannon_proto.h"
 
