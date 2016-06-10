@@ -4,16 +4,16 @@ Trick 16.0 Release
 
 ##1.0 Introduction
 
-Trick is a NASA/Opensource simulation framework for running time-based physics
+Trick is a NASA Open Source simulation framework for running time-based physics
 models. It builds executable simulations with a common architecture, using user
 supplied simulation definition files and user supplied "model code". A Trick
-based simulation, automatically provides many capabilites such realtime
+based simulation, automatically provides many capabilities such realtime
 synchronization, job scheduling, simulation state save and restore (checkpoint),
 data-recording, interactive variable manipulation (variable server), numeric
 state integration and an input processor. It also includes tools for plotting
 recorded data, and many other supporting utilities and libraries.
 
-Trick is writtien in C/C++ and Java and supports both Linux and MacOSX computer
+Trick is written in C/C++ and Java and supports both Linux and MacOSX computer
 operating systems.
 
 This tutorial covers the basic concepts for developing and operating Trick
@@ -168,9 +168,9 @@ add new features, such as drag, jets or environment without major reorganization
 3. Most real-world problems do not have closed-form solutions like our cannon
 ball simulation. More complex simulation models will probably need to use
 numerical integration methods to find solutions.
-4. This simulation cannot be run in real-time. There is no notion of synchronzing
+4. This simulation cannot be run in real-time. There is no notion of synchronizing
 simulation-time with "wall clock" time. The sim runs as quick as it can in its
-while() loop. 
+while() loop.
 5. This simulation leaves us no trail for analysis.  There is no data recorded.
 No pretty plots.
 6. In order to modify the angle of the cannon, we are forced to put a new value
@@ -565,7 +565,7 @@ name following the `$TRICK_CFLAGS` path must be included.
 
 * `#include "sim_objects/default_trick_sys.sm"` This line is mandatory in an
 S_define. It includes predefined data types, variable definitions, and jobs the
-that provide standard Trick Simulation funtionality.
+that provide standard Trick Simulation functionality.
 
 * `##include "cannon/include/cannon.h"` All classes or structures that
 are referenced in the `S_define` file must have the file that the class/structure
