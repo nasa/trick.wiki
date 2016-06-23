@@ -95,6 +95,11 @@ setenv INFOPATH /opt/rh/devtoolset-3/root/usr/share/info
 setenv JAVACONFDIRS "/opt/rh/devtoolset-3/root/etc/java"
 setenv XDG_DATA_DIRS "/opt/rh/devtoolset-3/root/usr/share"
 setenv LD_LIBRARY_PATH /opt/rh/devtoolset-3/root
+
+# An alternative to adding the devtoolset paths to the environment is to set
+# the CC and CXX environment variables when running configure
+# This line works in bash
+CC=/opt/rh/devtoolset-3/root/usr/bin/gcc CXX=/opt/rh/devtoolset-3/root/usr/bin/g++ ./configure
 ```
 
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
