@@ -150,10 +150,6 @@ Alternatively OpenJDK is available through yum
 dnf install java-1.8.0-openjdk-devel
 ```
 
-#### Fedora 23, 22
-
-See Fedora 24 instructions above.
-
 #### Ubuntu 16.04, 15.10
 
 All packages required for Trick may be installed through apt-get.
@@ -179,6 +175,7 @@ sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
 sudo apt-get install libudunits2-dev
 ```
+
 #### Mac 10.11 (El Capitan)
 
 (June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
