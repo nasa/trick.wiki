@@ -127,31 +127,44 @@ Alternatively OpenJDK is available through yum
 ```bash
 yum install java-1.8.0-openjdk
 ```
+#### Fedora 24
+
+Trick requires development packages from the base repositories
+
+```bash
+# dnf commands are run as root or sudo
+dnf install bison flex gcc gcc-c++ libxml2-devel make \
+ openmotif openmotif-devel python-devel perl swig zlib-devel
+dnf install llvm llvm-devel llvm-static clang clang-devel
+dnf install perl-Text-Balanced perl-Digest-MD5
+dnf install udunits2 udunits2-devel
+```
+
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Alternatively OpenJDK is available through yum
+
+```bash
+# dnf commands are run as root or sudo
+dnf install java-1.8.0-openjdk-devel
+```
+
 #### Fedora 23, 22
 
-See RHEL 7 instructions above.
+See Fedora 24 instructions above.
 
 #### Ubuntu 16.04, 15.10
 
-Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  DO NOT use the clang/llvm available through apt.  That clang/llvm set will not build Trick successfuly.  Download [Clang 3.8.0 for x86_64 Ubuntu 16.04](http://llvm.org/releases/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz) or [Clang 3.8.0 for x86_64 Ubuntu 15.10](http://llvm.org/releases/3.8.0/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-15.10.tar.xz) from llvm.org.
-
-The other packages required for Trick may be installed through apt-get.
+All packages required for Trick may be installed through apt-get.
 
 ```bash
+# These apt get commands can be combined as one
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
+sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install libudunits2-dev
 ```
-
-When configuring Trick you must point the configure script to the downloaded clang/llvm.
-```bash
-# 16.04
-./configure --with-llvm=/full/path/to/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-16.04
-
-# 15.10
-./configure --with-llvm=/full/path/to/clang+llvm-3.8.0-x86_64-linux-gnu-ubuntu-15.10
-```
-
 
 #### Ubuntu 15.04
 
