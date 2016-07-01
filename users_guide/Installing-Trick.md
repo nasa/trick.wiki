@@ -157,6 +157,12 @@ Alternatively OpenJDK is available through yum
 dnf install java-1.8.0-openjdk-devel
 ```
 
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
+
+```bash
+dnf install hdf5-devel gsl-devel gtest-devel
+```
+
 #### Ubuntu 16.04, 15.10
 
 All packages required for Trick may be installed through apt-get.
