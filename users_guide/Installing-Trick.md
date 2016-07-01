@@ -127,6 +127,13 @@ Alternatively OpenJDK is available through yum
 ```bash
 yum install java-1.8.0-openjdk
 ```
+
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
+
+```bash
+yum install hdf5-devel gsl-devel gtest-devel
+```
+
 #### Fedora 24
 
 Trick requires development packages from the base repositories
