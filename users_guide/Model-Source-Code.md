@@ -177,7 +177,7 @@ The trick_parse directive is a doxygen style field serving the same functionalit
 
 ##### trick_exclude_typename
 
-@trick_exclude_typename(type) is equivalent to ICG_IGNORE_TYPES in a doxygen style field. The trick_exlude field lists the structs or classes to be ignored.  Multiple trick_exclude_typename fields may be used to ignore multiple types.
+@trick_exclude_typename(type) is equivalent to ICG_IGNORE_TYPES in a doxygen style field. The trick_exclude field lists the structs or classes to be ignored.  Multiple trick_exclude_typename fields may be used to ignore multiple types.
   
 ##### Enumerated Type Definitions
 
@@ -547,11 +547,11 @@ There are several ways to exclude code from processing.
 
 Excluding Directories
 
-Add paths to exclude to the TRICK_ICG_EXCLDUE environment variable or makefile variable. This works for both C and C++ headers.
+Add paths to exclude to the TRICK_ICG_EXCLUDE environment variable or makefile variable. This works for both C and C++ headers.
 
 ###### Excluding File
 
-Add "ICG: (No)" to tht Trick comment header.
+Add "ICG: (No)" to the Trick comment header.
 
 ###### Excluding Lines
 
