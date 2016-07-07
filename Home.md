@@ -23,6 +23,10 @@ the wiki pages.
 
 The [Trick tutorial](https://github.com/nasa/Trick/wiki/Tutorial) explains how to start using Trick.
 
+### Related Projects that use Trick
+
+The [Input Device Framework (IDF)](https://github.com/nasa/IDF)
+
 ### License
 
 Trick is released under the NASA Open Source Agreement Version 1.3 [license](LICENSE).
