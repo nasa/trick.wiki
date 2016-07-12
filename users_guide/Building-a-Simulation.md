@@ -2,7 +2,7 @@
 
 Before a simulation developer can begin using the Trick environment, he or she must first install a Trick software release or locate the Trick installation on a supported platform and then install themselves as a Trick user.
 
-This process is described in detail in Section 3.0 "Installing Trick".
+This process is described in detail in the section [Installing Trick](Installing-Trick).
 
 The following describes a complete end-to-end simulation development and operation scenario.
 
