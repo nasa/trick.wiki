@@ -204,8 +204,8 @@ Install Homebrew (assumes bash)
 7.  brew cask install xquartz
 8.  brew install llvm --with-clang --with-libcxx
 9.  brew install swig
-10. brew install udunits
-Optionally install openmotif.  OpenMotif dependencies are not installed, they are not required for Trick.
+10. brew install udunits  
+Optionally install openmotif.  OpenMotif dependencies are not installed, they are not required for Trick
 11. brew install --ignore-dependencies openmotif  
 Configure Trick to use llvm from brew install directory  
 12. ./configure --with-llvm=/usr/local/opt/llvm
