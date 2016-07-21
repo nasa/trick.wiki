@@ -25,7 +25,8 @@ The [Trick tutorial](https://github.com/nasa/Trick/wiki/Tutorial) explains how t
 
 ### Related Projects that use Trick
 
-The [Input Device Framework (IDF)](https://github.com/nasa/IDF)
+* The [Input Device Framework (IDF)](https://github.com/nasa/IDF)
+* [trick_variable_server_connection](https://github.com/SMASH-Lab/trick_variable_server_connection)
 
 ### License
 
