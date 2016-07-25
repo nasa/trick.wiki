@@ -81,27 +81,6 @@ yum install scl-utils
 yum install devtoolset-3-gcc-c++
 ```
 
-An easy way to include the software collection executables in the current shell is to source the enable script.
-
-```bash
-# Bash script to set PATH and other environment variables to use devtoolset-3
-source /opt/rh/devtoolset-3/enable
-
-# There is no csh equivalent to the enable script. 
-# This set of setenv commands accomplishes the same.
-setenv PATH /opt/rh/devtoolset-3/root/usr/bin:${TRICK_HOME}/bin:${PATH}
-setenv MANPATH /opt/rh/devtoolset-3/root/usr/share/man
-setenv INFOPATH /opt/rh/devtoolset-3/root/usr/share/info
-setenv JAVACONFDIRS "/opt/rh/devtoolset-3/root/etc/java"
-setenv XDG_DATA_DIRS "/opt/rh/devtoolset-3/root/usr/share"
-setenv LD_LIBRARY_PATH /opt/rh/devtoolset-3/root
-
-# An alternative to adding the devtoolset paths to the environment is to set
-# the CC and CXX environment variables when running configure
-# This line works in bash
-CC=/opt/rh/devtoolset-3/root/usr/bin/gcc CXX=/opt/rh/devtoolset-3/root/usr/bin/g++ ./configure
-```
-
 Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
