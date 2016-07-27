@@ -111,7 +111,7 @@ All ranges will be combined, and runs falling in any of the specified ranges wil
 specified, all runs will be dispatched. For example, the following lines in the input file result in runs 100 through
 200, 250, and 300 through 500 being dispatched:
 
-```
+```python
 trick.mc_add_range(100, 200)
 trick.mc_add_range(250)
 trick.mc_add_range(300, 500)
@@ -130,9 +130,17 @@ generate the value for the variable from run to run.
     - name - the fully qualified name of the simulation variable
     - unit - the variable's units.
 - Trick::MonteVarFile
-  - Pull values from an input file. Use MonteVarFile when you want to hard-code various values. <br>
-    Note: Below represents an example of an input file.  The data should be in tabular format with each column
-          containing the data for a variable and each row is for a different run.
+  - Pull values from an input file. Use MonteVarFile when you want to hard-code various values.  
+  Parameter Descriptions:
+    - name - the fully qualified name of the simulation variable
+    - file_name - the name of the file containing the values to use
+    - column - the column in the data file containing the values for this variable
+    - unit - the variable's units  
+  Below is an example of an input file. The data should be in tabular format with each column
+  containing the data for a variable and each row is for a different run.
+    - Column 1 contains the run number (optional, the values can begin in column 1).  
+    - Column 2 contains the values for the first variable.  
+    - Column 3 contains the values for the second variable.
 ```
 #this is a comment
 0 1.00000 1.50000
@@ -140,15 +148,6 @@ generate the value for the variable from run to run.
 2 2.00000 2.50000
 3 2.50000 3.00000
 ```
-Column 1 contains the run number (optional, the values can begin in column 1).  
-Column 2 contains the values for 4 runs.  
-Column 3 contains the values for 4 runs.  
-
-  Parameter Descriptions:
-    - name - the fully qualified name of the simulation variable
-    - file_name - the name of the file containing the values to use
-    - column - the column in the data file containing the values for this variable
-    - unit - the variable's units.
 - Trick::MonteVarFixed
   - Use this class type to specify a constant value. <br>
   Parameter Descriptions:
@@ -213,13 +212,18 @@ After constructing such a variable, it can be added via:
 
 C wrapper functions are not available for creating and adding variables. As such, C simulations can add variables
 <i>only</i> through the input file. To create a variable in the input file, prepend the constructor with
-\"<code>trick.</code>\". For example:
+`trick.`. For example:
 
-```
+```python
 variable0 = trick.MonteVarCalculated("ball.obj.state.input.mass")
+variable0.thisown = 0 # tell Python not to free the underlying C++ class when the wrapper is garbage collected
 variable1 = trick.MonteVarFile("ball.obj.state.input.position[0]", "RUN_monte/values.txt", 2)
+variable1.thisown = 0
 variable2 = trick.MonteVarFixed("ball.obj.state.input.position[1]", 5)
-variable3 = trick.MonteVarRandom("ball.obj.state.input.velocity[0]", trick.MonteVarRandom.GAUSSIAN, "", trick.MonteVarRandom.NO_ENGINE)
+variable2.thisown = 0
+variable3 = trick.MonteVarRandom("ball.obj.state.input.velocity[0]", trick.MonteVarRandom.GAUSSIAN, "", 
+variable3.thisown = 0
+trick.MonteVarRandom.NO_ENGINE)
 variable3.set_seed(1)
 variable3.set_sigma(0.6667)
 variable3.set_mu(4.0)
@@ -230,44 +234,35 @@ variable3.set_min_is_relative(True) # default true. When True, set_min value is 
 variable3.set_max_is_relative(True) # default true. When True, set_max value is relative to mean mu
 ```
 
-Calling a C++ function in the input file is not as simple as prepending it with \"<code>trick.</code>\". To add a variable
+Calling a C++ function in the input file is not as simple as prepending it with `trick.`. To add a variable
 in the input file, use the following syntax:
 
-```
+```python
 trick_mc.mc.add_variable(variable0)
 trick_mc.mc.add_variable(variable1)
 trick_mc.mc.add_variable(variable2)
-variable3.set_seed(0)
 trick_mc.mc.add_variable(variable3)
 ```
-
-Note that it is necessary to assign the result of the constructor to a local variable in the input file. While it may
-be tempting to combine the calls into one line such as:
-
-```
-trick_mc.mc.add_variable(trick.MonteVarFixed("ball.obj.state.input.position[1]", 5)
-```
-
-this will generally result in a run-time error since the Python input processor will free the memory allocated for the
-variable after leaving the scope of the constructor if it is not locally assigned.
 
 Variables can also be added from jobs of type <code>"monte_master_pre"</code> or <code>"monte_master_post"</code> while
 the Monte Carlo is running. Note that new variables will effect only runs that have yet to be dispatched.
 
 ### Distributed Monte Carlo
 
-To run Monte Carlo distributed across a network, you simply need to add_slave to the input file for each slave.
+To run Monte Carlo distributed across a network, you simply need to call `add_slave` for each slave.
 
-<b>C++:</b> Trick::MonteCarlo::add_slave<br>
-<b>C++:</b> Trick::MonteCarlo::add_slave <br>
+<b>C++:</b> Trick::MonteCarlo::add_slave  
 <b>C:</b> ::mc_add_slave
 
-```
+```python
 slave0 = trick.MonteSlave("WonderWoman")
+slave0.thisown = 0 # tell Python not to free the underlying C++ class when the wrapper is garbage collected
 trick_mc.mc.add_slave(slave0)
 slave1 = trick.MonteSlave("CatWoman")
+slave1.thisown = 0
 trick_mc.mc.add_slave(slave1)
 slave2 = trick.MonteSlave("LoisLane")
+slave2.thisown = 0
 trick_mc.mc.add_slave(slave2)
 ```
 
@@ -275,11 +270,11 @@ It is really that easy.  But the following bullets need to be remembered:
 - ssh is used to launch simulations across the network.
 - Each slave machine will work in parallel with other machines.
 - Each slave will do as much work as it can. The faster the machine, the more work it will do.
-- If a slave dies, the "master" is smart enough to redistribute the missing work.
+- If a slave dies, the master is smart enough to redistribute the missing work.
 - Communication between master and slave(s) will be done with socket communication (handshaking_disabled)
 - There is no way to be "nice" to other users on a machine.  The Monte Carlo is going to hog the CPU.
 - Monte Carlo runs distributed even when there are NO slaves. If no slaves are added, Trick will add a single slave on "localhost".
-Slaves can also be added from jobs of type <code>"monte_master_pre"</code> or <code>"monte_master_post"</code>
+Slaves can also be added from jobs of type `"monte_master_pre"` or `"monte_master_post"`
 while the Monte Carlo is running.
 
 ### Output
@@ -342,49 +337,60 @@ The below table contains a description of the Monte Carlo specific Trick jobs:
 <table>
 <tr><th>Trick Job </th> <th>Description </th>
 <tr><td><b>monte_master_init</b><br>
-<td>This class job runs within the master. It is run before tasking any slaves to run. This class job only runs once.</td></tr>
-<tr><td><b>monte_master_pre</b><br></td>
-<td>This class job runs within the master. These jobs run right before dispatching a simulation run to a slave. Within
-this job, you may modify inputs before the slave receives them. This is one area where you may place intelligence.
-This class job runs cyclically before each and every run.</td></tr>
-<tr><td><b>monte_master_post</b><br></td>
-<td>This class job runs within the master. These jobs run right after a slave reports back that it has completed running
-the simulation. This type job is the place to receive results from the slave simulation. Results from slave to master
-are sent via a Trick communication device (socket). The connection to the slave is already in place, you only need to
-tc_read() the results. These results are used by the master_post and master_pre jobs for intelligently deciding the
-next set of inputs for the slave. This class job runs cyclically after each and every slave run.</td></tr>
-<tr><td><b>monte_master_shutdown</b><br></td>
-<td>This class job runs within the master. Once all slaves have cranked through all inputs desired by the master, the master's
-shutdown class jobs are run. These are run only once at the very end.</td></tr>
+<td>Runs once in the master before any slaves are spawned.</td></tr>
 <tr><td><b>monte_slave_init</b><br></td>
-<td>This class job runs within the slave. These jobs are run before the slave fork()s off the simulation with the inputs 
-passed in by the master and before the RUN directories are created.  These jobs run once.</td></tr>
+<td>Runs once in each slave upon spawning.</td></tr>
+<tr><td><b>monte_master_pre</b><br></td>
+<td>Runs in the master before each run is dispatched. This is where you could modify inputs before they are sent to a slave.</td></tr>
 <tr><td><b>monte_slave_pre</b><br></td>
-<td>This class job runs within the slave's child. These jobs run after the slave fork()s off the simulation with the inputs
-passed in by the master. These jobs run every time the slave runs the simulation.</td></tr>
+<td>Runs in the slave before each dispatch received from the master is executed. Inputs are processed before this job.</td></tr>
 <tr><td><b>monte_slave_post</b><br></td>
-<td>This class job runs within the slave's child. It is responsible for passing simulation results back to the master. Trick will
-automatically create a connection from the slave to the master. You only need to tc_write() the results. These jobs run
-every time the child runs the simulation (during shutdown).</td></tr>
+<td>Runs in the slave each time this slave completes a run. This is where you could send custom results back to the master.</td></tr><tr><td><b>monte_master_post</b><br></td>
+<td>Runs in the master each time a slave completes a run. This is where you could receive custom results from a slave.</td></tr>
 <tr><td><b>monte_slave_shutdown</b><br></td>
-<td>This class jobs runs within the slave. After the master cuts off communication with the slave, the slave realizes it is
-no longer needed for any service. It then runs its shutdown class jobs. Then terminates itself.</td></tr>
+<td>Runs once in the slave before termination.</td></tr>
+<tr><td><b>monte_master_shutdown</b><br></td>
+<td>Runs once in the master after all runs have completed.</td></tr>
 </table>
 
 #### The Post-Run Connection
 
-Post-run communication can be done via the Trick comm package in the post-run jobs. The underlying sockets are already
-connected at the time the post-run jobs are executed, so the user can simply use the C wrapper functions
-::mc_read and ::mc_write to pass additional data between the master and slave.
+Post-run communication can be done via the Trick comm package in the post-run jobs. The underlying sockets are already connected at the time the post-run jobs are executed, so the user can simply use the C wrapper functions `::mc_read` and `::mc_write` to pass additional data between the master and slave.
 
 #### Where To Put Optimization Code
 
-Since the master is in charge of dispatching, the optimization code will reside in the master. It is debatable whether
-to put the actual decision making in the monte_master_pre or monte_master_post jobs. In the tutorial, the
-optimization code was put in a monte_master_prerun class job. This may seem less intuitive, since the monte_master_postrun
-is the one receiving the results. It turned out that the decision making for that particular algorithm was easier before
-the run rather than after. This is not a hard and fast rule. Wherever it makes sense for the problem at hand is where the
-decision making should go.
+Since the master is in charge of dispatching, the optimization code will reside in the master. It is debatable whether to put the actual decision making in the `monte_master_pre` or `monte_master_post` jobs. The tutorial uses `monte_master_pre`, which may seem less intuitive, since the `monte_master_post` is the one receiving the results. It turned out that the decision making for that particular algorithm was easier before the run rather than after. This is not a hard and fast rule. Wherever it makes sense for the problem at hand is where the decision making should go.
+
+### Job Order
+
+This is the order in which jobs are executed in a MonteCarlo sim:
+
+- Program starts
+  - Master runs constructors
+  - Master runs default data jobs
+  - Master processes input file
+  - Master runs monte_master_init jobs
+
+- For each slave
+  - Master spawns slave
+  - Slave runs constructors
+  - Slave runs default_data jobs
+  - Slave processes input file (the same one that the master is using)
+  - Slave runs monte_slave_init jobs
+
+- For each run sent to a slave by the master
+  - Master runs monte_master_pre jobs
+  - Slave parses input from master (this is where the variables being swept are set)
+  - Slave runs monte_slave_pre jobs
+  - Slave runs initialization jobs
+  - Slave runs the simulation
+  - Slave runs shutdown jobs
+  - Slave runs monte_slave_post jobs
+  - Master runs monte_master_post jobs
+
+- When all runs have completed
+  - Each slave runs monte_slave_shutdown jobs
+  - Master runs monte_master_shutdown jobs
 
 ### User Accessible Routines
 
