@@ -75,8 +75,7 @@ Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's
 ```bash
 wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
 rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
-# From the base repository
-yum install scl-utils
+
 # From the software collections repository
 yum install devtoolset-3-gcc-c++
 ```
