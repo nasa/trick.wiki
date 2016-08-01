@@ -22,17 +22,17 @@ S_main_${TRICK_HOST_CPU}.exe [trick_version] [sie]
 
 The following code example shows how a function can access the command line arguments during execution.
 
-```
-#include "sim_services/CommandLineArguments/include/command_line_protos.h"
-void test_job( void )
-{
-int num_args ;
-char **args ;
-int ii ;
-num_args = command_line_args_get_argc() ;
-args = command_line_args_get_argv() ;
-for( ii = 0 ; ii < num_args ; ii++ )
-printf( "argument #%d = %s\n" , ii , args[ii] ) ;
-return ;
+```c++
+#include "trick/command_line_protos.h"
+
+void test_job( void ) {
+    int num_args ;
+    char **args ;
+    int ii ;
+    num_args = command_line_args_get_argc() ;
+    args = command_line_args_get_argv() ;
+    for( ii = 0 ; ii < num_args ; ii++ )
+        printf( "argument #%d = %s\n" , ii , args[ii] ) ;
+    return ;
 }
 ```
