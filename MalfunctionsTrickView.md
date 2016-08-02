@@ -6,7 +6,8 @@ Events/Malfunctions Trick View (hereafter referred to as MTV) is a graphical use
 "Malfunctions" is a legacy term from when events and malfunctions were separate entities in a previous version of Trick. The functionality of both malfunctions and events have been combined and simply called "Events".
 
 #### Launching
-Typically MTV is launched via the Actions menu in the @ref SimControlPanel "Simulation Control Panel". MTV will then load and display any events you've defined in your Run input file:\n\n
+Typically MTV is launched via the Actions menu in the @ref SimControlPanel "Simulation Control Panel". MTV will then load and display any events you've defined in your Run input file:
+
 @image html ../../../doxygen/images/mtv_launch.jpg
 @image rtf ../../../doxygen/images/mtv_launch.jpg
 
@@ -27,7 +28,7 @@ on the command line in your simulation directory (without the <hostname> or <por
 For additional launching options, see  "Automatically Launching Applications".
 
 #### The MTV GUI (in View Mode)
-MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in @b View @b Mode. It may have a different look and feel based on the architecture of the machine on which it is running,
+MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in **View** Mode. It may have a different look and feel based on the architecture of the machine on which it is running,
 but the functionality will remain the same.
 
 @image html ../../../doxygen/images/mtv_view.jpg
@@ -44,39 +45,39 @@ The 1st column in View Mode is the Active Toggle. Clicking an Active toggle butt
 
 ##### Event Name, Conditions and Actions
 The 2nd column in View Mode is the event name. Each event name is shown on a gray line in the MTV display.
-The name is the string that was passed to the @c new_event() command. The event's condition(s) are listed next, followed by the event's action(s). The first 50 characters of each condition/action string are shown, unless the optional comment was passed to the @c condition() or @c action() command. If the comment was specified, it is what will be displayed as the condition or action name. The number in parentheses shown in each condition / action is the index number (from 0..n) used in the @c conidtion() or @c action() command.
+The name is the string that was passed to the `new_event()` command. The event's condition(s) are listed next, followed by the event's action(s). The first 50 characters of each condition/action string are shown, unless the optional comment was passed to the `condition()` or `action()` command. If the comment was specified, it is what will be displayed as the condition or action name. The number in parentheses shown in each condition / action is the index number (from 0..n) used in the `conidtion()` or `action()` command.
 
 ##### Event Fired & Ran Status
-Columns 3, 4, 5, and 6 in View Mode show when and how many times the event and its components fired/ran. An event condition fires when it is Active in Normal mode and is evaluated as true. An event fires when it is Active in Normal mode and its condition(s) are evaluated as true, or when it is in Manual mode and the command issued is either @c manual_fire() or @c manual_on(). An event action runs if it is Active and the event fires. An event runs when at least one of its actions runs.
+Columns 3, 4, 5, and 6 in View Mode show when and how many times the event and its components fired/ran. An event condition fires when it is Active in Normal mode and is evaluated as true. An event fires when it is Active in Normal mode and its condition(s) are evaluated as true, or when it is in Manual mode and the command issued is either `manual_fire()` or `manual_on()`. An event action runs if it is Active and the event fires. An event runs when at least one of its actions runs.
 
 ##### Condition Hold Toggle
 The 7th column in View Mode is the Hold toggle, only valid for Conditions. Clicking the Hold toggle on a Condition will turn on/off the Hold status for that condition. If Hold is on, when the condition evaluates to true it will be "held" as true so that the condition will fire each time it is evaluated.
 
 ##### Event Mode
 The 8th column in View Mode is the Event Mode selector:
-1. @b Normal The default, event conditions are evaluated to determine when the event fires (issues a @c manual_done() command).
-1. @b Manual @b FIRE Fire the event once now, remain in manual OFF mode (issues a @c manual_fire() command).
-1. @b Manual @b ON Fire the event every time it is evaluated, remain in manual ON mode (issues a @c manual_on() command).
-1. @b Manual @b OFF Do not fire the event, remain in manual OFF mode (issues a @c manual_off() command).
+1. **Normal** The default, event conditions are evaluated to determine when the event fires (issues a `manual_done()` command).
+1. **Manual FIRE** Fire the event once now, remain in manual OFF mode (issues a `manual_fire()` command).
+1. **Manual ON** Fire the event every time it is evaluated, remain in manual ON mode (issues a `manual_on()` command).
+1. **Manual OFF** Do not fire the event, remain in manual OFF mode (issues a `manual_off()` command).
 
 When in one of the Manual modes, the event's conditions are not evaluated, the manual command issued determines if the event fires.
 
-NOTE: The @c manual_fire() command has the side effect of "restarting" an event's cycle. For instance, if the event cycle is 1.0, in Normal mode it will be evaluated at time 0.0, 1.0, 2.0, etc. However, if you issue a @c manual_fire() command at say, time 2.5, when you return to Normal mode the event will be evaluated at 3.5, 4.5, etc.
+NOTE: The `manual_fire()` command has the side effect of "restarting" an event's cycle. For instance, if the event cycle is 1.0, in Normal mode it will be evaluated at time 0.0, 1.0, 2.0, etc. However, if you issue a `manual_fire()` command at say, time 2.5, when you return to Normal mode the event will be evaluated at 3.5, 4.5, etc.
 
 ##### Event Added Toggle
-The 9th column in View Mode is the Event Added Toggle. Clicking an Event's Added toggle will add/remove the event from the list of events that Trick's process_event() job will evaluate.  If an event is not added, then it will not fire cyclically in Normal mode or even in Manual ON mode. However, you can fire an event that has not been added, only one shot at a time by issuing a manual FIRE (@c manual_fire()) command. When you click on the Added toggle to uncheck it, a @c remove_event() command is issued.
+The 9th column in View Mode is the Event Added Toggle. Clicking an Event's Added toggle will add/remove the event from the list of events that Trick's process_event() job will evaluate.  If an event is not added, then it will not fire cyclically in Normal mode or even in Manual ON mode. However, you can fire an event that has not been added, only one shot at a time by issuing a manual FIRE (`manual_fire()`) command. When you click on the Added toggle to uncheck it, a @c remove_event() command is issued.
 
-NOTE: Instead of adding an event (via @c add_event()) to the list to be evaluated by process_event(), you can alternatively add an event before or after a model job with the @c add_event_before() or @c add_event_after() command. When you do this, the event is evaluated immediately before/after that model job (the event cycle is ignored). The initial @c add_event_before() or @c add_event_after() command must be done in the Run input file, but from then on if you click the Added toggle in MTV to remove that event and then click Added to add it later, MTV will remember where it was and will add the event back in the same position before or after the model job you removed it from.
+NOTE: Instead of adding an event (via `add_event()`) to the list to be evaluated by `process_event()`, you can alternatively add an event before or after a model job with the @c add_event_before() or `add_event_after()` command. When you do this, the event is evaluated immediately before/after that model job (the event cycle is ignored). The initial `add_event_before()` or `add_event_after()` command must be done in the Run input file, but from then on if you click the Added toggle in MTV to remove that event and then click Added to add it later, MTV will remember where it was and will add the event back in the same position before or after the model job you removed it from.
 
-So when you click on the Added Toggle to check it, the event is added using either @c add_event(), @c add_event_before(), or  @c add_event_after().
+So when you click on the Added Toggle to check it, the event is added using either `add_event()`, `add_event_before()`, or  `add_event_after()`.
 
 ##### Colors Used in MTV
-1. @b Black @b font An event in Normal mode that is both Active and Added, having been added using the @c add_event() command.
-1. @b Brown @b font An event in Normal mode that is both Active and Added, having been added using the @c add_event_before() or @c add_event_after() command.
-1. @b Gray @b font An event that is either not Active or not Added, or a condition/action that is not Active (this color overrides the previous two colors).
-1. @b Blue @b font An event in Manual mode (this color overrides the previous three colors, except that actions can be inactive in Manual mode, so inactive actions will be gray).
-1. @b Red @b background An event's Fired Time column is highlighted in red when it fires.
-1. @b Green @b background An event's Ran Time column is highlighted in green when it runs.
+1. **Black font** An event in Normal mode that is both Active and Added, having been added using the @c add_event() command.
+1. **Brown font** An event in Normal mode that is both Active and Added, having been added using the @c add_event_before() or @c add_event_after() command.
+1. **Gray font** An event that is either not Active or not Added, or a condition/action that is not Active (this color overrides the previous two colors).
+1. **Blue font** An event in Manual mode (this color overrides the previous three colors, except that actions can be inactive in Manual mode, so inactive actions will be gray).
+1. **Red** background An event's Fired Time column is highlighted in red when it fires.
+1. **Green** background An event's Ran Time column is highlighted in green when it runs.
 
 ##### File Menu
 You can select Load Event(s) from the File menu to have %Trick read in a file containing one or more events when MTV is connected to a simulation. MTV will then add the newly loaded events to the View Mode window.
@@ -88,7 +89,7 @@ If you select an event row in the MTV display, then select Delete Event from the
 ###### Customize Event Display
 Selecting Customize Event Display from the File Menu will pop up a window where you can select which events you want MTV to display. This is handy when your simulation contains many events and the display window cannot display them all without scrolling. The default is for MTV to display all events contained in the running simulation, up to a maximum of 500. If your simulation has more than 500 events, you must use Customize Event Display to choose a set of 500 or less events to display (only the first 500 loaded will initially be shown).
 
-If you have the need to use many events, you may want to create event "groups" by defining your events in the Run input file using Python classes. For instance, the events @c mygroup.this_event and @c mygroup.that_event shown in @ref MTV_GUI_picture "the MTV GUI picture above" were defined like this :
+If you have the need to use many events, you may want to create event "groups" by defining your events in the Run input file using Python classes. For instance, the events `mygroup.this_event` and `mygroup.that_event` shown in @ref MTV_GUI_picture "the MTV GUI picture above" were defined like this :
 
 ```python
    class MyGroup:
@@ -111,18 +112,18 @@ The Customize Event Display popup will recognize such event groups and allow you
 @image html ../../../doxygen/images/mtv_customize.jpg
 @image rtf ../../../doxygen/images/mtv_customize.jpg
 
-You may notice some events named "no_name_specified". These are either events created for @c add_read() statements in the Run input file, or events created by the @c new_event() command when no name string was passed in. By default MTV does not display unnamed events, but you can display them if you want by selecting them in Customize Event Display.
+You may notice some events named "no_name_specified". These are either events created for `add_read()` statements in the Run input file, or events created by the `new_event()` command when no name string was passed in. By default MTV does not display unnamed events, but you can display them if you want by selecting them in Customize Event Display.
 
 ##### Cycle Menu
-The Cycle Menu allows you to set how fast the MTV GUI receives udpates from the simulation it is connected to. The default cycle update rate is 0.50, but the Cycle Menu lets you pick from 0.05 (fastest) to 1.0 (slowest).
+The Cycle Menu allows you to set how fast the MTV GUI receives updates from the simulation it is connected to. The default cycle update rate is 0.50, but the Cycle Menu lets you pick from 0.05 (fastest) to 1.0 (slowest).
 
 ##### Connection Status Bar
 At the bottom of the MTV GUI is the Connection Status Bar. At the far left of the bar is an area where status messages are displayed. It normally says "Connected" or "Disconnected" depending on if MTV is connected to a running simulation. When the MTV GUI display updates the events being displayed (at startup or after you selected Customize Event Display), each event name will be briefly displayed in this status message area while loading.
 
-There are two text fields containing the host name and port number of the connected simulation. When not connected, the user can enter the appropriate host name and port number into these text fields and click the Connect button at the right to connect to a running simulation. (The port number is the %Trick variable server port number that can be found on the bottom of the @ref SimControlPanel "Simulation Control Panel" if it is up.)
+There are two text fields containing the host name and port number of the connected simulation. When not connected, the user can enter the appropriate host name and port number into these text fields and click the Connect button at the right to connect to a running simulation. (The port number is the Trick variable server port number that can be found on the bottom of the @ref SimControlPanel "Simulation Control Panel" if it is up.)
 
 #### The MTV GUI (in Edit Mode)
-MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in @b Edit @b Mode.
+MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in **Edit** Mode.
 
 @image html ../../../doxygen/images/mtv_edit.jpg
 @image rtf ../../../doxygen/images/mtv_edit.jpg
@@ -147,7 +148,7 @@ SyntaxError: unexpected EOF while parsing
 Where "XXX" is the offending string from your event command.
 
 ##### Send To Sim Button
-When you have created and edited an event to your satisfaction, you can click the Send To Sim button to the right of the Event Name to send the new event to a connected simulation. %Trick will read in the new event and it will be displayed in the MTV View Mode window.
+When you have created and edited an event to your satisfaction, you can click the Send To Sim button to the right of the Event Name to send the new event to a connected simulation. Trick will read in the new event and it will be displayed in the MTV View Mode window.
 
 ##### File Menu
 You can select Save Event from the File Menu if you want to save your newly created event to a file. If you don't do this, it will be lost once you quit MTV or when your connected simulation terminates.
