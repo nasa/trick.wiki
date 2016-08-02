@@ -8,7 +8,7 @@ Send control commands to and view the status of a simulation.
 
 Browse and modify a simulation's variables while it's running. Launch integrated strip charts.
 
-### Events/Malfunctions Trick View
+### [Events/Malfunctions Trick View](MalfunctionsTrickView)
 
 Manage the events and malfunctions of a simulation.
 
