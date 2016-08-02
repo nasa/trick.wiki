@@ -1,5 +1,6 @@
 ### Events/Malfunctions Trick View
 Events/Malfunctions Trick View (hereafter referred to as MTV) is a graphical user interface that has two main functions:
+
 1. to view/control Trick-managed event activity while the simulation is running, and
 1. to create/edit Trick-managed events for saving to a file or for sending directly to a running simulation.
 
