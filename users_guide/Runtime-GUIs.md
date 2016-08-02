@@ -12,7 +12,7 @@ Browse and modify a simulation's variables while it's running. Launch integrated
 
 Manage the events and malfunctions of a simulation.
 
-### Monte Monitor
+### [Monte Monitor](MonteMonitor)
 
 Monitor the status of a Monte Carlo simulation; create, start, and stop slaves.
 
