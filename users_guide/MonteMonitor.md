@@ -19,8 +19,7 @@ Pass <code>--help</code> for a description of available options. For additional 
 The GUI pictured below may have a different look and feel based on the architecture of the machine on which it is running,
 but the functionality will remain the same.
 
-@image html ../../../doxygen/images/MonteMonitor.jpg
-@image rtf ../../../doxygen/images/MonteMonitor.jpg
+![Monte Monitor](users_guide/images/MonteMonitor.jpg)
 
 ##### Progress Bar
 
