@@ -3,7 +3,7 @@ Data Recording provides the capability to specify any number of data recording g
 each with an unlimited number of parameter references, and with each group recording
 at different frequencies to different files in different formats. 
  
-All data is written to the simulation output directory. @see @ref output_dir "Output Directory"
+All data is written to the simulation output directory.
 
 ### Format of Recording Groups
 
