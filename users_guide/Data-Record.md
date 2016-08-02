@@ -10,8 +10,8 @@ All data is written to the simulation output directory.
 Trick allows recording in three different formats. Each recording group is readable by
 different external tools outside of Trick.
 
-- DRAscii - Human readable and compatible with Excel.\n
-- DRBinary - Readable by previous Trick data products.\n
+- DRAscii - Human readable and compatible with Excel.
+- DRBinary - Readable by previous Trick data products.
 - DRHDF5 - Readable by Matlab.
 
 DRHDF5 recording support is off by default.  To enable DRHDF5 support Trick must be built with HDF5 support.
@@ -39,7 +39,7 @@ Note: drg is just an example name.  Any name may be used.
 To add variables to the recording group call the <tt>drg.add_variable("<string_of_variable_name">)</tt> method of the recording group.
 For example:
 
-```
+```python
 drg.add_variable("ball.obj.state.output.position[0]")
 drg.add_variable("ball.obj.state.output.position[1]")
 ```
@@ -48,7 +48,7 @@ An optional alias may also be specified in the method as <tt>drg.add_variable("<
 If an alias is present as a second argument, the alias name will be used in the data recording file instead of the actual variable name.
 For example:
 
-```
+```python
 drg.add_variable("ball.obj.state.output.position[0]", "x_pos")
 drg.add_variable("ball.obj.state.output.position[1]", "y_pos")
 ```
@@ -57,7 +57,7 @@ drg.add_variable("ball.obj.state.output.position[1]", "y_pos")
 
 To change the recording rate call the <tt>set_cycle()</tt> method of the recording group.
 
-```
+```python
 drg.set_cycle(0.01) 
 ```
 
@@ -80,7 +80,7 @@ ungracefully, all recorded data may be lost.
 To set the buffering technique call the <tt>set_buffer_type(trick.<buffering_option>)</tt> method of the recording group.
 For example:
 
-```
+```python
 drg.set_buffer_type(trick.DR_Buffer) 
 ```
 
@@ -98,14 +98,14 @@ creating a stair step effect (instead of point-to-point) when plotted.
 
 To set the recording frequency call the <tt>set_freq(trick.<frequency_option>)</tt> method of the recording group. For example:
 
-```
+```python
 drg.set_freq(trick.DR_Changes)
 ```
 
 For DR_Changes or DR_Changes_Step, to specify parameter(s) to watch that will control when the variables added with <tt>add_variable</tt> are recorded,
 call the <tt>add_change_variable(string)</tt> method of the recording group. For example:
 
-```
+```python
 drg.add_change_variable("ball.obj.state.output.velocity[0]") 
 ```
 
@@ -119,7 +119,7 @@ data will be recorded when any of the watched variable values change.
 At any time during the simulation, model code or the input processor can turn on/off individual
 recording groups as well as record a single point of data.
 
-```
+```c++
 /* C code */
 dr_enable_group("<group_name">) ;
 dr_disable_group("<group_name">) ;
@@ -128,7 +128,7 @@ dr_record_now_group("<group_name">) ;
 
 This is the Python input file version:
 
-```
+```python
 # Python code
 trick.dr_enable_group("<group_name">) ;  # same as <group_name>.enable()
 trick.dr_disable_group("<group_name">) ; # same as <group_name>.disable()
@@ -144,7 +144,7 @@ provide data locks for data record groups.  It is up to the user to ensure that 
 recorded on *any* thread (including the master) is ready in order for data recording to
 record a time homogeneous set of data.
 
-```
+```python
 drg.set_thread(<thread_number>)
 ```
 
@@ -152,7 +152,7 @@ drg.set_thread(<thread_number>)
 
 This is an example of a data recording group in the input file
 
-```
+```python
 # Data recording HDF5 test
 drg0 = trick.DRHDF5("Ball")
 drg0.add_variable("ball.obj.state.output.position[0]") 
@@ -173,18 +173,18 @@ drg0.thisown = 0
 
 Create a new data recording group:
 
-```
-Trick::DRAscii::DRAscii(string in_name)
-Trick::DRBinary::DRBinary(string in_name)
-Trick::DRHDF5::DRHDF5(string in_name)
+```c++
+Trick::DRAscii::DRAscii(string in_name);
+Trick::DRBinary::DRBinary(string in_name);
+Trick::DRHDF5::DRHDF5(string in_name);
 ```
 
 This list of routines is for all recording formats:
 
-```
-int dr_disable_group( const char * in_name )
-int dr_enable_group( const char * in_name )
-int dr_record_now_group( const char * in_name )
+```c++
+int dr_disable_group( const char * in_name );
+int dr_enable_group( const char * in_name );
+int dr_record_now_group( const char * in_name );
 
 int Trick::DataRecordGroup::add_variable
 int Trick::DataRecordGroup::add_change_variable
@@ -198,7 +198,7 @@ int Trick::DataRecordGroup::set_max_buffer_size
 
 This list of routines provide some additional configuration for DR_Ascii format only:
 
-```
+```c++
 int Trick::DRAscii::set_ascii_double_format
 int Trick::DRAscii::set_ascii_float_format
 int Trick::DRAscii::set_delimiter
