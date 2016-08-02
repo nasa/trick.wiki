@@ -12,7 +12,7 @@ If you don't want to begin frame logging at time 0, then you can simply make you
 
 The following input file example will only frame log from simulation time 500-600 and from 1500 to end of run:
 
-```
+```python
 trick.frame_log_on()
 trick.frame_log_off()
 trick.add_read(500.0, "trick.frame_log_on()")
