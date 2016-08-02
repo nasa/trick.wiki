@@ -11,17 +11,17 @@ functions like an job ordering, input file processing, or data recording.
 
 ### Installing Trick
 
-The [Installing Trick](https://github.com/nasa/Trick/wiki/Installing-Trick)
+The [Installing Trick](Installing-Trick)
 wiki page includes instructions to install Trick.
 
 ### User's Guide
 
-The full [User's Guide](https://github.com/nasa/Trick/wiki/Users-Guide) is in
+The full [User's Guide](Users-Guide) is in
 the wiki pages.
 
 ### Tutorial
 
-The [Trick tutorial](https://github.com/nasa/Trick/wiki/Tutorial) explains how to start using Trick.
+The [Trick tutorial](Tutorial) explains how to start using Trick.
 
 ### Related Projects that use Trick
 
