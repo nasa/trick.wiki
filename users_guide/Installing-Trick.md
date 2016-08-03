@@ -190,7 +190,17 @@ Configure Trick to use llvm from brew install directory
 
 #### Windows 10
 
-In the summer of 2016 Windows 10 will include a Linux subsystem.  Will Trick compile in Windows?
+After installing the Windows subsystem for Linux the Trick, minus our java GUIs will compile and run under Windows.
+
+All packages required for Trick may be installed through apt-get.
+
+```bash
+# These apt get commands can be combined as one
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
+ libmotif-common libmotif-dev make python2.7-dev swig zlib1g-dev
+sudo apt-get install llvm llvm-dev clang libclang-dev
+sudo apt-get install libudunits2-dev
+```
 
 ### Trick Installation
 
