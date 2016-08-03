@@ -148,7 +148,7 @@ All packages required for Trick may be installed through apt-get.
 ```bash
 # These apt get commands can be combined as one
 sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
- libmotif-common libmotif-dev openjdk-8-jdk python2.7-dev swig zlib1g-dev
+ libmotif-common libmotif-dev make openjdk-8-jdk python2.7-dev swig zlib1g-dev
 sudo apt-get install llvm llvm-dev clang libclang-dev
 sudo apt-get install libudunits2-dev
 ```
