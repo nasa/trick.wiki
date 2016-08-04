@@ -29,7 +29,7 @@
    Run the cannon ball simulation!
 1. [Record Simulation Data](TutDataRecord)<br>
    Record simulation variables as the simulation runs.
-1. [View Recorded Simulation Data](TutRunViewData)<br>
+1. [View Recorded Simulation Data](TutViewData)<br>
    Plot graphs of the recorded simulation data.
 1. [Run a Simulation Synchronized to real-time](TutRealtime)<br>
    Run a simulation where one second of simulation is synchronized
