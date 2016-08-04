@@ -1,4 +1,4 @@
-[Tutorial](Tutorial)
+[Tutorial](TutorialHome)
 
 [User Guide](Users-Guide)
 * [Installing Trick](Installing-Trick) 
