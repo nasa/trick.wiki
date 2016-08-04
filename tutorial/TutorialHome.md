@@ -27,7 +27,7 @@
    Compile a simulation executable
 1. [Run Cannonball Simulation with Trick](TutRunCannonball)<br>
    Run the cannon ball simulation!
-1. [Record Simulation Data](TutRunDataRecord)<br>
+1. [Record Simulation Data](TutDataRecord)<br>
    Record simulation variables as the simulation runs.
 1. [View Recorded Simulation Data](TutRunViewData)<br>
    Plot graphs of the recorded simulation data.
