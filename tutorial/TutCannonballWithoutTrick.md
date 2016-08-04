@@ -1,0 +1,132 @@
+## Cannonball Simulation
+Now that you are a Trick user, you can begin creating simulations. In this
+tutorial, we are going to build a cannonball simulation. We will start out with
+non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
+will make incremental improvements to our Trick-based simulation, introducing new
+concepts as we go.
+
+The commands following `%` should typed in and executed.
+
+## Cannonball Problem Stated
+
+![Cannon](tutorial/images/CannonInit.png)
+
+**Figure 1 Cannonball**
+
+Determine the trajectory of a cannonball that is fired from a cannon, with an
+initial speed and initial angle. Assume no air friction. The only force acting
+on the ball will be gravity.
+
+## Cannonball Problem Solved Without Trick
+This is simple enough.  Why not code this without a simulation toolkit?  Here
+is some code that will simulate the cannonball.
+
+```c
+/* Cannonball without Trick */
+
+#include <stdio.h>
+#include <math.h>
+
+int main (int argc, char * argv[]) {
+
+    /* Declare variables used in the simulation */
+    double pos[2]; double pos_orig[2] ;
+    double vel[2]; double vel_orig[2] ;
+    double acc[2];
+    double init_angle ;
+    double init_speed ;
+    double time ;
+
+    /* Initialize data */
+    pos[0] = 0.0 ; pos[1] = 0.0 ;
+    vel[0] = 0.0 ; vel[1] = 0.0 ;
+    acc[0] = 0.0 ; acc[1] = -9.81 ;
+    time = 0.0 ;
+    init_angle = M_PI/6.0 ;
+    init_speed = 50.0 ;
+
+    /* Do initial calculations */
+    pos_orig[0] = pos[0] ;
+    pos_orig[1] = pos[1] ;
+    vel_orig[0] = cos(init_angle)*init_speed ;
+    vel_orig[1] = sin(init_angle)*init_speed ;
+
+    /* Run simulation */
+    while ( pos[1] >= 0.0 ) {
+        vel[0] = vel_orig[0] + acc[0]*time ;
+        vel[1] = vel_orig[1] + acc[1]*time ;
+        pos[0] = pos_orig[0] + vel_orig[0]*time + (0.5)*acc[0]*time*time ;
+        pos[1] = pos_orig[1] + vel_orig[1]*time + (0.5)*acc[1]*time*time ;
+        time += 0.01 ;
+    }
+
+    /* Shutdown simulation */
+        printf("Impact time=%lf position=%lf\n", time, pos[0]);
+
+    return 0;
+}
+```
+
+**Listing 1 - Trickless Cannonball Code - cannon.c**
+
+If we compile and run the program in listing 1:
+
+```bash
+% cc cannon.c -o cannon -lm
+% ./cannon
+```
+
+we will see:
+
+```
+Impact time=5.110000 position=220.836478
+```
+
+Voila! A cannonball simulation.  Who needs Trick?  Since our livelihood rests
+on the development of the Trick simulation package, we had better defend the need!
+
+Actually, this simple main() program gives a glimpse of the overall architecture
+of Trick.  The program could be divided into five distinct parts:
+
+1. Declarations.
+2. Data initialization.
+3. Initialization routines.
+4. Simulation executive.
+5. Cleanup/Shutdown.
+
+## Where The Trickless Simulation Breaks Down
+There are some problems in the hand-made simulation
+
+1. It does not give an accurate answer! The impact would not necessarily occur
+on a 0.01 second boundary.
+2. This hand-made simulation architecture will not scale well. The bigger it
+gets the more brittle it will become.  As it grows in size and complexity, it
+will be harder and harder to maintain.  It will be more and more difficult to
+add new features, such as drag, jets or environment without major reorganization.
+3. Most real-world problems do not have closed-form solutions like our cannon
+ball simulation. More complex simulation models will probably need to use
+numerical integration methods to find solutions.
+4. This simulation cannot be run in real-time. There is no notion of synchronizing
+simulation-time with "wall clock" time. The sim runs as quick as it can in its
+while() loop.
+5. This simulation leaves us no trail for analysis.  There is no data recorded.
+No pretty plots.
+6. In order to modify the angle of the cannon, we are forced to put a new value
+in the program and recompile! It would be nice to be able to read the angle
+from an input file.
+7. There is no notion of units in the simulation.
+
+There are more limitations with the Trickless version, but we will stop at seven
+for this tutorial.
+
+After the discussion on the shortcomings of our hand-made simulation, we might
+add a few things to the list of things we want from a simulation package:
+
+1. Data recording.
+2. Notion of real-time (with an option of running as fast as it can!).
+3. Scalability.
+4. Modularity.
+5. Plotting package.
+6. Input file processor so we can change our parameters without recompiling!
+7. An integration scheme for propagating states.
+

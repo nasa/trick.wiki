@@ -1,0 +1,54 @@
+
+## Cannonball Simulation with Trick, Module Source
+
+### Cannonball Model Source - cannon_analytic.c
+The data has been declared and initialized. It is time to use the data! For
+instructive purposes, the most obvious route will be taken. Assume, given a time
+stamp, that the position of the ball is known. In this particular case, the
+position is known for each time stamp (i.e., there is an analytical solution).
+
+```c
+/*********************************************************************
+PURPOSE: ( Analytical Cannon )
+*********************************************************************/
+#include <stdio.h>
+#include "cannon/include/cannon.h"
+#include "cannon/include/cannon_proto.h"
+
+int cannon_analytic(CANNON* C) {
+    static double time = 0.0 ;
+    C->acc[0] = 0.0 ;
+    C->acc[1] = -9.81 ;
+    C->vel[0] = C->vel0[0] + C->acc0[0]*time ;
+    C->vel[1] = C->vel0[1] + C->acc0[1]*time ;
+    C->pos[0] = C->pos0[0] + C->vel0[0]*time + (0.5)*C->acc0[0]*time*time ;
+    C->pos[1] = C->pos0[1] + C->vel0[1]*time + (0.5)*C->acc0[1]*time*time ;
+
+    /*
+     * Increment time by the time delta associated with this job
+     * Note that the 0.01 matches the frequency of this job
+     * as specified in the S_define.
+     */
+    time += 0.01 ;
+    return(0);
+}
+```
+
+**Listing 6 - `cannon_analytic.c`**
+
+This routine looks much like the routine found in our Trick-less simulation. It
+is the piece that was surrounded by a while-loop. Underneath, Trick will
+surround this job with its own while-loop. As in the case of the `cannon_init()`
+routine, there is nothing particularly special about `cannon_analytic()`. It is
+just another C function that will be compiled into an object. Later, with much
+magic, the object will be linked into a simulation executable.
+
+```bash
+% vi cannon_analytic.c
+```
+
+Type in the contents of **Listing 6** and save.
+
+### Cannonball Cleanup And Shutdown
+We vote for skipping the shutdown routine. Save your fingers some typing!
+
