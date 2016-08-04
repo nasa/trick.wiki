@@ -15,8 +15,8 @@
    Create the cannon ball simulation header file with Trick comments.
    1. [Cannon Prototype File](TutBuildPrototypes)<br>
    Create the cannon ball simulation prototype file.
-   1. [Cannon Prototype File](TutBuildPrototypes)<br>
-   Create the cannon ball simulation prototype file.
+   1. [Cannon Default Data](TutBuildDefaultData)<br>
+   Create the cannon ball default data routine.
    1. [Cannon Initialization Routine](TutBuildInitialization)<br>
    Create the cannon ball initialization routine.
    1. [Cannon Cyclic Routine](TutBuildModuleSource)<br>
