@@ -117,3 +117,6 @@ trick.stop(5.2)
 ```
 
 You may now run the sim and verify that TV pops up automatically.
+
+Congratulations, you have finished the basic Trick tutorial!  Back to [Tutorial Home](TutorialHome)
+

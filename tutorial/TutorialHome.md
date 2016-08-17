@@ -1,5 +1,6 @@
 # THE TRICK TUTORIAL
 
+## Getting Started, Compile and Run a simulation
 1. [Tutorial Introduction](TutIntroduction)<br>
    An introduction to Trick  and a bit of trivia.
 1. [Installing Trick](TutInstallingTrick)<br>
@@ -36,6 +37,9 @@
    to one second of actual time.
 1. [View Variables while Simulation is Running](TutTV)<br>
    View Variables as they change while the simulation is running.
+
+## Using Numerical Integration
+
 1. Use numerical integration to calculate the velocity and position of the cannon ball.
    1. [State Propagation with Numerical Integration](TutStatePropagation)<br>
    Learn how Trick propagates the state of the simulation using numerical integration.

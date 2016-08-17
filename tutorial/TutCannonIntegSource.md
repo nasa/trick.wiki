@@ -129,3 +129,5 @@ Then, add the following two lines into `cannon_proto.h` just above `int cannon_d
 int cannon_integ(CANNON*) ;
 int cannon_deriv(CANNON*) ;
 ```
+
+Continue to [Updating the Cannon S_define to use Numerical Integration](TutCannonIntegSdefine)

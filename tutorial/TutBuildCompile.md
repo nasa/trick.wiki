@@ -114,3 +114,4 @@ S_define.
     * Trick was not installed properly on your system.
 * trick-CP croaks - You may have a syntax error in your S_define.
 
+Continue to [Run Cannonball Simulation with Trick](TutRunCannonball)

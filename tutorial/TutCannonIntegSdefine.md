@@ -26,3 +26,5 @@ class CannonSimObject : public Trick::SimObject {
 CannonSimObject dyn ;
 IntegLoop dyn_integloop (0.01) dyn ;
 ```
+
+Continue to [Updating the Cannon Input File to use Numerical Integration](TutCannonIntegInputFile)

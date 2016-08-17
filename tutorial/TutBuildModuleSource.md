@@ -52,3 +52,4 @@ Type in the contents of **Listing 6** and save.
 ### Cannonball Cleanup And Shutdown
 We vote for skipping the shutdown routine. Save your fingers some typing!
 
+continue to build [Simulation Definition File (S_define)](TutBuildSdefine)

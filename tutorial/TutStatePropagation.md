@@ -114,7 +114,7 @@ Producing simulation states by numerical integration requires that the derivativ
 and integration jobs be called at the appropriate rate and times. This requires
 a properly configured integration scheduler.
 
-First,an integration schduler has to be instanciated in the S_define.  Then, in
+First,an integration scheduler has to be instantiated in the S_define.  Then, in
 the input files
 
 1. In the S_define file, define the integration with a declaration of the
@@ -128,7 +128,7 @@ IntegLoop integLoopName ( integrationTimeStep ) listOfSimObjectNames ;
 dispatched to the associated integration scheduler.
 
 In the input file, call the IntegLoop **getIntegrator()** method to specify
-the the integration algorithm of choice and the number of state variables to be
+the integration algorithm of choice and the number of state variables to be
 integrated.
 
 *integLoopName*.getIntegrator( *algorithm*, *N* );
@@ -139,3 +139,5 @@ algorithm to be used, such as: `trick.Euler`, `trick.Runge_Kutta_2`,
 `${TRICK_HOME}/include/trick/Integrator.hh` .
 
 * N is the number of state variables to be integrated.
+
+Continue to [Updating the Cannon Source Files to use Numerical Integration](TutCannonIntegSource)

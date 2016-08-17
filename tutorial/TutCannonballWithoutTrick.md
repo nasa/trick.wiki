@@ -130,3 +130,4 @@ add a few things to the list of things we want from a simulation package:
 6. Input file processor so we can change our parameters without recompiling!
 7. An integration scheme for propagating states.
 
+Continue to building a cannon ball sim with Trick, [Create the Workspace](TutBuildCreateWorkspace)

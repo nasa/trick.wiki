@@ -36,3 +36,5 @@ We begin by creating a directory system to hold our simulation source code:
 %  mkdir -p trick_sims/SIM_cannon_analytic/models/cannon/include
 ```
 
+Continue to create [Cannon Header File](TutBuildHeaders)
+

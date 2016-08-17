@@ -27,3 +27,5 @@ its capabilities.
 The name "Trick" is handed down from motocross. It is not an acronym. It is
 slang for "really cool"... or something of that nature. :-)
 
+Continue to [Installing Trick](TutInstallingTrick)
+

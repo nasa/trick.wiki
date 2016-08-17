@@ -64,3 +64,4 @@ simulation will terminate itself, otherwise normal operations occur.
 
 Type in the contents of **Listing 4** and save.
 
+Continue to build [Cannon Initialization Routine](TutBuildInitialization)
