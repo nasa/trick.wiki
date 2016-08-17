@@ -1,5 +1,3 @@
-# THE TRICK TUTORIAL
-
 ## Getting Started, Compile and Run a simulation
 1. [Tutorial Introduction](TutIntroduction)<br>
    An introduction to Trick  and a bit of trivia.
