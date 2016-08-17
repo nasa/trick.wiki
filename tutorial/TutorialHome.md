@@ -38,7 +38,7 @@
 
 # Using Numerical Integration
 
-Use numerical integration to calculate the velocity and position of the cannon ball.
+Use numerical integration to calculate the velocity and position of the cannon ball. This section continues building on the simulation built in the Getting Started section.
 
 1. [State Propagation with Numerical Integration](TutStatePropagation)<br>
    Learn how Trick propagates the state of the simulation using numerical integration.
