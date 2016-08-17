@@ -1,4 +1,4 @@
-## Getting Started, Compile and Run a simulation
+# Getting Started, Compile and Run a simulation
 1. [Tutorial Introduction](TutIntroduction)<br>
    An introduction to Trick  and a bit of trivia.
 1. [Installing Trick](TutInstallingTrick)<br>
@@ -36,19 +36,20 @@
 1. [View Variables while Simulation is Running](TutTV)<br>
    View Variables as they change while the simulation is running.
 
-## Using Numerical Integration
+# Using Numerical Integration
 
-1. Use numerical integration to calculate the velocity and position of the cannon ball.
-   1. [State Propagation with Numerical Integration](TutStatePropagation)<br>
+Use numerical integration to calculate the velocity and position of the cannon ball.
+
+1. [State Propagation with Numerical Integration](TutStatePropagation)<br>
    Learn how Trick propagates the state of the simulation using numerical integration.
-   1. [Updating the Cannon Source Files to use Numerical Integration](TutCannonIntegSource)<br>
+1. [Updating the Cannon Source Files to use Numerical Integration](TutCannonIntegSource)<br>
    Update the cannon header and source files to use a numerical integrator.
-   1. [Updating the Cannon S_define to use Numerical Integration](TutCannonIntegSdefine)<br>
+1. [Updating the Cannon S_define to use Numerical Integration](TutCannonIntegSdefine)<br>
    Update the Cannon S_define file to use a numerical integrator.
-   1. [Updating the Cannon Input File to use Numerical Integration](TutCannonIntegInputFile)<br>
+1. [Updating the Cannon Input File to use Numerical Integration](TutCannonIntegInputFile)<br>
    Update the Cannon input file to use a numerical integrator.
-   1. [Running The Cannonball With Trick Integration](TutCannonIntegRun)<br>
+1. [Running The Cannonball With Trick Integration](TutCannonIntegRun)<br>
    Run the simulation using a numerical integrator.
 
-## TO BE CONTINUED ...
+# TO BE CONTINUED ...
 
