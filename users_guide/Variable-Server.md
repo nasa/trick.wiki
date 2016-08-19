@@ -20,8 +20,8 @@ These commands are for enabling/disabling the variable server, and for getting i
 The variable server is enabled by default.
 
 ```c
-int var_server_set_enabled(int on_off)
-int var_server_get_enabled()
+int var_server_set_enabled(int on_off);
+int var_server_get_enabled();
 ```
 
 <b>Disabling the variable server will disable all Trick runtime GUIs: simulation
@@ -32,8 +32,8 @@ The messages go to the terminal, the simulation control panel, and the "send_hs"
 The variable server information message capability is off by default.
 
 ```c
-int set_var_server_info_msg_off()
-int set_var_server_info_msg_on()
+int set_var_server_info_msg_off();
+int set_var_server_info_msg_on();
 ```
 
 These commands are also for toggling information messages from the variable server (i.e., commands received from <i>ALL</i> clients).
@@ -41,8 +41,8 @@ The messages only go to a dedicated "varserver_log" file in the RUN directory.
 The variable server log capability is off by default.
 
 ```c
-int set_var_server_log_off()
-int set_var_server_log_on()
+int set_var_server_log_off();
+int set_var_server_log_on();
 ```
 
 #### Getting and Setting the Variable Server Port Information
