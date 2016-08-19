@@ -19,7 +19,7 @@ TCP/IP socket.
 These commands are for enabling/disabling the variable server, and for getting its status.
 The variable server is enabled by default.
 
-```
+```c
 int var_server_set_enabled(int on_off)
 int var_server_get_enabled()
 ```
@@ -31,7 +31,7 @@ These commands are for toggling information messages from the variable server (i
 The messages go to the terminal, the simulation control panel, and the "send_hs" file in the RUN directory.
 The variable server information message capability is off by default.
 
-```
+```c
 int set_var_server_info_msg_off()
 int set_var_server_info_msg_on()
 ```
@@ -40,7 +40,7 @@ These commands are also for toggling information messages from the variable serv
 The messages only go to a dedicated "varserver_log" file in the RUN directory.
 The variable server log capability is off by default.
 
-```
+```c
 int set_var_server_log_off()
 int set_var_server_log_on()
 ```
@@ -49,14 +49,14 @@ int set_var_server_log_on()
 
 To set the variable server port to a fixed number in the input file use var_server_set_port()
 
-```
+```python
 trick.var_server_set_port( unsigned int port )
 ```
 
 To get the variable server host and port information in the input file use var_server_get_hostname() and
 var_server_get_port().
 
-```
+```python
 trick.var_server_get_hostname()
 trick.var_server_get_port()
 ```
@@ -75,11 +75,11 @@ but nothing will be returned to the client.
 
 #### Adding a Variable
 
-```
+```python
 trick.var_add( string var_name )
 ```
 or
-```
+```python
 trick.var_add( string var_name , string units )
 ```
 
@@ -91,7 +91,7 @@ or binary format.
 
 Simulation time as a decimal number in "seconds" is available through a special var_add command.  This time marks the simulation time at the start of the variable server's task to copy variables.
 
-```
+```python
 trick.var_add("time")
 ```
 
@@ -99,7 +99,7 @@ trick.var_add("time")
 
 ##### Copying Data Out of Simulation.
 
-```
+```python
 trick.var_set_copy_mode(int mode)
 ```
 
@@ -134,7 +134,7 @@ To set the frame multiplier and frame offset between copies use the following co
 The frame refers to the software frame in the Executive.  In freeze mode a different
 multiplier and offset are used.
 
-```
+```python
 trick.var_set_frame_multiplier(int mult)
 trick.var_set_frame_offset(int offset)
 
@@ -144,7 +144,7 @@ trick.var_set_freeze_frame_offset(int offset)
 
 ##### Writing Data Out of Simulation.
 
-```
+```python
 trick.var_set_write_mode(int mode)
 ```
 
@@ -164,7 +164,7 @@ can greatly affect real-tim performance if a large amount of data is requested.
 
 ##### Old Style var_sync() Command
 
-```
+```python
 trick.var_sync(bool mode)
 ```
 
@@ -172,7 +172,7 @@ var_sync() was previously used to control the copies and writes from the simulat
 The number of options has outgrown what a single var_sync command can configure.  It
 may still be used to configure a subset of the copy/write combinations.
 
-```
+```python
 trick.var_sync(0) # asynchronous copy and asynchronous write.
 trick.var_sync(1) # end of main thread copy and asynchronous write.
 trick.var_sync(2) # end of main thread copy and write when copied.
@@ -180,7 +180,7 @@ trick.var_sync(2) # end of main thread copy and write when copied.
 
 #### Sending the Return Values Immediately
 
-```
+```python
 trick.var_send()
 ```
 
@@ -189,7 +189,7 @@ client immediately.
 
 #### Changing the Units
 
-```
+```python
 trick.var_units( string var_name , string units )
 ```
 
@@ -199,7 +199,7 @@ are included in the returned string to the client.
 
 #### Removing a Variable
 
-```
+```python
 trick.var_remove( string var_name )
 ```
 
@@ -207,7 +207,7 @@ Removing a variable removes the variable from the list returned to the client.
 
 #### Clearing the List of Variables
 
-```
+```python
 trick.var_clear()
 ```
 
@@ -215,7 +215,7 @@ To clear the whole list of variables sent to the client.
 
 #### Exiting the Variable Server
 
-```
+```python
 trick.var_exit()
 ```
 
@@ -223,7 +223,7 @@ Disconnects the current client from the variable server.
 
 #### Checking for existence of a variable
 
-```
+```python
 trick.var_exists( string var_name )
 ```
 
@@ -238,7 +238,7 @@ The return message is in this format:
 
 #### Changing the Return Value Cycle Rate
 
-```
+```python
 trick.var_cycle( double cycle_rate )
 ```
 
@@ -247,7 +247,7 @@ perfectly match the requested rate.
 
 #### Pause the Variable Server
 
-```
+```python
 trick.var_pause()
 ```
 
@@ -256,7 +256,7 @@ accept new commands.
 
 #### Unpause the Variable Server
 
-```
+```python
 trick.var_unpause()
 ```
 
@@ -264,7 +264,7 @@ Resumes sending the return values to the client.
 
 #### Setting Ascii Return Format
 
-```
+```python
 trick.var_ascii()
 ```
 
@@ -272,13 +272,13 @@ Sets the return message format to ASCII. See below for the format of the message
 
 #### Setting Binary Return Format
 
-```
+```python
 trick.var_binary()
 ```
 
 Sets the return message format to Binary. See below for the format of the message.
 
-```
+```python
 trick.var_binary_nonames()
 ```
 
@@ -287,7 +287,7 @@ See below for the exact format.
 
 #### Sending stdout and stderr to client
 
-```
+```python
 trick.var_set_send_stdio(bool on_off)
 ```
 
@@ -319,7 +319,7 @@ print "trick.exec_get_current_version()"
 
 #### Debugging Variable Server Messages
 
-```
+```python
 trick.var_debug(int level)
 ```
 
@@ -335,14 +335,14 @@ The variable server log capability is off by default. (See the global variable s
 @link Trick::VariableServer::set_var_server_log_off() set_var_server_log_off() @endlink for toggling
 the logging capability for <i>ALL</i> clients.)
 
-```
+```python
 trick.var_server_log_on()
 trick.var_server_log_off()
 ```
 
 #### Setting Variable Server Client Tag
 
-```
+```python
 trick.var_set_client_tag(string name)
 ```
 
@@ -355,7 +355,7 @@ TV is "TRICK_TV", etc.).
 
 #### Byteswapping
 
-```
+```python
 trick.var_byteswap(bool on_off)
 ```
 
@@ -486,7 +486,7 @@ on your network sends it's information to this address and port so there may be 
 messages with variable server information available here.  Here is some
 C code that reads all messages on the variable server channel.
 
-```
+```c
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/socket.h>
