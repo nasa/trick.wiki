@@ -18,7 +18,7 @@ DRHDF5 recording support is off by default.  To enable DRHDF5 support Trick must
 Go to http://www.hdf5group.org and download the latest pre-built hdf5 package for your system. Source packages are
 available as well.  We recommend getting the static library packages above the shared.  Static packages make 
 your executable larger, but you will not have to deal with LD_LIBRARY issues.  The HDF5 package may be installed
-anywhere on your system.  To tell Trick you have HDF5 run ${TRICK_HOME}/configure --hdf5=/path/to/hdf5.
+anywhere on your system.  To tell Trick you have HDF5 run ${TRICK_HOME}/configure --with-hdf5=/path/to/hdf5.
 Re-compile Trick to enable HDF5 support.
 
 ### Creating a New Recording Group
