@@ -6,7 +6,7 @@ in an asynchronous simulation thread. Threads share the same address space as th
 siblings and parent. Clients connect to the variable server in order to set/get
 values of Trick processed variables. You may already be familiar with the Trick
 applications that use the variable server: the simulation control panel, Trick
-View (TV) , Event/Malfunction Trick View (MTV) , and the stripchart.
+View (TV) , [[Event/Malfunction Trick View|MalfunctionsTrickView]] (MTV) , and the stripchart.
 
 The variable server is a convenient way for external applications to interact with
 the simulation. Any application that needs to set or get simulation parameters may
