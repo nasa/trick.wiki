@@ -1,6 +1,6 @@
 Trick provides the following graphical user interfaces:
 
-### Sim Control Panel
+### [Sim Control Panel](Simulation Control Panel)
 
 Send control commands to and view the status of a simulation.
 
