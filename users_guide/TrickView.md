@@ -3,15 +3,15 @@ Trick View (hereafter referred to as TV) is a graphical user interface that allo
 #### Launching
 TV can be launched via one of:
 
-- From the [Simulation Control Panel](https://github.com/nasa/Trick/wiki/SimControlPanel), under the **Actions** menu.
+- From the [[Simulation Control Panel]], under the **Actions** menu.
 
 ![Launching Trick View from the Simulation Control Panel](https://github.com/nasa/Trick/wiki/users_guide/images/tv/Launch.jpg)
 
  - From the command line:  
-   `tv [options]`  
-   The TV launch script is located in $TRICK_HOME/bin. Pass `--help` for a description of available options.
+   `trick-tv [options]`  
+   The TV launch script is located in `$TRICK_HOME/bin`. Pass `--help` for a description of available options.
 
-For additional launching options, see [Automatically Launching Applications](https://github.com/nasa/Trick/wiki/Runtime-GUIs#automatically-launching-applications).
+For additional launching options, see [Automatically Launching Applications](Runtime-GUIs#automatically-launching-applications).
 
 #### Automatically Opening Files
 
@@ -157,7 +157,7 @@ TV records the value of every variable in the variable table each time the Varia
 ##### Settings
 
 The Settings dialog can be accessed via the **File** menu and allows the user to alter the behavior of TV.
-See [Runtime GUIs](https://github.com/nasa/Trick/wiki/Runtime-GUIs) for a detailed description of Application Behavior and Cycle Period options.
+See [[Runtime GUIs]] for a detailed description of Application Behavior and Cycle Period options.
 
 ![](https://github.com/nasa/Trick/wiki/users_guide/images/tv/Settings.png)
 
@@ -277,7 +277,7 @@ The **Other** tab allows the user to set the background color of the area surrou
 
 TV files allow the user to store the states of the variable table and any existing strip charts to persistent memory. This saves configuration time for commonly used variable lists and strip chart selections.
 
-TV files are stored as XML, the schema for which can be found at [here](https://github.com/nasa/Trick/trick_source/java/src/trick/tv/resources/tv.xsd). Trick 15 TV files are not backwards compatible with any previous version of Trick. However, a script exists to convert Trick 13 TV files. See ${TRICK_HOME}/bin/convert_tv_file.
+TV files are stored as XML, the schema for which can be found [here](https://github.com/nasa/trick/blob/master/trick_source/java/src/trick/tv/resources/trickView.xsd). Trick 15 TV files are not backwards compatible with any previous version of Trick. However, a script exists to convert Trick 13 TV files. See ${TRICK_HOME}/bin/convert_tv_file.
 
 While it is possible to manually modify TV files, users do so at their own risk. TV only checks that a file is well-formed. No further validation is performed.
 
