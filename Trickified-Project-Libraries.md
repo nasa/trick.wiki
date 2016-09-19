@@ -98,7 +98,7 @@ Using a project that's been Trickified is a lot like using any other external li
 TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(HOME)/myproject/trickified/libidf_foobar.a -Wl,-no-whole-archive
 ```
 
-This line does two things. First, it links in the Trickified library directly, which I think is cleaner than using the -L and -l options. Second, it tells the linker to include all of the object files in the library instead of only the ones that it has determined are needed. This is necessary because Trick uses `dlsym` to dynamically load these objects on demand, so it is impossible to know at link time which ones are needed.
+This line does two things. First, it links in the Trickified library directly, which I think is cleaner than using the `-L` and `-l` options. Second, it tells the linker to include all of the object files in the library instead of only the ones that it has determined are needed. This is necessary because Trick uses `dlsym` to dynamically load these objects on demand, so it is impossible to know at link time which ones are needed.
 
 ```make
 TRICK_EXT_LIB_DIRS += :$(HOME)/myproject/include
