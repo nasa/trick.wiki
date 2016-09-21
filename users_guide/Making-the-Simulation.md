@@ -89,13 +89,13 @@ Go to simulation dir.
 UNIX Prompt> cd /user/me/trick_sims/SIM_ball_L1
 ```
 
-Edit a file called "S_overrides.mk". Append to the TRICK_ICG_EXCLDUE variable.
+Edit a file called "S_overrides.mk". Append to the TRICK_ICG_EXCLUDE variable.
 
 TRICK_ICG_EXCLUDE += /path/to/exclude:/another/path/to/exclude
 
 #### Example Of How To Exclude a Directory from most CP processing
 
-Edit a file called "S_overrides.mk". Append to the TRICK_EXCLDUE variable.
+Edit a file called "S_overrides.mk". Append to the TRICK_EXCLUDE variable.
 
 ```
 TRICK_EXCLUDE += /path/to/exclude:/another/path/to/exclude
