@@ -35,7 +35,7 @@ trick.add_read(<time>,"<command string>")
 # Several calls use an instance_num parameter.  If jobs have the same name in a sim_object they will be numbered with an instance_num.  instance_num starts at 1.  Unique job names will have instance_num = 1
 
 # Turn a simobject on/off
-trick.exec_set_sim_object_on_off(<sim_object_name>, True|False)
+trick.exec_set_sim_object_onoff(<sim_object_name>, True|False)
 <sim_object>.enable()
 <sim_object>.disable()
 
