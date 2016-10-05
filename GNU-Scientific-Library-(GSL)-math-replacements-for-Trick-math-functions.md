@@ -3,8 +3,11 @@ Trick includes some matrix and vector math functions as well as some linear alge
 ### dm_add: matrix addition
 ```c
 #include <gsl/gsl_blas.h>
+
 // C = A + B
-// example assumes 3x3 matricies, can be any size.
+double A[3][3] ;
+double B[3][3] ;
+double C[3][3] ;
 
 // copies contents of A into C
 cblas_dcopy(3*3,(double *)A,1,(double *)C,1) ;
