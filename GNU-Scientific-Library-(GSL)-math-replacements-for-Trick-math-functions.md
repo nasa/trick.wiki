@@ -2,9 +2,10 @@ Trick includes some matrix and vector math functions as well as some linear alge
 
 ### dm_add: matrix addition
 ```c
+// C = A + B
+
 #include <gsl/gsl_blas.h>
 
-// C = A + B
 double A[3][3] ;
 double B[3][3] ;
 double C[3][3] ;
