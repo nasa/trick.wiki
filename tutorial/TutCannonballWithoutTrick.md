@@ -21,7 +21,7 @@ on the ball will be gravity.
 This is simple enough.  Why not code this without a simulation toolkit?  Here
 is some code that will simulate the cannonball.
 
-```
+```c
 /* Cannonball without Trick */
 
 #include <stdio.h>
