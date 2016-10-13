@@ -21,7 +21,7 @@ on the ball will be gravity.
 This is simple enough.  Why not code this without a simulation toolkit?  Here
 is some code that will simulate the cannonball.
 
-```c
+```
 /* Cannonball without Trick */
 
 #include <stdio.h>
@@ -36,6 +36,8 @@ int main (int argc, char * argv[]) {
     double init_angle ;
     double init_speed ;
     double time ;
+    int impact;
+    double impactTime;
 
     /* Initialize data */
     pos[0] = 0.0 ; pos[1] = 0.0 ;
@@ -44,6 +46,7 @@ int main (int argc, char * argv[]) {
     time = 0.0 ;
     init_angle = M_PI/6.0 ;
     init_speed = 50.0 ;
+    impact = 0;
 
     /* Do initial calculations */
     pos_orig[0] = pos[0] ;
@@ -52,16 +55,22 @@ int main (int argc, char * argv[]) {
     vel_orig[1] = sin(init_angle)*init_speed ;
 
     /* Run simulation */
-    while ( pos[1] >= 0.0 ) {
-        vel[0] = vel_orig[0] + acc[0]*time ;
-        vel[1] = vel_orig[1] + acc[1]*time ;
-        pos[0] = pos_orig[0] + vel_orig[0]*time + (0.5)*acc[0]*time*time ;
-        pos[1] = pos_orig[1] + vel_orig[1]*time + (0.5)*acc[1]*time*time ;
+    while ( !impact ) {
+        vel[0] = vel_orig[0] + acc[0] * time ;
+        vel[1] = vel_orig[1] + acc[1] * time ;
+        pos[0] = pos_orig[0] + (vel_orig[0] + 0.5 * acc[0] * time) * time ;
+        pos[1] = pos_orig[1] + (vel_orig[1] + 0.5 * acc[1] * time) * time ;
+        if (pos[1] < 0.0) {
+            impact = 1;
+            impactTime = ((2 * vel_orig[1])/9.81);
+            pos[0] = impactTime * vel_orig[0];
+            pos[1] = 0.0;
+        }
         time += 0.01 ;
     }
 
     /* Shutdown simulation */
-        printf("Impact time=%lf position=%lf\n", time, pos[0]);
+        printf("Impact time=%lf position=%lf\n", impactTime, pos[0]);
 
     return 0;
 }
@@ -79,7 +88,7 @@ If we compile and run the program in listing 1:
 we will see:
 
 ```
-Impact time=5.110000 position=220.836478
+Impact time=5.096840 position=220.699644
 ```
 
 Voila! A cannonball simulation.  Who needs Trick?  Since our livelihood rests
@@ -97,24 +106,22 @@ of Trick.  The program could be divided into five distinct parts:
 ## Where The Trickless Simulation Breaks Down
 There are some problems in the hand-made simulation
 
-1. It does not give an accurate answer! The impact would not necessarily occur
-on a 0.01 second boundary.
-2. This hand-made simulation architecture will not scale well. The bigger it
+1. This hand-made simulation architecture will not scale well. The bigger it
 gets the more brittle it will become.  As it grows in size and complexity, it
 will be harder and harder to maintain.  It will be more and more difficult to
 add new features, such as drag, jets or environment without major reorganization.
-3. Most real-world problems do not have closed-form solutions like our cannon
+2. Most real-world problems do not have closed-form solutions like our cannon
 ball simulation. More complex simulation models will probably need to use
 numerical integration methods to find solutions.
-4. This simulation cannot be run in real-time. There is no notion of synchronizing
+3. This simulation cannot be run in real-time. There is no notion of synchronizing
 simulation-time with "wall clock" time. The sim runs as quick as it can in its
 while() loop.
-5. This simulation leaves us no trail for analysis.  There is no data recorded.
+4. This simulation leaves us no trail for analysis.  There is no data recorded.
 No pretty plots.
-6. In order to modify the angle of the cannon, we are forced to put a new value
+5. In order to modify the angle of the cannon, we are forced to put a new value
 in the program and recompile! It would be nice to be able to read the angle
 from an input file.
-7. There is no notion of units in the simulation.
+6. There is no notion of units in the simulation.
 
 There are more limitations with the Trickless version, but we will stop at seven
 for this tutorial.
