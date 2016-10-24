@@ -17,10 +17,9 @@ Determine the trajectory and time of impact of a cannon ball that is fired from
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
-It turns out, that this particular problem has an analytic solution, that is,
-we can write down equations that will give us the position, and velocity of the
-cannon ball for any time (t). We can also write an equation that will give us
-the cannon ball’s time of impact.
+It turns out that for this particular problem we can write down equations that
+will give us the position, and velocity of the cannon ball for any time (t).
+We can also write an equation that will give us the cannon ball’s time of impact.
 
 The cannonball’s acceleration is just the acceleration of gravity:
 
