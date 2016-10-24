@@ -23,6 +23,13 @@ int cannon_analytic(CANNON* C) {
     C->vel[1] = C->vel0[1] + C->acc0[1]*time ;
     C->pos[0] = C->pos0[0] + C->vel0[0]*time + (0.5)*C->acc0[0]*time*time ;
     C->pos[1] = C->pos0[1] + C->vel0[1]*time + (0.5)*C->acc0[1]*time*time ;
+    if (C->pos[1] < 0.0) {
+        C->impact = 1;
+        C->impactTime = (- C->vel0[1] - sqrt( C->vel0[1] * C->vel0[1] - 2 * C->pos0[1]))/C->acc[1];
+        C->pos[0] = impactTime * C->vel0[0];
+        C->pos[1] = 0.0;
+        C->modelState = ModelInactive;
+    }
 
     /*
      * Increment time by the time delta associated with this job

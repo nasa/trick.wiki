@@ -13,9 +13,50 @@ The commands following `%` should typed in and executed.
 
 **Figure 1 Cannonball**
 
-Determine the trajectory of a cannonball that is fired from a cannon, with an
-initial speed and initial angle. Assume no air friction. The only force acting
-on the ball will be gravity.
+Determine the trajectory and time of impact of a cannon ball that is fired from
+with an initial speed and initial angle. Assume a constant acceleration of
+gravity (g), and assume no aerodynamic forces.
+
+It turns out, that this particular problem has an analytic solution, that is,
+we can write down equations that will give us the position, and velocity of the
+cannon ball for any time (t). We can also write an equation that will give us
+the cannon ball’s time of impact.
+
+The cannonball’s acceleration is just the acceleration of gravity:
+
+![](tutorial/images/equation_acc.png)
+
+On earth, at sea-level, g will be approximately -9.81 meters per second squared.
+In our problem this will be in the y direction, so:
+
+![](tutorial/images/equation_init_g.png)
+
+
+Since acceleration is the derivative of velocity with respect to time, the
+velocity [ v(t) ] is found by simply anti-differentiating a(t). That is:
+
+![](tutorial/images/equation_analytic_v_of_t.png)
+
+where the initial velocity is :
+
+![](tutorial/images/equation_init_v.png)
+
+The position of the cannon ball [ p(t) ] is likewise found by anti-differentiating
+v(t).
+
+![](tutorial/images/equation_analytic_p_of_t.png)
+
+Once we specify our initial conditions, we can calculate the position and
+velocity of the cannon ball for any time t.
+
+Impact is when the cannon ball hits the ground, that is when the cannonball’s
+y-coordinate again reaches 0 :
+
+![](tutorial/images/equation_analytic_y_of_t_impact.png)
+
+The time of impact (using the quadratic formula) is :
+
+![](tutorial/images/equation_analytic_t_impact.png)
 
 ## Cannonball Problem Solved Without Trick
 This is simple enough.  Why not code this without a simulation toolkit?  Here
