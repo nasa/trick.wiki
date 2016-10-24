@@ -103,7 +103,9 @@ int main (int argc, char * argv[]) {
         pos[1] = pos_orig[1] + (vel_orig[1] + 0.5 * acc[1] * time) * time ;
         if (pos[1] < 0.0) {
             impact = 1;
-            impactTime = ((2 * vel_orig[1])/9.81);
+            impactTime = (- vel_orig[1] - 
+                          sqrt(vel_orig[1] * vel_orig[1] - 2.0 * pos_orig[1])
+                         ) / -9.81; 
             pos[0] = impactTime * vel_orig[0];
             pos[1] = 0.0;
         }
