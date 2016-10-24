@@ -49,11 +49,11 @@ Once we specify our initial conditions, we can calculate the position and
 velocity of the cannon ball for any time t.
 
 Impact is when the cannon ball hits the ground, that is when the cannonball’s
-y-coordinate again reaches 0 :
+y-coordinate again reaches 0.
 
 ![](tutorial/images/equation_analytic_y_of_t_impact.png)
 
-The time of impact (using the quadratic formula) is :
+By solving for t (using the quadratic formula) we get the time of impact:
 
 ![](tutorial/images/equation_analytic_t_impact.png)
 
