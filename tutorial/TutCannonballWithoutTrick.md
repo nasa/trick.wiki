@@ -32,7 +32,6 @@ In our problem this will be in the y direction, so:
 
 ![](tutorial/images/equation_init_g.png)
 
-
 Since acceleration is the derivative of velocity with respect to time, the
 velocity [ v(t) ] is found by simply anti-differentiating a(t). That is:
 
@@ -59,7 +58,7 @@ Solving for t (using the quadratic formula), we get the time of impact:
 
 ![](tutorial/images/equation_analytic_t_impact.png)
 
-## Cannonball Problem Solved Without Trick
+## A Cannonball Simulation Without Trick
 Why not code this without a simulation toolkit?  Here
 is some code that will simulate the cannonball.
 
@@ -152,21 +151,24 @@ of Trick.  The program could be divided into five distinct parts:
 ## Where The Trickless Simulation Breaks Down
 There are some problems in the hand-made simulation
 
-1. This hand-made simulation architecture will not scale well. The bigger it
-gets the more brittle it will become.  As it grows in size and complexity, it
-will be harder and harder to maintain.  It will be more and more difficult to
-add new features, such as drag, jets or environment without major reorganization.
-2. Most real-world problems do not have closed-form solutions like our cannon
-ball simulation. More complex simulation models will probably need to use
+1. Most real-world problems do not have closed-form (analytic) solutions like our
+cannon ball simulation. More complex simulation models will probably need to use
 numerical integration methods to find solutions.
-3. This simulation cannot be run in real-time. There is no notion of synchronizing
+
+2. This hand-made simulation architecture will not scale well. The bigger it
+gets the more brittle it will become.  As it grows in size and complexity, it
+will be harder and harder to maintain.
+
+3. In order to change our simulation parameters, like the angle of the cannon, we
+ are forced to modify the program and recompile! It would be nice if it were easier
+to change our simulation parameters, without requiring recompilation.
+
+4. This simulation cannot be run in real-time. There is no notion of synchronizing
 simulation-time with "wall clock" time. The sim runs as quick as it can in its
 while() loop.
-4. This simulation leaves us no trail for analysis.  There is no data recorded.
-No pretty plots.
-5. In order to modify the angle of the cannon, we are forced to put a new value
-in the program and recompile! It would be nice to be able to read the angle
-from an input file.
+
+5. We can't easily interact with this simulation in real time.
+
 6. There is no notion of units in the simulation.
 
 There are more limitations with the Trickless version, but we will stop at seven
@@ -184,3 +186,7 @@ add a few things to the list of things we want from a simulation package:
 7. An integration scheme for propagating states.
 
 Continue to building a cannon ball sim with Trick, [Create the Workspace](TutBuildCreateWorkspace)
+
+[Previous](TutInstallingTrick) |
+[Tutorial Home](TutorialHome)
+[Next](TutBuildCreateWorkspace) |
