@@ -28,4 +28,5 @@ setenv PATH ${PATH}:${TRICK_HOME}/bin
 
 Close and then re-open your terminal window.
 
-Continue to [Cannonball Simulation without Trick](TutCannonballWithoutTrick)
+|[Previous](TutIntroduction)|[TOC](TutorialHome)|[Next: Cannon Simulation Without Trick](TutCannonballWithoutTrick)|
+|---|---|---|
