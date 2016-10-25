@@ -99,3 +99,5 @@ whatever you like.
 Type in the contents of **Listing 2** and save.
 
 Continue to build [Cannon Prototype File](TutBuildPrototypes)
+|[Previous](TutBuildCreateWorkspace)|[TOC](TutorialHome)|[Next: Cannon Header File](TutBuildPrototypes)|
+|---|---|---|
