@@ -188,5 +188,5 @@ add a few things to the list of things we want from a simulation package:
 Continue to building a cannon ball sim with Trick, [Create the Workspace](TutBuildCreateWorkspace)
 
 [Previous](TutInstallingTrick) |
-[Tutorial Home](TutorialHome)
-[Next](TutBuildCreateWorkspace) |
+[Tutorial Home](TutorialHome) |
+[Next](TutBuildCreateWorkspace)
