@@ -17,11 +17,13 @@ Determine the trajectory and time of impact of a cannon ball that is fired from
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
-It turns out that for this particular problem we can write down equations that
+## A Solution
+
+For this particular problem it's possible to write down equations that
 will give us the position, and velocity of the cannon ball for any time (t).
 We can also write an equation that will give us the cannon ball’s time of impact.
 
-The cannonball’s acceleration is just the acceleration of gravity:
+The cannonball’s acceleration over time is constant. It's just the acceleration of gravity:
 
 ![](tutorial/images/equation_acc.png)
 
@@ -53,12 +55,12 @@ y-coordinate again reaches 0.
 
 ![](tutorial/images/equation_analytic_y_of_t_impact.png)
 
-By solving for t (using the quadratic formula) we get the time of impact:
+Solving for t (using the quadratic formula), we get the time of impact:
 
 ![](tutorial/images/equation_analytic_t_impact.png)
 
 ## Cannonball Problem Solved Without Trick
-This is simple enough.  Why not code this without a simulation toolkit?  Here
+Why not code this without a simulation toolkit?  Here
 is some code that will simulate the cannonball.
 
 ```c
@@ -95,11 +97,13 @@ int main (int argc, char * argv[]) {
     vel_orig[1] = sin(init_angle)*init_speed ;
 
     /* Run simulation */
+    printf("time, pos[0], pos[1], vel[0], vel[1]\n" );
     while ( !impact ) {
         vel[0] = vel_orig[0] + acc[0] * time ;
         vel[1] = vel_orig[1] + acc[1] * time ;
         pos[0] = pos_orig[0] + (vel_orig[0] + 0.5 * acc[0] * time) * time ;
         pos[1] = pos_orig[1] + (vel_orig[1] + 0.5 * acc[1] * time) * time ;
+        printf("%7.2f, %10.6f, %10.6f, %10.6f, %10.6f\n", time, pos[0], pos[1], vel[0], vel[1] );
         if (pos[1] < 0.0) {
             impact = 1;
             impactTime = (- vel_orig[1] - 
