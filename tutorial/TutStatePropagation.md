@@ -1,13 +1,10 @@
 
 ## Dynamics - State Propagation Using Numerical Integration
 The type of model that we created in the last section relied on the fact that
-the cannon ball problem has an closed-form solution:
-
-![Figure 1 - Cannonball](tutorial/images/analytic_soln_eqs.png)
-
-from which we can immediately calculate the cannon ball state
-[position, velocity] at any arbitrary time. In real-world simulation
-problems, this will almost never be the case.
+the cannon ball problem has an closed-form solution from which we can
+immediately calculate the cannon ball state [position, velocity] at any
+arbitrary time. In real-world simulation problems, this will almost never
+be the case.
 
 In this section we will model the cannon ball using **numeric integration**,
 a technique that can be used when no closed-form solution exists. Instead of
