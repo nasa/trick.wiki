@@ -60,3 +60,6 @@ Type in the contents of **Listing 6** and save.
 We vote for skipping the shutdown routine. Save your fingers some typing!
 
 continue to build [Simulation Definition File (S_define)](TutBuildSdefine)
+
+|[Previous](TutBuildInitialization)|[TOC](TutorialHome)|[Next](TutBuildSdefine)|
+|---|---|---|
