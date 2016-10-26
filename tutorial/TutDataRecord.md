@@ -59,5 +59,5 @@ The data, in this case, is recorded in binary form.
 Continue to [View Recorded Simulation Data](TutViewData)
 
 
-|[Previous](TutRunCannonball)|[TOC](TutorialHome)|[Next](TutViewData)|
+|[Previous](TutRunCannonball)|[TOC](TutorialHome)|[Next: Viewing Recorded Simulation Data](TutViewData)|
 |---|---|---|
