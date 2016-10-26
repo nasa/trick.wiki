@@ -96,8 +96,5 @@ Some items to note about the simulation control panel for your future use:
     sim will run as fast as it can "to catch up" to where it should be.
     * Using the File menu at the top, you may set a freeze point in the future.
 
-Continue to [View Variables while Simulation is Running](TutTV)
-
-
-|[Previous](TutViewData)|[TOC](TutorialHome)|[Next](TutTV)|
+|[Previous](TutViewData)|[TOC](TutorialHome)|[Next: View Variables While Simulation is Running](TutTV)|
 |---|---|---|
