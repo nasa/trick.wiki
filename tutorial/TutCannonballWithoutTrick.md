@@ -17,7 +17,7 @@ Determine the trajectory and time of impact of a cannon ball that is fired from
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
-## A Solution
+## Modeling the Cannonball
 
 For this particular problem it's possible to write down equations that
 will give us the position, and velocity of the cannon ball for any time (t).
@@ -59,8 +59,7 @@ Solving for t (using the quadratic formula), we get the time of impact:
 ![](tutorial/images/equation_analytic_t_impact.png)
 
 ## A Cannonball Simulation Without Trick
-Why not code this without a simulation toolkit?  Here
-is some code that will simulate the cannonball.
+Let's create a simulation that implements our model. First we'll do this without the benefits of Trick.
 
 ```c
 /* Cannonball without Trick */
