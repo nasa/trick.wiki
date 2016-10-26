@@ -115,3 +115,6 @@ S_define.
 * trick-CP croaks - You may have a syntax error in your S_define.
 
 Continue to [Run Cannonball Simulation with Trick](TutRunCannonball)
+
+|[Previous](TutBuildSdefine)|[TOC](TutorialHome)|[Next](TutRunCannonball)|
+|---|---|---|
