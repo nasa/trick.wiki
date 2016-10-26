@@ -37,5 +37,5 @@ int cannon_init( CANNON* C) {
 ```
 Type in the contents of **Listing 5** and save.
 
-|[Previous](TutBuildDefaultData)|[TOC](TutorialHome)|[Next: Module Source ](TutBuildModuleSource)|
+|[Previous](TutBuildDefaultData)|[TOC](TutorialHome)|[Next](TutBuildModuleSource)|
 |---|---|---|
