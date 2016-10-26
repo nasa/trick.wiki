@@ -60,8 +60,6 @@ Elmer Fudd, "Where did he go?" Why was it so fast? Where is the trajectory?
 To get a peek into the simulation, you may, among other things, record data and
 stripchart data while running real-time.
 
-Continue to [Record Simulation Data](TutDataRecord)
 
-
-|[Previous](TutBuildCompile)|[TOC](TutorialHome)|[Next](TutDataRecord)|
+|[Previous](TutBuildCompile)|[TOC](TutorialHome)|[Next: Recording Simulation Data](TutDataRecord)|
 |---|---|---|
