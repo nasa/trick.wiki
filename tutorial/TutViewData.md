@@ -105,5 +105,5 @@ window and Trick DP.
 
 Continue to [Run a Simulation Synchronized to real-time](TutRealtime)
 
-|[Previous](TutDataRecord)|[TOC](TutorialHome)|[Next](TutRealtime)|
+|[Previous](TutDataRecord)|[TOC](TutorialHome)|[Next: Simulation Synchronized to Real-Time](TutRealtime)|
 |---|---|---|
