@@ -27,4 +27,5 @@ CannonSimObject dyn ;
 IntegLoop dyn_integloop (0.01) dyn ;
 ```
 
-Continue to [Updating the Cannon Input File to use Numerical Integration](TutCannonIntegInputFile)
+|[Previous](TutCannonIntegSource)|[TOC](TutorialHome)|[Next:](TutCannonIntegInputFile)|
+|---|---|---|
