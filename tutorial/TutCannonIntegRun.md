@@ -41,4 +41,7 @@ Living with less than a billionth of a meter difference will not cause us to
 lose sleep.  However, we still dont like it!  It is no fun being a sloppy
 perfectionist!
 
-Congratulations, you are now running a simulation with numerical integration.  Back to [Tutorial Home](TutorialHome)
+Congratulations, you are now running a simulation with numerical integration.
+
+|[Previous](TutCannonIntegInputFile)|[TOC](TutorialHome)|
+|---|---|
