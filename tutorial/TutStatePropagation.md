@@ -137,4 +137,5 @@ algorithm to be used, such as: `trick.Euler`, `trick.Runge_Kutta_2`,
 
 * N is the number of state variables to be integrated.
 
-Continue to [Updating the Cannon Source Files to use Numerical Integration](TutCannonIntegSource)
+|[Previous](TutorialHome)|[TOC](TutorialHome)|[Next: ](TutCannonIntegSource)|
+|---|---|---|
