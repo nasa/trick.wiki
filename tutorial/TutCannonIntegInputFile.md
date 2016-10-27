@@ -13,4 +13,5 @@ dyn_integloop.getIntegrator(trick.Runge_Kutta_4, 4)
 The second argument is the number of variables that are to be integrated. There
 are four variables for this simulation (pos[0], pos[1], vel[0], vel[1]).
 
-Continue to [Running The Cannonball With Trick Integration](TutCannonIntegRun)
+|[Previous](TutCannonIntegSdefine)|[TOC](TutorialHome)|[Next:](TutCannonIntegRun)|
+|---|---|---|
