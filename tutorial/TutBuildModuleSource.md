@@ -15,8 +15,8 @@ PURPOSE:    ( Analytical Cannon )
 #include <math.h>
 #include "../include/cannon_analytic.h"
 
-int cannon_analytic( CANNON* C )
-{
+int cannon_analytic( CANNON* C ) {
+
     C->acc[0] =  0.00;
     C->acc[1] = -9.81 ;
     C->vel[0] = C->vel0[0] + C->acc[0] * C->time ;
