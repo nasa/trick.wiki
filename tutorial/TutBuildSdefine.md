@@ -10,23 +10,28 @@ definition file (**S_define**), an example of which, that we will use to define
 our Cannonball simulation is shown in Listing 7, below.
 
 ```c++
-/*********************************************************************
-PURPOSE: (S_define Header)
-LIBRARY_DEPENDENCY: ((cannon/src/cannon_analytic.c)
-                     (cannon/src/cannon_init.c)
-                     (cannon/src/cannon_default_data.c))
-*********************************************************************/
-#include "sim_objects/default_trick_sys.sm"
+/************************TRICK HEADER*************************
+PURPOSE:
+    (This S_define works with the RUN_analytic input file)
+LIBRARY DEPENDENCIES:
+    (
+      (cannon/gravity/src/cannon_default_data.c)
+      (cannon/gravity/src/cannon_init.c)
+      (cannon/gravity/src/cannon_analytic.c)
+    )
+*************************************************************/
 
-##include "cannon/include/cannon.h"
-##include "cannon/include/cannon_proto.h"
+#include "sim_objects/default_trick_sys.sm"
+##include "cannon/gravity/include/cannon_analytic.h"
 
 class CannonSimObject : public Trick::SimObject {
+
     public:
-        CANNON cannon ;
+        CANNON cannon;
+
         CannonSimObject() {
-            ("initialization") cannon_init( &cannon ) ;
             ("default_data") cannon_default_data( &cannon ) ;
+            ("initialization") cannon_init( &cannon ) ;
             (0.01, "scheduled") cannon_analytic( &cannon ) ;
         }
 } ;
