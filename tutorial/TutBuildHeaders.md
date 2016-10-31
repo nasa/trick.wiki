@@ -34,15 +34,6 @@ typedef struct {
 
 } CANNON ;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-int cannon_init(CANNON*) ;
-int cannon_default_data(CANNON*) ;
-#ifdef __cplusplus
-}
-#endif
-
 #endif
 ```
 
