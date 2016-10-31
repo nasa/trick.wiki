@@ -17,24 +17,31 @@ function is listed below. More information of default data jobs in section 3.5.5
 
 
 ```c
-/*********************************************************************
+/******************************* TRICK HEADER ****************************
 PURPOSE: (Set the default data values)
-**********************************************************************/
-#include "cannon/include/cannon.h"
-#include "cannon/include/cannon_proto.h"
+*************************************************************************/
 
-int cannon_default_data(CANNON* C) {
+/* Model Include files */
+#include "../include/cannon.h"
 
-    const double PI = 3.141592 ;
-    C->pos[0] = 0.0 ;
-    C->pos[1] = 0.0 ;
-    C->acc[0] = 0.0 ;
-    C->acc[1] = -9.81 ;
+/* Entry Point */
+int cannon_default_data( CANNON* C )
+{
+    const double PI = 3.1415926535;
+
+    C->acc[0] = 0.0;
+    C->acc[1] = -9.81;
     C->init_angle = PI/6 ;
-    C->init_speed = 50.0 ;
+    C->init_speed  = 50.0 ;
+    C->pos0[0] = 0.0 ;
+    C->pos0[1] = 0.0 ;
+
+    C->time = 0.0 ;
+
+    C->impact = No ;
+    C->impactTime = 0.0 ;
 
     return(0) ;
-
 }
 ```
 
