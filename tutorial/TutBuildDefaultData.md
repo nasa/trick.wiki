@@ -20,11 +20,8 @@ function is listed below. More information of default data jobs in section 3.5.5
 /******************************* TRICK HEADER ****************************
 PURPOSE: (Set the default data values)
 *************************************************************************/
-
-/* Model Include files */
 #include "../include/cannon.h"
 
-/* Entry Point */
 int cannon_default_data( CANNON* C )
 {
     const double PI = 3.1415926535;
