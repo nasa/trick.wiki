@@ -35,7 +35,7 @@ int cannon_default_data( CANNON* C )
 
     C->time = 0.0 ;
 
-    C->impact = No ;
+    C->impact = 0 ;
     C->impactTime = 0.0 ;
 
     return(0) ;
