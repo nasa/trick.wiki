@@ -22,8 +22,7 @@ PURPOSE: (Set the default data values)
 *************************************************************************/
 #include "../include/cannon.h"
 
-int cannon_default_data( CANNON* C )
-{
+int cannon_default_data( CANNON* C ) {
     const double PI = 3.1415926535;
 
     C->acc[0] = 0.0;
