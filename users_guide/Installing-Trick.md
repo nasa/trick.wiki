@@ -186,6 +186,12 @@ Install Homebrew (assumes bash)
 Optionally install openmotif.  OpenMotif dependencies are not installed, they are not required for Trick
 11. brew install --ignore-dependencies openmotif  
 
+#### Mac 10.12 (Sierra)
+
+The instructions for El Capitan will generally work, but you may run into [problems with libxml2](https://github.com/nasa/trick/pull/348).
+
+You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
+
 #### Windows 10
 
 After installing the Windows subsystem for Linux the Trick, minus our java GUIs will compile and run under Windows.
