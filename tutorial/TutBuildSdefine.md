@@ -15,14 +15,14 @@ PURPOSE:
     (This S_define works with the RUN_analytic input file)
 LIBRARY DEPENDENCIES:
     (
-      (cannon/gravity/src/cannon_default_data.c)
-      (cannon/gravity/src/cannon_init.c)
-      (cannon/gravity/src/cannon_analytic.c)
+      (cannon/src/cannon_default_data.c)
+      (cannon/src/cannon_init.c)
+      (cannon/src/cannon_analytic.c)
     )
 *************************************************************/
 
 #include "sim_objects/default_trick_sys.sm"
-##include "cannon/gravity/include/cannon_analytic.h"
+##include "cannon/include/cannon_analytic.h"
 
 class CannonSimObject : public Trick::SimObject {
 
