@@ -188,7 +188,7 @@ Optionally install openmotif.  OpenMotif dependencies are not installed, they ar
 
 #### Mac 10.12 (Sierra)
 
-The instructions for El Capitan will generally work, but you may run into [problems with libxml2](https://github.com/nasa/trick/pull/348).
+The instructions for El Capitan will work, but if you didn't run ```xcode-select --install```, you will have trouble finding libxml2, so make sure you did that.
 
 You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
 
