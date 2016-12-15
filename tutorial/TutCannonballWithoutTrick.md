@@ -129,60 +129,38 @@ If we compile and run the program in listing 1:
 % ./cannon
 ```
 
-we will see:
+we will see trajectory data, followed by:
 
 ```
 Impact time=5.096840 position=220.699644
 ```
+Voila! A cannonball simulation. So why do we need Trick!?
 
-Voila! A cannonball simulation.  Who needs Trick?  Since our livelihood rests
-on the development of the Trick simulation package, we had better defend the need!
+## Some Limitations
+For simple physics models like our cannonball, maybe we don't need Trick, but many real-world problems aren't nearly as simple.
 
-Actually, this simple main() program gives a glimpse of the overall architecture
-of Trick.  The program could be divided into five distinct parts:
+* Many problems don't have nice closed-form solutions like our
+cannon ball simulation. Often they need to use numerical integration methods,
+to find solutions.
 
-1. Declarations.
-2. Data initialization.
-3. Initialization routines.
-4. Simulation executive.
-5. Cleanup/Shutdown.
+* Changing the parameters of our cannon ball simulation, requires that we modify
+and recompile our program. Maybe that's not a hardship for a small
+simulation, but what about a big one? Wouldn't it be nice if we could change our
+simulation parameters, without requiring any recompilation?
 
-## Where The Trickless Simulation Breaks Down
-There are some problems in the hand-made simulation
+* What if we want to be able to run our simulation in real-time? That is, if
+we want to be able to synchronize simulation-time with "wall clock" time.
 
-1. Most real-world problems do not have closed-form (analytic) solutions like our
-cannon ball simulation. More complex simulation models will probably need to use
-numerical integration methods to find solutions.
+* And what if we want to interact with our simulation while its running?
 
-2. This hand-made simulation architecture will not scale well. The bigger it
-gets the more brittle it will become.  As it grows in size and complexity, it
-will be harder and harder to maintain.
+--
+## The Goal of Trick
+Trick generates computer simulations that have a common architecture from, a collection of user-supplied model code, and a simulation definition file. In doing so, it provides automated job scheduling for user supplied models, functions, numerical integration, the ability to write and restore human readable checkpoints, data recording, interactive variable manipulation, a run-time Python interpreter, and many other commonly needed capabilities. Also included in Trick are tools for plotting recorded data and various other supportiing utilities and libraries.
 
-3. In order to change our simulation parameters, like the angle of the cannon, we
- are forced to modify the program and recompile! It would be nice if it were easier
-to change our simulation parameters, without requiring recompilation.
+The goal of Trick is to help simulation developers to focus on the algorithms and equations of their problem domain rather than repeatedly solving the same, time-consuming simulation architecture problems and reimplementing the same required capabilities. Trick seeks to reliably accomplish this by automating the implementation of commonly needed simulation capabilities, and by automating the process of building the executable.
 
-4. This simulation cannot be run in real-time. There is no notion of synchronizing
-simulation-time with "wall clock" time. The sim runs as quick as it can in its
-while() loop.
+--
+In the next section, we'll see how a Trick simulation goes together, and how it helps us to easily integrate user-supplied simulation models with commonly needed simulation capabilites.
 
-5. We can't easily interact with this simulation in real time.
-
-6. There is no notion of units in the simulation.
-
-There are more limitations with the Trickless version, but we will stop at seven
-for this tutorial.
-
-After the discussion on the shortcomings of our hand-made simulation, we might
-add a few things to the list of things we want from a simulation package:
-
-1. Data recording.
-2. Notion of real-time (with an option of running as fast as it can!).
-3. Scalability.
-4. Modularity.
-5. Plotting package.
-6. Input file processor so we can change our parameters without recompiling!
-7. An integration scheme for propagating states.
-
-|[Previous](TutInstallingTrick)|[TOC](TutorialHome)|[Next: Create the Workspace](TutBuildCreateWorkspace)|
+|[Previous](TutInstallingTrick)|[TOC](TutorialHome)|[Next: Trick Simulation Architecture](TutTrickSimArch)|
 |---|---|---|

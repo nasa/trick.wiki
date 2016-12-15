@@ -8,6 +8,8 @@
    This tutorial introduces the cannon ball simulation used through the
    tutorial.  This version does not use Trick.
 1. Build the cannon ball simulation using Trick.
+   1. [Architecture of a Trick Simulation](TutHowASimGoesTogether)<br>
+   Create the directories where the simulation will reside.
    1. [Create the Workspace](TutBuildCreateWorkspace)<br>
    Create the directories where the simulation will reside.
    1. [Cannon Header File](TutBuildHeaders)<br>

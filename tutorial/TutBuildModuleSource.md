@@ -1,11 +1,10 @@
 
-## Cannonball Simulation with Trick, Module Source
+## Updating The Cannonball State Over Time
 
-### Cannonball Model Source - cannon_analytic.c
-The data has been declared and initialized. It is time to use the data! For
-instructive purposes, the most obvious route will be taken. Assume, given a time
-stamp, that the position of the ball is known. In this particular case, the
-position is known for each time stamp (i.e., there is an analytical solution).
+Trick's job scheduler provides a **"Scheduled"** job type for periodically calling functions when the sim is in RUN (cyclic) mode. 
+
+In the case of our cannonball simulation, where there is an analytical solution, we can
+calculate the the cannonball state by simply evaluating 
 
 ```c
 /*****************************************************************************

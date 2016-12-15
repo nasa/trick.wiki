@@ -2,10 +2,18 @@
 ## Cannonball Simulation with Trick, Header Files
 
 ### Representing the Cannonball
+To represent the cannonball model, We need to create a header file (**cannon.h**)
+that will contain:
 
-We need to create a structured data type to represent our cannonball as is
-listed below in file `cannon.h`. We will call this data structure **CANNON**, and
-it will contain the cannon balls state variables, and its initial conditions.
+* a structured data type that we'll call CANNON, to represent our cannonball, and
+* prototypes for a couple of functions we'll use to initialize instances
+of CANNON. 
+
+The CANNON data-type needs to contain the cannonball's initial conditions,
+its acceleration, velocity, and position, the model time, whether the cannonball
+has impacted the ground, and the time of impact.
+
+The prototypes will declare two functions for intializing our CANNON data-type. We'll discuss these in the next section.
 
 ```c
 /*************************************************************************
@@ -16,32 +24,40 @@ PURPOSE: (Represent the state and initial conditions of a cannonball)
 
 typedef struct {
 
-        double vel0[2] ;    /* *i m Init velocity of cannonball */
-        double pos0[2] ;    /* *i m Init position of cannonball */
-        double init_speed ; /* *i m/s Init barrel speed */
-        double init_angle ; /* *i rad Angle of cannon */
+    double vel0[2] ;    /* *i m Init velocity of cannonball */
+    double pos0[2] ;    /* *i m Init position of cannonball */
+    double init_speed ; /* *i m/s Init barrel speed */
+    double init_angle ; /* *i rad Angle of cannon */
 
-        double acc[2] ;     /* m/s2 xy-acceleration  */
-        double vel[2] ;     /* m/s xy-velocity */
-        double pos[2] ;     /* m xy-position */
+    double acc[2] ;     /* m/s2 xy-acceleration  */
+    double vel[2] ;     /* m/s xy-velocity */
+    double pos[2] ;     /* m xy-position */
 
-        double time;        /* s Model time */
+    double time;        /* s Model time */
 
-        int impact ;        /* -- Has impact occured? */
-        double impactTime;  /* s Time of Impact */
+    int impact ;        /* -- Has impact occured? */
+    double impactTime;  /* s Time of Impact */
 
 } CANNON ;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+    int cannon_default_data(CANNON*) ;
+    int cannon_init(CANNON*) ;
+#ifdef __cplusplus
+}
+#endif
 
 #endif
 ```
 
 **Listing 2 - `cannon.h`**
 
-In addition to the type definition of our CANNON structure, this file has
-specially formatted comments at the top of the file, and to the right of
-each structure member.
+In the file above, note the comments at the top, and to the right of each
+structure member. These are specially formatted comments that are parsed by Trick.
 
-A comment at the top of a file, containing the keyword :`PURPOSE:` (the colon
+The comment at the top of the file, containing the keyword :`PURPOSE:` (the colon
 is part of the keyword) is call a "Trick header". The presence of a Trick
 header lets Trick know that it should scan the remainder of the file to collect
 and store information about the data types it contains. Trick header may may
@@ -100,8 +116,8 @@ whatever you like.
 % vi cannon.h
 ```
 
-Type in the contents of **Listing 2** and save.
+Type, or cut and paste the contents of **Listing 2** and save.
 
 
-|[Previous](TutBuildCreateWorkspace)|[TOC](TutorialHome)|[Next: Build Prototype Files](TutBuildPrototypes)|
+|[Previous](TutBuildCreateWorkspace)|[TOC](TutorialHome)|[Next: Initializing the Simulation](TutBuildInitialization)|
 |---|---|---|
