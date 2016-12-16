@@ -87,6 +87,5 @@ The return values can optionally be used (by setting trick_ret in the S_define) 
 
 Type in the contents of **Listing 4** and save.
 
-|[Previous](TutBuildPrototypes)|[TOC](TutorialHome)|[Next: Cannon Periodic](TutBuildModuleSource)|
+|[Previous](TutBuildPrototypes)|[TOC](TutorialHome)|[Next: Updating The Cannonball State Over Time](TutBuildModuleSource)|
 |---|---|---|
-
