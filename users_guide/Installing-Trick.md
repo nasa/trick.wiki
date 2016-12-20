@@ -170,7 +170,9 @@ sudo apt-get install libudunits2-dev
 #### Mac 10.12 (Sierra), 10.11 (El Capitan)
 
 (June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
+
 (Update Feb 2016) It has been reported that llvm requires --with-libcxx
+
 (Update Dec 2016) llvm installation requires no arguments, openmotif requires no arguments
 
 1.  Download Xcode
