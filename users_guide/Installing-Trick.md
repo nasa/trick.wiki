@@ -167,10 +167,11 @@ sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
 sudo apt-get install libudunits2-dev
 ```
 
-#### Mac 10.11 (El Capitan)
+#### Mac 10.12 (Sierra), 10.11 (El Capitan)
 
 (June 2015)  This procedure worked starting with a clean machine and Yosemite (10.10).
 (Update Feb 2016) It has been reported that llvm requires --with-libcxx
+(Update Dec 2016) llvm installation requires no arguments, openmotif requires no arguments
 
 1.  Download Xcode
 2.  xcode-select --install
@@ -180,17 +181,15 @@ Install Homebrew (assumes bash)
 5.  brew install caskroom/cask/brew-cask
 6.  brew cask install java
 7.  brew cask install xquartz
-8.  brew install llvm --with-clang --with-libcxx
+8.  brew install llvm
 9.  brew install swig
 10. brew install udunits  
 Optionally install openmotif.  OpenMotif dependencies are not installed, they are not required for Trick
-11. brew install --ignore-dependencies openmotif  
+11. brew install openmotif  
 
-#### Mac 10.12 (Sierra)
+Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use "brew install --ignore-dependencies openmotif" to skip installing these packages.
 
-The instructions for El Capitan will work, but if you didn't run ```xcode-select --install```, you will have trouble finding libxml2, so make sure you did that.
-
-You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
+(Alex 12/20/16, What is this?  We don't need to do this if udunits is installed with brew. ) You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
 
 #### Windows 10
 
