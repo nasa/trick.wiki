@@ -38,8 +38,8 @@ Looking for the TL;DR version, eh? Alright, here you go:
 
 ```python
 >>> from variable_server import VariableServer
->>> with VariableServer('localhost', 7000) as variable_server:
-...      variable_server.get_value('ball.obj.state.input.mass')
+>>> variable_server = VariableServer('localhost', 7000)
+>>> variable_server.get_value('ball.obj.state.input.mass')
 '10'
 ```
 
@@ -105,7 +105,7 @@ You can specify units when you set variables too.
 >>> variable_server.set_value('ball.obj.state.input.mass', 5, units='g')
 ```
 
-Doing so has no effect on subsequent calls to `get_value`, which continues to use the default units (kg, in this case)
+Doing so has no effect on subsequent calls to `get_value`, which continues to use the original units (kg, in this case)
 
 ```python
 >>> variable_server.get_value('ball.obj.state.input.mass', type_=float)
@@ -119,9 +119,155 @@ unless you say otherwise.
 5.0
 ```
 
-# Fetching Multiple Values
+# Single-Value Fetches are for Chumps. I Want Multiple Values Simultaneously!
 To get any fancier, we have to talk about implementation details a bit. Trick's variable server doesn't actually have a "one-shot" value fetching option. Instead, it's designed to periodically send a set of variable values over and over again. If you're familiar with variable server commands, `get_value` actually calls `var_add`, `var_send`, and `var_clear` every time it's called. If we want multiple values, we're better off doing all the `var_adds` together and just calling `var_send` and `var_clear` once. If you don't know what I'm talking about, don't worry about it. All you need to know is that `get_values` is more efficient than calling `get_value` for fetching multiple variables.
 
-It's also a little more complicated. Having a parameter list like `name1, units1, type1, name2, units2, type2` and so on would get ugly fast. So say goodbye to the simple string interface! Time to encapsulate that data in a class.
+It's also a little more complicated. Having a parameter list like `name1, units1, type1, name2, units2, type2` and so on would get ugly fast. So say goodbye to the simple interface! Time to encapsulate that data in a class.
 
-## The Variable Class
+## The `Variable` Class
+`Variable` represents a simulation variable. It's constructor takes the same parameters we've been using with `get_value` and `set_value`: `name`, `units`, and `type_`. `Variables` are used with the `get_values` function (note the trailing `s`), which accepts an arbitrary number of them. `get_values` uses the information in each `Variable` in the same way that `get_value` uses its parameters, and the observable behavior is largely the same: you get back a list of values.
+
+```python
+>>> from variable_server import Variable
+>>> position = Variable('ball.obj.state.input.position[0]', type_=int)
+>>> mass = Variable('ball.obj.state.input.mass', units='g', type_=float)
+>>> variable_server.get_values(position, mass)
+[5, 10000.0]
+```
+
+And you get an error if a units conversion fails.
+
+```python
+>>> variable_server.get_values(Variable('ball.obj.state.input.mass', units='m'))
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "variable_server.py", line 430, in get_values
+    _assert_units_conversion(variable.name, variable.units, units)
+  File "variable_server.py", line 941, in _assert_units_conversion
+    raise UnitsConversionError(name, expectedUnits)
+variable_server.UnitsConversionError: [ball.obj.state.input.mass] cannot be converted to [m]
+```
+
+But wait, there's more! Each `Variable` is also updated in place, so you can ignore the returned list and use each `Variable`'s `value` property instead if that's more convenient.
+
+```python
+>>> position.value
+5
+```
+
+Units are also available and are automatically filled in if you didn't specify them when creating the `Variable`.
+
+```python
+>>> position.units
+'m'
+```
+
+I mean, you were probably going to save the returned values somewhere anyway, right? Might as well save them with the `Variable`s themselves! However, the returned list can be useful if you want to use the values in the same expression in which they're fetched.
+
+```python
+>>> x = Variable('ball.obj.state.output.position[0]')
+>>> y = Variable('ball.obj.state.output.position[1]')
+>>> print 'The ball is at position ({0}, {1})'.format(*variable_server.get_values(x, y))
+The ball is at position (3.069993744436219, -11.04439115432281)
+```
+
+Or if you don't want to save the values at all!
+
+```python
+>>> print 'The ball is at position ({0}, {1})'.format(*variable_server.get_values(
+... Variable('ball.obj.state.output.position[0]'),
+... Variable('ball.obj.state.output.position[1]')))
+The ball is at position (3.069993744436219, -11.04439115432281)
+```
+
+Which are both equivalent to, but more compact than:
+
+```python
+>>> x = Variable('ball.obj.state.output.position[0]')
+>>> y = Variable('ball.obj.state.output.position[1]')
+>>> variable_server.get_values(x, y)
+['3.069993744436219', '-11.04439115432281']
+>>> print 'The ball is at position ({0}, {1})'.format(x.value, y.value)
+The ball is at position (3.069993744436219, -11.04439115432281)
+```
+
+### Don't Mess With `Variable` Attributes
+You should consider `Variable` read-only. This module ensures that each `Variable`'s state remains consistent. Once you've constructed one, you should not directly set any of its fields, and you shouldn't need to. Of course, this is Python, so there's nothing to stop you from doing:
+
+```python
+>>> mass.value = 1337
+```
+
+But that's certainly not going to affect the corresponding variable in the sim.
+
+```python
+>>> variable_server.get_value('ball.obj.state.input.mass', type_=float)
+5.0
+```
+
+And changing a `Variable`'s units
+
+```python
+>>> mass.units = 'g'
+```
+
+is not going to automagically perform a conversion.
+
+```python
+>>> mass
+ball.obj.state.input.mass = 1337.0 g
+```
+
+A `Variable` only reflects the state of its corresponding variable in the sim. It does not manipulate it. Always use  `set_value` and `set_units` for that.
+
+# Periodic Sampling
+Ah, now we're _really_ cooking! This is what the variable server was made for: sending sets of variable values at a specified rate. If you find yourself calling `get_values` over and over again on the same set of variables, perhaps you'd like to step up to the big leagues and take a crack at asynchronous periodic sampling. Don't worry, it's not as scary as it sounds. In fact, we're already familiar with the core data structure: our old friend, the `Variable`.
+
+## Adding `Variable`s
+Periodic sampling uses the same `Variable`s we used with `get_values`. To get started, just call `add_variables`!
+
+```python
+>>> position = Variable('ball.obj.state.output.position[0]', type_=float)
+>>> variable_server.add_variables(position)
+```
+
+This causes the sim to periodically send the value of `ball.obj.state.output.position[0]` to us, which is used to automatically update `position`.
+
+```python
+>>> position.value
+-7.24269488786
+>>> position.value
+-9.0757620175
+>>> position.value
+-9.751339991
+```
+
+Look at that! `position` is updating all on its own. Now you can stick your periodic logic in a nice `while` loop and run forever!
+
+```python
+>>> import time
+>>> while True:
+...     position.value
+...     time.sleep(1)
+-2.065295422179974
+1.5358082417288299
+4.8450427189593777
+```
+
+## Triggering Callbacks
+Using a `while` loop with a `sleep` might work for applications that don't care about the "staleness" of the data when it arrives, but we write real-time code around here; I can't suffer unnecessary delays! The problem with the above approach is that there's no synchronization between when the updates occur and when our sleep happens to return. Sure, we could use `set_period` to tell the sim to send data at the same rate that we're sleeping, but we're bound to drift apart over time, and we can't ensure that we start a new cycle at the same time the sim does. Plus, there's network latency. And what if we ask the sim to send as fast as possible? Then we don't even know what the rate _is_!
+
+But wait, it gets worse! If your processing cycle is faster than the sim's update cycle, you'll needlessly reprocess values that haven't been updated since the last time you processed them, which is wasteful. But if your cycle is slower, you'll miss some updates entirely.
+
+For some applications, these issues may truly not matter, and using a simple `while` loop might be sufficient. For the rest of us, there's `register_callback`.
+
+```python
+>>> def foo():
+...     print position.value
+>>> variable_server.register_callback(foo)
+0.632962631449
+0.598808711027
+0.564218072538
+```
+
+Now `foo` will be called each and every time there's an update, as soon as it arrives. Huzzah!
