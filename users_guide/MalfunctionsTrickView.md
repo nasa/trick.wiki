@@ -170,4 +170,4 @@ If you select an event statement shown under Event Syntax / User Data, then sele
 You can add more line(s) to a condition or action by first selecting a condition or action statement under Event Syntax / User Data, then select Add Line to condition/action from the Edit Menu.
 
 ###### Add Statement
-You can add more event commands to the event you are editing by selecting Add Statement from the Edit Menu.  All of the valid event commands are then popped up for you to select.
+You can add more event commands to the event you are editing by selecting Add Statement from the Edit Menu.  A selection of common valid event commands are then popped up for you to select.  Some advanced Trick commands, such as trick.remove_event(), can only be added manually after you have "stubbed-out" a new event via MTV.
