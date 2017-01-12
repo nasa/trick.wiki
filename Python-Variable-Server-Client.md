@@ -1,7 +1,8 @@
 `variable_server.py` is a Python module for communicating with a sim's variable server from a Python program. Its primary purpose is to easily get and set variable values and units, but it also includes some additional convenience methods for affecting the sim's state. The code itself is well-commented, so I won't be reproducing the API here. Run `pydoc variable_server` (in the containing directory) for that.
 
 # Release Your Resources!
-First things first. Communicating with the variable server means opening sockets. Sockets are a resource. Threads are also a resource, and this module uses them as well. The OS gets angry when you leak resources, so you should do your best to dispose of them when you're done. Python doesn't support RAII well, and `__del__` isn't a good place to free resources, so I'm afraid I couldn't automatically clean up after you. You're going to have to be explicit about it, which [Python style](https://www.python.org/dev/peps/pep-0020/) prefers anyway.
+First things first. Communicating
+ with the variable server means opening sockets. Sockets are a resource. Threads are also a resource, and this module uses them as well. The OS gets angry when you leak resources, so you should do your best to dispose of them when you're done. Python doesn't support RAII well, and `__del__` isn't a good place to free resources, so I'm afraid I couldn't automatically clean up after you. You're going to have to be explicit about it, which [Python style](https://www.python.org/dev/peps/pep-0020/) prefers anyway.
 
 ## Call Close when You're Done
 So how do we release this module's resources? I've provided a handy little function called `close` that takes care of everything for you. All you have to do is remember to call it when you're done. I know, I know, I hate having to remember to call close functions too. They're unassuming, not particularly interesting, and easy to forget about. But there's no way around it, so do your best. In truth, the world won't come crashing down around you if you do forget. You probably won't even notice a difference unless you're leaking hundreds of `VariableServer` instances, in which case you're probably _trying_ to break everything. But call it anyway, ok?
@@ -47,7 +48,7 @@ Looking for the TL;DR version, eh? Alright, here you go:
 Well if you weren't in such a rush, we could talk a bit more about your options. What's that? You suddenly have some time to actually read the documentation? Great! Let's dive in.
 
 ## Specifying Type
-`get_value` has a parameter called `type_` that is used to convert the string value returned by the sim's variable server into something more useful. Want an int? Pass `int`. Want a float? Pass `float`. Want a string? Don't pass anything; `str` is the default. Whatever you pass to `type_` is actually called on the string from the variable server, so you can pass any function that accepts one argument. Even a custom lambda!
+`get_value` has a parameter called `type_` that is used to convert the string value returned by the sim into something more useful. Want an int? Pass `int`. Want a float? Pass `float`. Want a string? Don't pass anything; `str` is the default. Whatever you pass to `type_` is actually called on the string from the sim, so you can pass any function that accepts one argument. Even a custom lambda!
 
 ```python
 >>> variable_server.get_value('ball.obj.state.input.mass', type_=int)
@@ -135,7 +136,7 @@ It's also a little more complicated. Having a parameter list like `name1, units1
 [5, 10000.0]
 ```
 
-And you get an error if a units conversion fails.
+And you get an error if a units or type_ conversion fails.
 
 ```python
 >>> variable_server.get_values(Variable('ball.obj.state.input.mass', units='m'))
@@ -146,6 +147,15 @@ Traceback (most recent call last):
   File "variable_server.py", line 941, in _assert_units_conversion
     raise UnitsConversionError(name, expectedUnits)
 variable_server.UnitsConversionError: [ball.obj.state.input.mass] cannot be converted to [m]
+
+>>> variable_server.get_values(Variable('ball.obj.state.input.mass', type_=dict))
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "variable_server.py", line 438, in get_values
+    return [variable.value for variable in variables]
+  File "variable_server.py", line 145, in value
+    return self._type(self._value)
+ValueError: dictionary update sequence element #0 has length 1; 2 is required
 ```
 
 But wait, there's more! Each `Variable` is also updated in place, so you can ignore the returned list and use each `Variable`'s `value` property instead if that's more convenient.
@@ -162,7 +172,7 @@ Units are also available and are automatically filled in if you didn't specify t
 'm'
 ```
 
-I mean, you were probably going to save the returned values somewhere anyway, right? Might as well save them with the `Variable`s themselves! However, the returned list can be useful if you want to use the values in the same expression in which they're fetched.
+You were probably going to save the returned values somewhere anyway, right? Might as well save them with the `Variable`s themselves! However, the returned list can be useful if you want to use the values in the same expression in which they're fetched.
 
 ```python
 >>> x = Variable('ball.obj.state.output.position[0]')
@@ -218,10 +228,10 @@ is not going to automagically perform a conversion.
 ball.obj.state.input.mass = 1337.0 g
 ```
 
-A `Variable` only reflects the state of its corresponding variable in the sim. It does not manipulate it. Always use  `set_value` and `set_units` for that.
+A `Variable` only reflects the state of its corresponding variable in the sim. It does not manipulate it. Always use  `set_value` to change the value. The units can be specified in `Variable`'s constructor. They can also be changed via `set_units`, but only for `Variable`s that are being periodically sampled.
 
 # Periodic Sampling
-Ah, now we're _really_ cooking! This is what the variable server was made for: sending sets of variable values at a specified rate. If you find yourself calling `get_values` over and over again on the same set of variables, perhaps you'd like to step up to the big leagues and take a crack at asynchronous periodic sampling. Don't worry, it's not as scary as it sounds. In fact, we're already familiar with the core data structure: our old friend, the `Variable`.
+Ah, now we're _really_ cooking! This is what the variable server was made for: sending sets of variable values at a specified rate. If you find yourself calling `get_values` over and over again on the same set of variables, perhaps you'd like to step up to the big leagues and take a crack at asynchronous periodic sampling. Don't worry, it's not as scary as it sounds. In fact, we're already familiar with the core data structure: our old friend `Variable`.
 
 ## Adding `Variable`s
 Periodic sampling uses the same `Variable`s we used with `get_values`. To get started, just call `add_variables`!
@@ -231,7 +241,7 @@ Periodic sampling uses the same `Variable`s we used with `get_values`. To get st
 >>> variable_server.add_variables(position)
 ```
 
-This causes the sim to periodically send the value of `ball.obj.state.output.position[0]` to us, which is used to automatically update `position`.
+After checking for units and type_ conversion errors, this causes the sim to periodically send the value of `ball.obj.state.output.position[0]` to us, which is used to automatically update `position`.
 
 ```python
 >>> position.value
@@ -271,3 +281,19 @@ For some applications, these issues may truly not matter, and using a simple `wh
 ```
 
 Now `foo` will be called each and every time there's an update, as soon as it arrives. Huzzah!
+
+## Concurrency Concerns
+Callback functions are executed on the variable sampling thread, which is started when you instantiate `VariableServer` and runs until you call `close` (either explicitly or via a `with` statement). This means that new updates can't be processed until all callback functions have returned. The variable sampling thread spends most of its time blocked, waiting for new updates to arrive, so time consumed by callback functions usually isn't an issue. But if your callback performs a long-running task, you should probably do it in another thread so it doesn't cause the variable sampling thread to fall behind.
+
+# The API
+Wikis are great for how-tos and high-level discussions, but if you want to get down to the nuts and bolts, you need to look at the API. You can do so by running `pydoc variable_server` in the directory containing `variable_server.py` or programmatically by calling `help` on the feature in which you're interested.
+
+```python
+>>> import variable_server
+>>> help(variable_server.Variable)
+Help on class Variable in module variable_server:
+
+class Variable(__builtin__.object)
+ |  A variable whose value and units will be updated from the sim. You
+ |  should not directly change any part of this class.
+```
