@@ -105,9 +105,9 @@ Using a project that's been Trickified is a lot like using any other external li
 
 ``` make
 ifeq ($(TRICK_HOST_TYPE), Linux)
-    TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(HOME)/myproject/trickified/libmyproject_trick.a -Wl,-no-whole-archive
+    $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(HOME)/myproject/trickified/libmyproject_trick.a -Wl,-no-whole-archive
 else ifeq ($(TRICK_HOST_TYPE), Darwin)
-    TRICK_USER_LINK_LIBS += -Wl,-force_load $(HOME)/myproject/trickified/libmyproject_trick.a
+    $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(HOME)/myproject/trickified/libmyproject_trick.a
 endif
 ```
 
@@ -187,9 +187,9 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
 
     # Link in the Trickified library
     ifeq ($(TRICK_HOST_TYPE), Linux)
-        TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
+        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
     else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
+        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
     endif
 endif
 ```
@@ -238,9 +238,9 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
 
     # Link in the Trickified library
     ifeq ($(TRICK_HOST_TYPE), Linux)
-        TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
+        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
     else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
+        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
     endif
 
     # Append a prerequisite to the all target, causing the library to be built along with the sim
