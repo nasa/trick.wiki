@@ -8,7 +8,7 @@ Trick runs on PCs running Linux and Macs running OSX. In general any System V/PO
 
 ### Prerequisite Packages
 
-Trick makes use of some free third party utilities. All the following products are used by Trick and may installed as part of your OS distribution or can be downloaded from the internet.
+Trick makes use of some free third party utilities. All the following products are used by Trick and may be installed as part of your OS distribution or can be downloaded from the internet.
 
 Product | Version | Description
 ------- | ------- | -----------
