@@ -13,7 +13,7 @@ The commands following `%` should typed in and executed.
 
 **Figure 1 Cannonball**
 
-Determine the trajectory and time of impact of a cannon ball that is fired from
+Determine the trajectory and time of impact of a cannon ball that is fired 
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
