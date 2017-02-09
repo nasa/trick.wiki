@@ -1,7 +1,7 @@
 ## Cannonball Simulation
 Now that you are a Trick user, you can begin creating simulations. In this
 tutorial, we are going to build a cannonball simulation. We will start out with
-non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
+a non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
 will make incremental improvements to our Trick-based simulation, introducing new
 concepts as we go.
 
