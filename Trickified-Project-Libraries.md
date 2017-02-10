@@ -105,13 +105,13 @@ Using a project that's been Trickified is a lot like using any other external li
 
 ``` make
 ifeq ($(TRICK_HOST_TYPE), Linux)
-    $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(HOME)/myproject/trickified/libmyproject_trick.a -Wl,-no-whole-archive
+    TRICK_LDFLAGS += -Wl,-whole-archive $(HOME)/myproject/trickified/libmyproject_trick.a -Wl,-no-whole-archive
 else ifeq ($(TRICK_HOST_TYPE), Darwin)
-    $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(HOME)/myproject/trickified/libmyproject_trick.a
+    TRICK_LDFLAGS += -Wl,-force_load $(HOME)/myproject/trickified/libmyproject_trick.a
 endif
 ```
 
-This line does two things. First, it links in the Trickified library directly, which is cleaner than using the `-L` and `-l` options. Second, it tells the linker to include all of the object files in the library instead of only the ones that it has determined are needed. This is necessary because Trick uses `dlsym` to dynamically load these objects on demand, so it is impossible to know at link time which ones are needed.
+This line does two things. First, it links in the Trickified library directly, which is cleaner than using the `-L` and `-l` options. Second, it tells the linker to include all of the object files in the library instead of only the ones that it has determined are needed. This is necessary because Trick uses `dlsym` to dynamically load these objects on demand, so it is impossible to know at link time which ones are needed. We use a target-specific variable because 
 
 ```make
 TRICK_EXT_LIB_DIRS += :$(HOME)/myproject/include
@@ -187,9 +187,9 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
 
     # Link in the Trickified library
     ifeq ($(TRICK_HOST_TYPE), Linux)
-        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
+        $(S_MAIN): TRICK_LDFLAGS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
     else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
+        $(S_MAIN): TRICK_LDFLAGS += -Wl,-force_load $(MYPROJECT_TRICK)
     endif
 endif
 ```
@@ -238,9 +238,9 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
 
     # Link in the Trickified library
     ifeq ($(TRICK_HOST_TYPE), Linux)
-        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
+        $(S_MAIN): TRICK_LDFLAGS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
     else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
+        $(S_MAIN): TRICK_LDFLAGS += -Wl,-force_load $(MYPROJECT_TRICK)
     endif
 
     # Append a prerequisite to the $(S_MAIN) target, causing the library to be built along with the sim
@@ -260,7 +260,7 @@ Now when a user builds their sim, Trick will automatically build your library if
 `trickify.mk` determines what parts, if any, of your library need to be rebuilt by running ICG. So if you want to build/update your library as part of a simulation build, ICG must be run on your project's `S_source.hh` _every time_. Now, before Trickification existed, Trick always ran ICG on all of the headers included by the `S_define` anyway, so this might not seem like a big deal. But remember that your project's `S_source.hh` includes most, if not all, of your headers, so ICG will be processing your entire project. Conversely, without Trickification, ICG will only process the headers explicitly included by the user. In either case, only the changes that ICG detects will be recompiled, but the detection itself does take some time. So there's a trade off. While it may be convenient to automatically build/update your library as part of a simulation build, you'll give up some of the reduced build time benefit that is the purpose of Trickification in the first place. The choice is yours!
 
 # You Still Need a Core Library
-Trickification is great and all, but it only builds the `io_*` and `py_*` code into a library. And because your project's headers are now under `TRICK_EXT_LIB_DIRS`, Trick won't be determining dependencies or building source code for those files. Trickification thus neccessitates that you build all of your source code into another library. There are plenty of internet tutorials available on that topic, so I won't be suggesting anything here. But once you've got that taken care of, you should incorporate it into your user-facing makefile just as you did the Trickified library. That is, add it to `TRICK_USER_LINK_LIBS` and make a recipe for it if you want to automatically build it as part of a simulation build.
+Trickification is great and all, but it only builds the `io_*` and `py_*` code into a library. And because your project's headers are now under `TRICK_EXT_LIB_DIRS`, Trick won't be determining dependencies or building source code for those files. Trickification thus neccessitates that you build all of your source code into another library. There are plenty of internet tutorials available on that topic, so I won't be suggesting anything here. But once you've got that taken care of, you should incorporate it into your user-facing makefile just as you did the Trickified library. That is, add it to `TRICK_LDFLAGS` and make a recipe for it if you want to automatically build it as part of a simulation build.
 
 # Distributing Your Library
 We're still working on how to distribute a precompiled Trickified library. The `%import` statements in the `*.i` files use absolute paths, so moving files after the library has been generated is a problem.
