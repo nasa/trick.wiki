@@ -203,7 +203,7 @@ include <myproject>/trickified/myproject.mk
 They'll have to replace `<myproject>` with the location to which they installed your project, of course. They might choose to hardcode the path or use a variable, but that's up to them.
 
 ### Automatically Generate the Library
-Upon perusing the above makefile, you may have said, "Hey! If we detect that the user hasn't yet built the library, why don't we go ahead and do it for them?" Well, there's a reason you might not want to, but let's go ahead and do it first! To automatically build the Trickified library when necessary, we'll add a recipe for it, get rid of the check, and make the library a dependency of the `all` target:
+Upon perusing the above makefile, you may have said, "Hey! If we detect that the user hasn't yet built the library, why don't we go ahead and do it for them?" Well, there's a reason you might not want to, but let's go ahead and do it first! To automatically build the Trickified library when necessary, we'll add a recipe for it, get rid of the check, and make the library a dependency of the `$(S_MAIN)` target:
 
 ```make
 # We know this file's position relative to the root directory of the project, and MAKEFILE_LIST
@@ -243,8 +243,8 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
         $(S_MAIN): TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
     endif
 
-    # Append a prerequisite to the all target, causing the library to be built along with the sim
-    all: $(MYPROJECT_TRICK)
+    # Append a prerequisite to the $(S_MAIN) target, causing the library to be built along with the sim
+    $(S_MAIN): $(MYPROJECT_TRICK)
 
 endif
 
