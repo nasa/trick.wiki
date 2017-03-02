@@ -151,7 +151,7 @@ LIBRARY DEPENDENCY:
      (${FOO_ENV_VAR}/foo.o))
 ```
 
-It is good practice to add library dependencies for source code files for prototypes listed in the header.
+Best practice is to add library dependencies for source code files for prototypes listed in the header.
 
 ###### ICG_IGNORE_TYPES
 
