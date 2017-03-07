@@ -150,7 +150,7 @@ drg.set_thread(<thread_number>)
 
 ### Changing the Job Class of a Data Record Group
 
-The default job class of a data record group is "logging".  This job class is run after all
+The default job class of a data record group is "data_record".  This job class is run after all
 of the cyclic job classes have completed.  The job class of the data record group can be
 changed through the set_job_class method.  The data recording job will be added to the end of
 the job class queue it is set.
