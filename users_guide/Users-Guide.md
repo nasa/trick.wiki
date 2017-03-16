@@ -50,4 +50,4 @@
 7.4 [Abstract Data Types](Abstract-Data-Types)  
 
 8 [Miscellaneous Trick Tools](Miscellaneous-Trick-Tools)  
-8.1 [Python Variable Server Client](../Python-Variable-Server-Client)
+8.1 [Python Variable Server Client](Python-Variable-Server-Client)
