@@ -297,7 +297,7 @@ trick.attach_units() attaches a unit to a value or some Python objects.
 ```
 """
 This variables is declared in the ball structure.
-double position[3] ;     /* (m) X,Y,Z postion */
+double position[3] ;     /* (m) X,Y,Z position */
 """
 
 # Assign X position to 2m
@@ -316,7 +316,7 @@ ball.position = trick.attach_units( "ft" , [1.0 , 2.0, 3.0] )
 
 # Lists may even include values of different units.  Automatic units conversion is
 # done element by element.
-ball.position = [trick.attach_units( "ft" , 1.0 ) , trick.attach_units( "m" , 2.0 , trick.attach_units( "cm" , 3.0)] )
+ball.position = [trick.attach_units( "ft" , 1.0 ) , trick.attach_units( "m" , 2.0 ) , trick.attach_units( "cm" , 3.0 )] 
 
 ```
 
@@ -334,11 +334,11 @@ To process code at a later time call trick.add_read(<time>, "<code_to_be_execute
 
 ```
 # simple statement
-trick.add_read(1.0 , "ball.obj.state.out.postion[0] = 4.0") ;
+trick.add_read(1.0 , "ball.obj.state.out.position[0] = 4.0") ;
 
 # Use triple quotes for multi line input or code segments that include quotes.
 trick.add_read(2.0 , """
-ball.obj.state.out.postion[0] = 4.0 
+ball.obj.state.out.position[0] = 4.0 
 print "This is a quoted string inside the triple quotes"
 """
 
