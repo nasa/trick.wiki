@@ -81,7 +81,7 @@ executable.
 The return values can optionally be used (by setting trick_ret in the S_define) to terminate the simulation. 
 
 ```bash
-% cd ../src
+% cd $HOME/trick_sims/SIM_cannon_analytic/models/cannon/src
 % vi cannon_init.c
 ```
 
