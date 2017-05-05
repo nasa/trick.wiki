@@ -20,7 +20,7 @@ Some tasks only executed once. The task that calculates the state for each time 
 
 A Trick-based simulation would be organized in a similar way, but would provide much more capability ... **automatically**. By scanning the model code for data-type information, task scheduling requirements, and other model code details, Trick is able to generate commonly needed computer simulation capabilities with little or no user effort.
 
-##Assembling the Parts With an S_define
+## Assembling the Parts With an S_define
 
 To build a simulation, Trick first needs to "learn" about the parts that make 
 the particular simulation unique. It needs to learn about the specific variables,
