@@ -15,7 +15,6 @@ PURPOSE:
     (This S_define works with the RUN_analytic input file)
 LIBRARY DEPENDENCIES:
     (
-      (cannon/src/cannon_default_data.c)
       (cannon/src/cannon_init.c)
       (cannon/src/cannon_analytic.c)
     )
