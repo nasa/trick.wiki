@@ -42,7 +42,7 @@ The easiest, and most portable way of setting `TRICK_CFLAGS` for your simulation
 is to create a file named **`S_overrides.mk`** in your simulation directory, and
 then add the following lines to it:
 
-```
+```sh
 TRICK_CFLAGS += -Imodels
 TRICK_CXXFLAGS += -Imodels
 ```
