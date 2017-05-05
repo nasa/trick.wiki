@@ -24,10 +24,13 @@ int cannon_analytic(CANNON*) ;
 ```
 **Listing 5 - `cannon_analytic.h`**
 
+
 ```bash
-% cd $HOME/trick_sims/SIM_cannon_analytic/models/cannon/src
-% vi cannon_init.c
+% cd $HOME/trick_sims/SIM_cannon_analytic/models/cannon/include
+% vi cannon_analytic.h
 ```
+
+Type in the contents of **Listing 5** and save.
 
 ```c
 /*****************************************************************************
