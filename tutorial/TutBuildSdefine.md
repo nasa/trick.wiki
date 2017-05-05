@@ -92,8 +92,6 @@ LIBRARY_DEPENDENCY: ((cannon/src/cannon_analytic.c)
 %{
 extern "C" {
 extern int cannon_analytic(CANNON*) ;
-extern int cannon_init(CANNON*) ;
-extern int cannon_default_data(CANNON*);
 }
 %}
 class CannonSimObject : public Trick::SimObject {
