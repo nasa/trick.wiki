@@ -1,4 +1,4 @@
-#Building a Trick-based Cannonball Simulation
+# Building a Trick-based Cannonball Simulation
 
 In this and subsequent sections, we're going to build and run a Trick-based cannonball simulation.
 
