@@ -22,7 +22,7 @@ int cannon_analytic(CANNON*) ;
 #endif
 #endif
 ```
-**Listing 6 - `cannon_analytic.h`**
+**Listing 5 - `cannon_analytic.h`**
 
 ```c
 /*****************************************************************************
@@ -70,11 +70,7 @@ routine, there is nothing particularly special about `cannon_analytic()`. It is
 just another C function that will be compiled into an object. Later, with much
 magic, the object will be linked into a simulation executable.
 
-```bash
-% vi cannon_analytic.c
-```
-
-Type in the contents of **Listing 6** and save.
+Type in the contents of **Listings 5 & 6** and save.
 
 ### Cannonball Cleanup And Shutdown
 We vote for skipping the shutdown routine. Save your fingers some typing!
