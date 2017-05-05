@@ -1,5 +1,5 @@
 
-#Architecture of a Trick Simulation
+# Architecture of a Trick Simulation
 
 Trick builds computer simulations by combining Trick parts with the user-defined
 parts. The Trick parts add capabilities that are commonly needed in computer
@@ -28,7 +28,7 @@ data types, functions, and scheduling requirements of a simulation's models.
 This starts with the simulation definition file (S\_define), an example of which
 is shown below.
 
-###Example S_define File
+### Example S_define File
 
 ![](tutorial/images/S_define_pic.png)
 
@@ -41,7 +41,7 @@ simulation:
 * Job scheduling Specifications
 
 --
-###S_define Sections
+### S_define Sections
 
 At the top of the S_define file is a special comment block, containing a couple
 of TRICK keywords, followed by information in parentheses. 
