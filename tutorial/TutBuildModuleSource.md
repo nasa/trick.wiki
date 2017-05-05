@@ -7,6 +7,27 @@ In the case of our cannonball simulation, where there is an analytical solution,
 calculate the the cannonball state by simply evaluating 
 
 ```c
+/*************************************************************************
+PURPOSE: ( Cannon Analytic Model )
+**************************************************************************/
+#ifndef CANNON_ANALYTIC_H
+#define CANNON_ANALYTIC_H
+
+#include "cannon.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int cannon_analytic(CANNON*) ;
+#ifdef __cplusplus
+}
+#endif
+
+#endif
+```
+**Listing 6 - `cannon_analytic.h`**
+
+```c
 /*****************************************************************************
 PURPOSE:    ( Analytical Cannon )
 *****************************************************************************/
