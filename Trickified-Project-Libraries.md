@@ -1,8 +1,8 @@
 During a simulation build, Trick generates several rounds of files to support data recording, checkpointing, and Python access:
 
 * Trick generates `S_source.hh` from the `S_define`
-* ICG recursively builds a tree of all header files included from `S_source.hh` and generates an `io_*.cpp` and `*.i` file for each
-* SWIG converts all `*.i` to `py_*.cpp` files
+* ICG recursively builds a tree of all header files included from `S_source.hh` and generates an `io_*.cpp` and `py_*.i` file for each
+* SWIG converts all `py_*.i` to `py_*.cpp` files
 * Trick compiles all `io_*.cpp` and `py_*.cpp` files
 
 The time required grows with the number of included header files and can represent a significant portion of the build process. During subsequent builds, only headers files that have changed are reprocessed. However, `make clean` removes all of the generated files, so the next build will have to run the entire process again.
@@ -56,11 +56,13 @@ The result should be:
         Baz.hh
     trickified/
         S_source.hh
-        <b>libtrickified.a
+        <b>trickified.o
         build/
         python/</b></pre>
 
-`libtrickified.a` contains all of the `io_*.cpp` and `py_*.cpp` code. The name is configurable via the `TRICKIFY_LIB_NAME` variable, which can include directories, which will automatically be created if necessary. `build` contains a lot of ICG and SWIG artifacts. You can't change its name or location at this time, but it's useful to keep around as it will allow you to rebuild only the parts of the library that change in the future. `python` includes a bunch of crazily-named Python modules which serve as the input file interface to the content of the header files. You can configure its location via the `TRICKIFY_PYTHON_DIR` variable. Directories will be automatically created as needed.
+`trickified.o` contains all of the `io_*.cpp` and `py_*.cpp` code. The name is configurable via the `TRICKIFY_OBJECT_NAME` variable, which can include directories, which will automatically be created if necessary.  `build` contains a lot of ICG and SWIG artifacts. You can't change its name or location at this time, but it's useful to keep around as it will allow you to rebuild only the parts of the project that change in the future. `python` includes a bunch of crazily-named Python modules which serve as the input file interface to the content of the header files. You can configure its location via the `TRICKIFY_PYTHON_DIR` variable. Directories will be automatically created as needed.
+
+`trickified.o` is actually a partially-linked object, not a library like you might have been expecting. The linker only links in objects from a library that are known to be needed at link time. However, Trick uses `dlsym` to dynamically load symbols at run time, so the linker can't know which symbols will be needed. We could force it to link all the symbols with an option (that differs between Linux and Mac), but it's simpler to just build an object. The linker always links all the symbols in an object. The technical distinction is important, but you can still think of it as a library and everything will be ok.
 
 ## Simplify with a Makefile
 Let's be honest. You're not going to remember that command line. And who wants to type all that stuff every time? Let's do it once in our own makefile and just call `make` on that. It seems sensible to put this in the `trickified` directory right next to `S_source.hh`.
@@ -73,7 +75,7 @@ Let's be honest. You're not going to remember that command line. And who wants t
     trickified/
         <b>Makefile</b>
         S_source.hh
-        libtrickified.a
+        trickified.o
         build/
         python/</pre>
 
@@ -88,30 +90,26 @@ ifeq ($(wildcard $(TRICKIFY)),)
     $(error This makefile requires at least Trick 17.1)
 endif
 
-export TRICKIFY_LIB_NAME = libmyproject_trick.a
+export TRICKIFY_OBJECT_NAME = trickified_myproject.o
 export TRICKIFY_CXX_FLAGS = -I$(HOME)/myproject/include
 
 all:
         @$(MAKE) -s -f $(TRICKIFY)
 
 clean:
-        @rm -rf build python $(TRICKIFY_LIB_NAME)
+        @rm -rf build python $(TRICKIFY_OBJECT_NAME)
 ```
 
-Now just type `make` in `trickified` and everything is taken care of. I even added a check to make sure you're using a recent enough version of Trick. I've silenced a lot of make's output because I prefer to see echoed commands only when debugging, but you're welcome to get rid of the `@` and `-s` if you enjoy such verbosity.
+Now just type `make` in `trickified` and everything is taken care of. I even added a check to make sure you're using a recent enough version of Trick. I've silenced a lot of make's output because I prefer to see echoed commands only when debugging, but you're welcome to get rid of the `@` and `-s` if you enjoy such verbosity. Note that I've used `TRICKIFY_OBJECT_NAME` to rename the default `trickified.o` to something a little less generic. If you're following along, you can remove the `trickified.o` we built earlier.
 
 # Using a Trickified Project
-Using a project that's been Trickified is a lot like using any other external library, but there are a couple of extra things to take care of. Continuing with the example above, we would need to add the following to our sim's `S_overrides.mk`:
+Using a project that's been Trickified is a lot like using an external library, but there are a couple of extra things to take care of. Continuing with the example above, we would need to add the following to our sim's `S_overrides.mk`:
 
 ``` make
-ifeq ($(TRICK_HOST_TYPE), Linux)
-    TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(HOME)/myproject/trickified/libmyproject_trick.a -Wl,-no-whole-archive
-else ifeq ($(TRICK_HOST_TYPE), Darwin)
-    TRICK_USER_LINK_LIBS += -Wl,-force_load $(HOME)/myproject/trickified/libmyproject_trick.a
-endif
+TRICK_LDFLAGS += $(HOME)/myproject/trickified/trickified_myproject.o
 ```
 
-This line does two things. First, it links in the Trickified library directly, which is cleaner than using the `-L` and `-l` options. Second, it tells the linker to include all of the object files in the library instead of only the ones that it has determined are needed. This is necessary because Trick uses `dlsym` to dynamically load these objects on demand, so it is impossible to know at link time which ones are needed.
+This line links in the Trickified object directly, which is cleaner than using the `-L` and `-l` options. 
 
 ```make
 TRICK_EXT_LIB_DIRS += :$(HOME)/myproject/include
@@ -129,7 +127,7 @@ This line tells Trick where to find the Python modules generated by SWIG so that
 SWIG_FLAGS += -I$(HOME)/myproject/trickified
 ```
 
-This line tells Trick where to find the `*.i` files generated by ICG and should point to the directory containing `build`. These are necessary if any of your headers include headers from the Trickified library, which is likely, since you otherwise wouldn't be using it. It is a space-delimited list of options. Don't forget to prepend the path with `-I`.
+This line tells Trick where to find the `py_*.i` files generated by ICG and should point to the directory containing `build`. These are necessary if any of your headers include headers from the Trickified project, which is likely, since you otherwise wouldn't be using it. It is a space-delimited list of options. Don't forget to prepend the path with `-I`.
 
 ## Simplify Your Users' Lives
 While the above is sufficient to use a Trickified project, it's awfully inconvenient to have to add all that stuff to every sim's `S_overrides.mk`. Plus, there are probably more things that need to be added, like header paths and linker flags for any additional libraries on which the project depends. Your users will love your project even more if you provide them with a makefile they can simply include from their `S_overrides.mk`. And it's not just the users that benefit! You'll have to answer far fewer questions about why they can't get your project compiled into their sim if, when your project inevitably changes, all they have to do is pull down the new makefile instead of changing all of their `S_overrides.mk`. Everybody wins! Turning once again to our example, let's call the makefile `myproject.mk` and put it in the `trickified` directory. You may have a name or location that makes more sense for your project. Maybe you already have a `makefiles` directory, or maybe your project supports a number of third party tools and you have a directory for Trick support. But let's keep the example simple:
@@ -143,7 +141,7 @@ While the above is sufficient to use a Trickified project, it's awfully inconven
         Makefile
         <b>myproject.mk</b>
         S_source.hh
-        libtrickified.a
+        trickified_myproject.o
         build/
         python/</pre>
 
@@ -165,16 +163,11 @@ MYPROJECT_INCLUDE := -I$(MYPROJECT_HOME)/include
 TRICK_CFLAGS   += $(MYPROJECT_INCLUDE)
 TRICK_CXXFLAGS += $(MYPROJECT_INCLUDE)
 
-# Enable library support if Trick >= 17.1. Otherwise, let Trick generate all of the io_* and py_*
-# code as usual.
+# Enable Trickification support if Trick >= 17.1.
+# Otherwise, let Trick generate all of the io_* and py_* code as usual.
 ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
 
-    MYPROJECT_TRICK := $(MYPROJECT_HOME)/trickified/libmyproject_trick.a
-
-    # Make sure the user has built your library.
-    ifeq ($(wildcard $(MYPROJECT_TRICK)),)
-        $(error Trickified library must be built first. Run "make -C $(dir $(MYPROJECT_TRICK))")
-    endif
+    MYPROJECT_TRICK := $(MYPROJECT_HOME)/trickified/trickified_myproject.o
 
     # Tell Trick the headers at this location are part of a Trickified project
     TRICK_EXT_LIB_DIRS += :$(MYPROJECT_HOME)/include
@@ -182,16 +175,23 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
     # Tell Trick where to find the Python modules generated by SWIG
     TRICK_PYTHON_PATH += :$(MYPROJECT_HOME)/trickified/python
 
-    # Tell SWIG where to find *.i files
+    # Tell SWIG where to find py_*.i files
     SWIG_FLAGS += -I$(MYPROJECT_HOME)/trickified
 
-    # Link in the Trickified library
-    ifeq ($(TRICK_HOST_TYPE), Linux)
-        TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
-    else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
-    endif
+    # Link in the Trickified object
+    TRICK_LDFLAGS += $(MYPROJECT_TRICK)
+
+    # Append a prerequisite to the $(S_MAIN) target, causing the Trickified object
+    # to be built along with the sim if necessary
+    $(S_MAIN): $(MYPROJECT_TRICK)
+
 endif
+
+$(MYPROJECT_TRICK):
+	@$(MAKE) -s -C $(MYPROJECT_HOME)/trickified
+
+# Always check to see if the Trickified object needs to be updated
+.PHONY: $(MYPROJECT_TRICK)
 ```
 
 Now to use your project, all the user has to do is add one line to his `S_overrides.mk`:
@@ -202,70 +202,13 @@ include <myproject>/trickified/myproject.mk
 
 They'll have to replace `<myproject>` with the location to which they installed your project, of course. They might choose to hardcode the path or use a variable, but that's up to them.
 
-### Automatically Generate the Library
-Upon perusing the above makefile, you may have said, "Hey! If we detect that the user hasn't yet built the library, why don't we go ahead and do it for them?" Well, there's a reason you might not want to, but let's go ahead and do it first! To automatically build the Trickified library when necessary, we'll add a recipe for it, get rid of the check, and make the library a dependency of the `all` target:
-
-```make
-# We know this file's position relative to the root directory of the project, and MAKEFILE_LIST
-# will give us the full path to this file no matter where the user has installed this project.
-export MYPROJECT_HOME := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
-
-# Make MYPROJECT_HOME available to the sim at run time. This isn't necessary, but it can be useful
-# if your users need to reference something from your project at run time.
-TRICK_GTE_EXT += MYPROJECT_HOME
-
-# Specify include paths for your headers
-MYPROJECT_INCLUDE := -I$(MYPROJECT_HOME)/include
-
-# Users may set different flags for C and C++, so you should really modify both to be safe.
-TRICK_CFLAGS   += $(MYPROJECT_INCLUDE)
-TRICK_CXXFLAGS += $(MYPROJECT_INCLUDE)
-
-# Enable library support if Trick >= 17.1. Otherwise, let Trick generate all of the io_* and py_*
-# code as usual.
-ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
-
-    MYPROJECT_TRICK := $(MYPROJECT_HOME)/trickified/libmyproject_trick.a
-
-    # Tell Trick the headers at this location are part of a Trickified project
-    TRICK_EXT_LIB_DIRS += :$(MYPROJECT_HOME)/include
-
-    # Tell Trick where to find the Python modules generated by SWIG
-    TRICK_PYTHON_PATH += :$(MYPROJECT_HOME)/trickified/python
-
-    # Tell SWIG where to find *.i files
-    SWIG_FLAGS += -I$(MYPROJECT_HOME)/trickified
-
-    # Link in the Trickified library
-    ifeq ($(TRICK_HOST_TYPE), Linux)
-        TRICK_USER_LINK_LIBS += -Wl,-whole-archive $(MYPROJECT_TRICK) -Wl,-no-whole-archive
-    else ifeq ($(TRICK_HOST_TYPE), Darwin)
-        TRICK_USER_LINK_LIBS += -Wl,-force_load $(MYPROJECT_TRICK)
-    endif
-
-    # Append a prerequisite to the all target, causing the library to be built along with the sim
-    all: $(MYPROJECT_TRICK)
-
-endif
-
-$(MYPROJECT_TRICK):
-	@$(MAKE) -s -C $(MYPROJECT_HOME)/trickified
-
-.PHONY: $(MYPROJECT_TRICK)
-```
-
-Now when a user builds their sim, Trick will automatically build your library if necessary. The use of `.PHONY` allows us to also automatically _update_ the library when necessary. Without it, once your library has been built, `make` will see that it exists and never again run the rule to build it, even if the user has pulled down some new changes from your repository. However, there is a cost for this convenience.
-
-### Don't Automatically Generate the Library
-`trickify.mk` determines what parts, if any, of your library need to be rebuilt by running ICG. So if you want to build/update your library as part of a simulation build, ICG must be run on your project's `S_source.hh` _every time_. Now, before Trickification existed, Trick always ran ICG on all of the headers included by the `S_define` anyway, so this might not seem like a big deal. But remember that your project's `S_source.hh` includes most, if not all, of your headers, so ICG will be processing your entire project. Conversely, without Trickification, ICG will only process the headers explicitly included by the user. In either case, only the changes that ICG detects will be recompiled, but the detection itself does take some time. So there's a trade off. While it may be convenient to automatically build/update your library as part of a simulation build, you'll give up some of the reduced build time benefit that is the purpose of Trickification in the first place. The choice is yours!
-
 # You Still Need a Core Library
-Trickification is great and all, but it only builds the `io_*` and `py_*` code into a library. And because your project's headers are now under `TRICK_EXT_LIB_DIRS`, Trick won't be determining dependencies or building source code for those files. Trickification thus neccessitates that you build all of your source code into another library. There are plenty of internet tutorials available on that topic, so I won't be suggesting anything here. But once you've got that taken care of, you should incorporate it into your user-facing makefile just as you did the Trickified library. That is, add it to `TRICK_USER_LINK_LIBS` and make a recipe for it if you want to automatically build it as part of a simulation build.
+Trickification is great and all, but it only builds the `io_*` and `py_*` code into an object. And because your project's headers are now under `TRICK_EXT_LIB_DIRS`, Trick won't be determining dependencies or building source code for those files. Trickification thus neccessitates that you build all of your source code into a library. There are plenty of internet tutorials available on that topic, so I won't be suggesting anything here. But once you've got that taken care of, you should incorporate it into your user-facing makefile just as you did the Trickified object. That is, add it to `TRICK_LDFLAGS` and make a recipe for it if you want to automatically build it as part of a simulation build.
 
-# Distributing Your Library
-We're still working on how to distribute a precompiled Trickified library. The `%import` statements in the `*.i` files use absolute paths, so moving files after the library has been generated is a problem.
+# Distributing Your Object
+We're still working on how to distribute a precompiled Trickified object. The `%import` statements in the `py_*.i` files use absolute paths, so moving files after the object has been generated is a problem.
 
 # A Real Life Trickified Project
-Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core and Trickified library to be built/updated whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/core.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
+Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built/updated whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/core.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
 
 https://github.com/nasa/IDF

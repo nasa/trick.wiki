@@ -1,7 +1,7 @@
 ## Cannonball Simulation
 Now that you are a Trick user, you can begin creating simulations. In this
 tutorial, we are going to build a cannonball simulation. We will start out with
-non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
+a non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
 will make incremental improvements to our Trick-based simulation, introducing new
 concepts as we go.
 
@@ -13,7 +13,7 @@ The commands following `%` should typed in and executed.
 
 **Figure 1 Cannonball**
 
-Determine the trajectory and time of impact of a cannon ball that is fired from
+Determine the trajectory and time of impact of a cannon ball that is fired 
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
