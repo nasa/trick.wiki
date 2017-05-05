@@ -78,7 +78,12 @@ routine, there is nothing particularly special about `cannon_analytic()`. It is
 just another C function that will be compiled into an object. Later, with much
 magic, the object will be linked into a simulation executable.
 
-Type in the contents of **Listings 5 & 6** and save.
+```bash
+% cd $HOME/trick_sims/SIM_cannon_analytic/models/cannon/src
+% vi cannon_analytic.c
+```
+
+Type in the contents of **Listing 6** and save.
 
 ### Cannonball Cleanup And Shutdown
 We vote for skipping the shutdown routine. Save your fingers some typing!
