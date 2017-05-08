@@ -43,7 +43,10 @@ int cannon_deriv(CANNON*) ;
 #endif
 #endif
 ```
-
+```bash
+% cd SIM_cannon_integ/models/cannon/include
+% vi cannon_numeric.h <edit and save>
+```
 
 ### Creating a Derivative Class Job for the Cannonball Sim
 
