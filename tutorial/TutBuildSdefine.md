@@ -68,17 +68,12 @@ name following the `$TRICK_CFLAGS` path must be included.
 S_define. It includes predefined data types, variable definitions, and jobs the
 that provide standard Trick Simulation functionality.
 
-* `##include "cannon/include/cannon.h"` All classes or structures that
-are referenced in the `S_define` file must have the file that the class/structure
-is defined in listed with a `##include` statement.
-
-* `##include "cannon/include/cannon_proto.h"`
-The above `##include` file was created in section 3.4.7. It contains the
-prototypes of all of the C jobs. It is required to allow C++ access to the C
-functions referenced in the `S_define` file. You may also put the prototypes in
-the `S_define` block as shown below. But if you need to call any of the C
-functions from the input file then you must include the prototypes in a header
-file (the preferred method).
+* `##include "cannon/include/cannon_analytic.h"` The S_define must `##include`
+type definitions for all of the classes and structures that it uses. It also
+needs to include prototypes for all of the functions that it calls. You may also
+put the prototypes in the `S_define` block as shown below. But if you need to
+call any of the C functions from the input file then you must include the
+prototypes in a header file (the preferred method).
 
 ```c++
 /*********************************************************************
