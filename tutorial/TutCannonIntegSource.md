@@ -22,7 +22,7 @@ And then copy the sim directory.
 ```
 
 ### Create **cannon_numeric.h.**
-In this new simulation, cannon_numeric.h will replace cannon_analytic.h.
+In this new simulation, we're going to create two new functions. Our derivative job will be called `cannon_deriv`, and our integration job will be called `cannon_integ`. We'll put prototypes for these functions in `cannon_numeric.h`, which will replace `cannon_analytic.h`.
 ```c
 /*************************************************************************
 PURPOSE: ( Cannonball Numeric Model )
