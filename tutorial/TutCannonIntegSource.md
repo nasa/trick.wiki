@@ -130,6 +130,7 @@ int cannon_integ(CANNON* C) {
 ```
 
 ```bash
+% cd SIM_cannon_integ/models/cannon/src
 % vi cannon_integ.c
 ```
 
