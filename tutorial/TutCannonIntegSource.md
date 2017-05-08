@@ -21,8 +21,8 @@ And then copy the sim directory.
 % cp -r SIM_cannon_analytic SIM_cannon_integ
 ```
 
-Create cannon_numeric.h.
-
+### Create **cannon_numeric.h.**
+In this new simulation, cannon_numeric.h will replace cannon_analytic.h.
 ```c
 /*************************************************************************
 PURPOSE: ( Cannonball Numeric Model )
