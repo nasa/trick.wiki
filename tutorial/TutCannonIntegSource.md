@@ -21,6 +21,30 @@ And then copy the sim directory.
 % cp -r SIM_cannon_analytic SIM_cannon_integ
 ```
 
+Create cannon_numeric.h.
+
+```c
+/*************************************************************************
+PURPOSE: ( Cannonball Numeric Model )
+**************************************************************************/
+
+#ifndef CANNON_NUMERIC_H
+#define CANNON_NUMERIC_H
+
+#include "cannon.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int cannon_integ(CANNON*) ;
+int cannon_deriv(CANNON*) ;
+#ifdef __cplusplus
+}
+#endif
+#endif
+```
+
+
 ### Creating a Derivative Class Job for the Cannonball Sim
 
 In the case of the cannon ball sim, we are making numerous simplifications, like
