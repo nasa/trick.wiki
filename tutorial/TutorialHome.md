@@ -9,7 +9,7 @@
    tutorial.  This version does not use Trick.
 1. Build the cannon ball simulation using Trick.
    1. [Architecture of a Trick Simulation](TutTrickSimArch)<br>
-   Create the directories where the simulation will reside.
+   How the parts of a Trick simulation are assembled.
    1. [Create the Workspace](TutBuildCreateWorkspace)<br>
    Create the directories where the simulation will reside.
    1. [Cannon Header File](TutBuildHeaders)<br>
