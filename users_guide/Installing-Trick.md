@@ -193,19 +193,40 @@ Openmotif may install dependent packages that conflict with other installations,
 
 (Alex 12/20/16, What is this?  We don't need to do this if udunits is installed with brew. ) You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
 
-#### Windows 10
+#### Windows 10 (Creator's Update spring 2017)
 
-After installing the Windows subsystem for Linux the Trick, minus our java GUIs will compile and run under Windows.
+Trick runs with the Creator's Update, build 10.0.15063.
 
-All packages required for Trick may be installed through apt-get.
+1.  Set up Windows Subsystem for Linux following these instructions: https://msdn.microsoft.com/en-us/commandline/wsl/install_guide
 
+2. Open a bash shell and install the following packages.
 ```bash
 # These apt get commands can be combined as one
-sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
+sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
  libmotif-common libmotif-dev make python2.7-dev swig zlib1g-dev
-sudo apt-get install llvm llvm-dev clang libclang-dev
-sudo apt-get install libudunits2-dev
+sudo apt install llvm llvm-dev clang libclang-dev
+sudo apt install libudunits2-dev
 ```
+3.  Install Java JDK 1.8 through the ppa repository
+```bash
+sudo apt-add-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt intssall oracle-java8-installer
+```
+
+4. Install an X-windows server.  Xming works, found at https://sourceforge.net/projects/xming/?source=typ_redirect
+
+5. Ensure hostname resolves to an address.  
+```bash
+# Get name of machine
+hostname
+# Get IP of name
+hostname -i
+# If hostname -i returns an error find IP address
+ifconfig
+```
+
+Add an entry to /etc/hosts to associate IP address to hostname <code>numeric.ip.address hostname</code>
 
 ### Trick Installation
 
