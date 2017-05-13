@@ -224,9 +224,9 @@ hostname
 hostname -i
 # If hostname -i returns an error find IP address
 ifconfig
+# Add an entry to /etc/hosts to associate IP address to hostname "numeric.ip.address hostname"
+sudo <edit_cmd> /etc/hosts
 ```
-
-Add an entry to /etc/hosts to associate IP address to hostname <code>numeric.ip.address hostname</code>
 
 ### Trick Installation
 
