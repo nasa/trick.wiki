@@ -15,5 +15,5 @@ Before you can begin this tutorial, you logically must first install Trick. Foll
 
 and then come back to the tutorial to continue.
 
-|[TOC](TutorialHome)|[Next: **Trickless Cannonball Simulation**](Tutorial-Trickless-Cannonball-Simulation)|
-|---|---|
+|[Previous](TutorialHome)|[TOC](TutorialHome)|[Next: **Installing Trick**](TutInstallingTrick)|
+|---|---|---|
