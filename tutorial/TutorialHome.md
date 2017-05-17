@@ -1,5 +1,5 @@
 # Getting Started, Compile and Run a simulation
-1. [Tutorial Introduction](TutIntroduction)<br>
+1. [Tutorial Introduction](Tutorial-Introduction)<br>
    An introduction to Trick  and a bit of trivia.
 1. [Installing Trick](TutInstallingTrick)<br>
    This tutorial walks you through installing Trick and setting up the Trick
