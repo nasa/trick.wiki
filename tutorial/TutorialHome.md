@@ -4,7 +4,7 @@
 1. [Installing Trick](TutInstallingTrick)<br>
    This tutorial walks you through installing Trick and setting up the Trick
    environment.
-1. [Cannonball Simulation without Trick](TutCannonballWithoutTrick)<br>
+1. [Trickless Cannonball Simulation](Tutorial:-Trickless-Cannonball-Simulation)<br>
    This tutorial introduces the cannon ball simulation used through the
    tutorial.  This version does not use Trick.
 1. Build the cannon ball simulation using Trick.
