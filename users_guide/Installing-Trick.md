@@ -207,7 +207,7 @@ sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
 sudo apt install llvm llvm-dev clang libclang-dev
 sudo apt install libudunits2-dev
 ```
-3.  Install Java JDK 1.8 through the ppa repository
+3.  Install Java JDK 8 through the ppa repository
 ```bash
 sudo apt-add-repository ppa:webupd8team/java
 sudo apt-get update
