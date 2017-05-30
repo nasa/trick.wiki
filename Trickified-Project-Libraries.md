@@ -209,6 +209,6 @@ Trickification is great and all, but it only builds the `io_*` and `py_*` code i
 We're still working on how to distribute a precompiled Trickified object. The `%import` statements in the `py_*.i` files use absolute paths, so moving files after the object has been generated is a problem.
 
 # A Real Life Trickified Project
-Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built/updated whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/trickified.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
+Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built if they don't already exist whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/trickified.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
 
 https://github.com/nasa/IDF
