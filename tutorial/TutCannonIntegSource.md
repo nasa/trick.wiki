@@ -21,6 +21,34 @@ And then copy the sim directory.
 % cp -r SIM_cannon_analytic SIM_cannon_integ
 ```
 
+### Create **cannon_numeric.h.**
+In this new simulation, we're going to create two new functions, 1) `cannon_deriv()` [our derivative job], 2) `cannon_integ ()` [our integration job]. We'll put prototypes for each these functions into `cannon_numeric.h`. This new header file which will replace `cannon_analytic.h`.
+
+```c
+/*************************************************************************
+PURPOSE: ( Cannonball Numeric Model )
+**************************************************************************/
+
+#ifndef CANNON_NUMERIC_H
+#define CANNON_NUMERIC_H
+
+#include "cannon.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int cannon_integ(CANNON*) ;
+int cannon_deriv(CANNON*) ;
+#ifdef __cplusplus
+}
+#endif
+#endif
+```
+```bash
+% cd SIM_cannon_integ/models/cannon/include
+% vi cannon_numeric.h <edit and save>
+```
+
 ### Creating a Derivative Class Job for the Cannonball Sim
 
 In the case of the cannon ball sim, we are making numerous simplifications, like
@@ -33,8 +61,7 @@ use Trick, it should be fine.
 /*********************************************************************
   PURPOSE: ( Trick integration )
 *********************************************************************/
-#include "cannon/include/cannon.h"
-#include "cannon/include/cannon_proto.h"
+#include "../include/cannon_numeric.h"
 #include <math.h>
 
 int cannon_deriv(CANNON* C) {
@@ -73,8 +100,7 @@ won't be pretty.
 *********************************************************************/
 #include <stddef.h>
 #include "trick/integrator_c_intf.h"
-#include "cannon/include/cannon.h"
-#include "cannon/include/cannon_proto.h"
+#include "../include/cannon_numeric.h"
 
 int cannon_integ(CANNON* C) {
     int ipass;
@@ -108,27 +134,10 @@ int cannon_integ(CANNON* C) {
 ```
 
 ```bash
+% cd SIM_cannon_integ/models/cannon/src
 % vi cannon_integ.c
 ```
 
-### Update `cannon_proto.h` File
-
-Because we've created two new functions, we need to add their prototypes to our
-`cannon_proto.h` file.
-
-```bash
-% cd ../include
-% vi cannon_proto.h
-```
-
-Delete or comment-out the prototype: `int cannon_analytic(CANNON*);`
-
-Then, add the following two lines into `cannon_proto.h` just above `int cannon_default_data(CANNON*);`
-
-```c
-int cannon_integ(CANNON*) ;
-int cannon_deriv(CANNON*) ;
-```
 
 |[Previous](TutStatePropagation)|[TOC](TutorialHome)|[Next:](TutCannonIntegSdefine)|
 |---|---|---|

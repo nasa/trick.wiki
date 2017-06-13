@@ -6,7 +6,8 @@
 3.1 [Model Source Code](Model-Source-Code)  
 3.2 [Environment Variables](Environment-Variables)  
 3.3 [Simulation Definition File (S_define)](Simulation-Definition-File)  
-3.4 [Making the Simulation](Making-the-Simulation)
+3.4 [Making the Simulation](Making-the-Simulation)  
+3.5 [Trickified Project Libraries](Trickified-Project-Libraries)
 
 4 [Running a Simulation](Running-a-Simulation)  
 4.1 [Input File](Input-File)  

@@ -148,18 +148,21 @@ While the above is sufficient to use a Trickified project, it's awfully inconven
 Here's the contents of `myproject.mk`. It's everything from the previous section plus some other things you might find useful.
 
 ```make
-# We know this file's position relative to the root directory of the project, and MAKEFILE_LIST
-# will give us the full path to this file no matter where the user has installed this project.
+# We know this file's position relative to the root directory of the project,
+# and MAKEFILE_LIST will give us the full path to this file no matter where the
+# user has installed this project.
 export MYPROJECT_HOME := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 
-# Make MYPROJECT_HOME available to the sim at run time. This isn't necessary, but it can be useful
-# if your users need to reference something from your project at run time.
+# Make MYPROJECT_HOME available to the sim at run time. This isn't necessary,
+# but it can be useful if your users need to reference something from your
+# project at run time.
 TRICK_GTE_EXT += MYPROJECT_HOME
 
 # Specify include paths for your headers
 MYPROJECT_INCLUDE := -I$(MYPROJECT_HOME)/include
 
-# Users may set different flags for C and C++, so you should really modify both to be safe.
+# Users may set different flags for C and C++, so you should really modify both
+# to be safe.
 TRICK_CFLAGS   += $(MYPROJECT_INCLUDE)
 TRICK_CXXFLAGS += $(MYPROJECT_INCLUDE)
 
@@ -181,17 +184,14 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
     # Link in the Trickified object
     TRICK_LDFLAGS += $(MYPROJECT_TRICK)
 
-    # Append a prerequisite to the $(S_MAIN) target, causing the Trickified object
-    # to be built along with the sim if necessary
+    # Append a prerequisite to the $(S_MAIN) target, causing the Trickified
+    # object to be built along with the sim if necessary
     $(S_MAIN): $(MYPROJECT_TRICK)
 
 endif
 
 $(MYPROJECT_TRICK):
-	@$(MAKE) -s -C $(MYPROJECT_HOME)/trickified
-
-# Always check to see if the Trickified object needs to be updated
-.PHONY: $(MYPROJECT_TRICK)
+        @$(MAKE) -s -C $(MYPROJECT_HOME)/trickified
 ```
 
 Now to use your project, all the user has to do is add one line to his `S_overrides.mk`:
@@ -209,6 +209,6 @@ Trickification is great and all, but it only builds the `io_*` and `py_*` code i
 We're still working on how to distribute a precompiled Trickified object. The `%import` statements in the `py_*.i` files use absolute paths, so moving files after the object has been generated is a problem.
 
 # A Real Life Trickified Project
-Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built/updated whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/core.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
+Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built if they don't already exist whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/trickified.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
 
 https://github.com/nasa/IDF

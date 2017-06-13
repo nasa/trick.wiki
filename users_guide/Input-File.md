@@ -271,7 +271,7 @@ Python scoping rules.  Shortcut variable names may be created to reference simul
 my_position = ball.obj.state.output.position
 
 my_position[0] = 4.5
-my_postion [1] = 6.7
+my_position[1] = 6.7
 
 print ball.obj.state.output_position
 # printout would read "4.5, 6.7"
