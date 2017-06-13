@@ -24,7 +24,7 @@ we've defined, a **dynamic-event**. To find dynamic-events, we use
 
 ## Dynamic Event Jobs
 
-A dynamic-event job is called periodically, after after each integration step.
+A dynamic-event job is called periodically, after each integration step.
 Its job is to detect when the simulation state crosses a user-defined
 event boundary, to take control of integration to find the exact event state
 and time, and finally to perform some action as a result. It does
@@ -88,10 +88,11 @@ the event state, and the sign of the error should indicate which side of the
 boundary the given state is on. An error-value of 0 should indicate that the
 given state is the same as the event state.
 
-In our ```cannon_impact``` function above, the assignment 
+In our ```cannon_impact``` function above, the assignment
 ```C->rf.error = C->pos[1] ;``` defines our cannonball's event boundary, that
-is, the ground. When ```C->pos[1]``` is positive, the ball is above the ground.
-When negative, it's below the ground. When zero, it's at the ground's surface.
+is, the surface of the ground. When ```C->pos[1]``` is positive, the ball is
+above the surface. When negative, it's below the surface. When zero, it's at
+the surface.
 
 * ```REGULA_FALSI.mode```
 
