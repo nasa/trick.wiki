@@ -34,9 +34,10 @@
 1. [View Variables while Simulation is Running](TutTV)<br>
    View Variables as they change while the simulation is running.
 
-# Using Numerical Integration
+# Numerical Integration
 
-Use numerical integration to calculate the velocity and position of the cannon ball. This section continues building on the simulation built in the Getting Started section.
+Use numerical integration to calculate the velocity and position of the cannon ball.
+This section continues building on the simulation built in the Getting Started section.
 
 1. [State Propagation with Numerical Integration](TutStatePropagation)<br>
    Learn how Trick propagates the state of the simulation using numerical integration.
@@ -48,6 +49,11 @@ Use numerical integration to calculate the velocity and position of the cannon b
    Update the Cannon input file to use a numerical integrator.
 1. [Running The Cannonball With Trick Integration](TutCannonIntegRun)<br>
    Run the simulation using a numerical integrator.
+
+# Dynamic Events
+
+1. [Modeling Contact Events](TutDynamicEvents)<br>
+   Learn how Trick finds contact events between state integration steps.
 
 # TO BE CONTINUED ...
 
