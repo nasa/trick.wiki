@@ -118,7 +118,7 @@ crossed from positive to negative.
 So, in our cannon ball simulation, we could set ```C->rf.mode``` to
 ```Decreasing``` to explicitly indicate that the only events we care about are
 positive to negative boundary crossings. Or, we could just let the mode default
-to ```Any```, because the cannonball will never start below the ground.
+to ```Any```, because the cannonball doesn't start below the ground.
 
 * ```REGULA_FALSI.error_tol```
 
