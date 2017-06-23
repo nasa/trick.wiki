@@ -211,7 +211,7 @@ sudo apt install libudunits2-dev
 ```bash
 sudo apt-add-repository ppa:webupd8team/java
 sudo apt-get update
-sudo apt intssall oracle-java8-installer
+sudo apt install oracle-java8-installer
 ```
 
 4. Install an X-windows server.  Xming works, found at https://sourceforge.net/projects/xming/?source=typ_redirect
