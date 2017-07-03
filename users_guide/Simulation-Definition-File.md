@@ -75,7 +75,7 @@ linked into the simulation.  These dependencies differ from the ones found in th
 code in that they are the full relative path to the actual source code file, not the resulting object file.
 CP also looks for old style default data files.  Each default data entry has 3 fields, the structure type, the
 instance name, and the relative path to the default data file.  CP will read in the default data file
-substituting each occurance of the structure type in the file with the instance name.  All of the default
+substituting each occurrence of the structure type in the file with the instance name.  All of the default
 data files are concatenated to the S_default.dat file.
 
 #### S_define Library Dependencies
@@ -138,7 +138,7 @@ may be public, protected, or private within the sim object.  Standard C++ privac
 all data with the sim object. Sim object protected and private data will not be accessible to the input
 processor.
 
-Intrisic types are allowed as sim object data members.
+Intrinsic types are allowed as sim object data members.
 
 ### Job Declarations
 
@@ -194,14 +194,14 @@ braces.  In the input file, you may then operate on the tag.  All jobs with the 
 modified in the same manner.  For example, if jobA and jobB are tagged BLUE, the input file may
 have a statement:
 
-```
+```python
 trick.add_read(13.0, """trick.exec_set_job_cycle("BLUE" , 0.001)""")
 ```
 
 This will change the frequency of the jobs to 1 millisecond.  You might also disable the jobs
 tagged BLUE with the following:
 
-```
+```python
 trick.add_read(10.0, """trick.exec_set_job_onoff("BLUE" , False)""")
 ```
 
@@ -332,12 +332,12 @@ that initialization job return values are NOT checked by the executive.
 
 ##### Job Name
 
-This field specifies the job name of the job as defined in the job~@~Ys source code.
+This field specifies the job name of the job as defined in the job’s source code.
 
 C function and C++ member functions can be called as a jobs. Here is a quick example of a C and C++ 
 calls.
 
-```
+```C++
 %{
 extern "C" {
     c_function() ;
@@ -376,7 +376,7 @@ can specify a new set of scheduled loop job classes. Job classes that are eligib
 are listed in Table SD_1 between automatic and automatic_last inclusive. The order they are shown
 in the table is the default ordering.
 
-```
+```C++
 job_class_order {
    my_job_class_1 ;
    my_job_class_2 ;
@@ -387,18 +387,18 @@ job_class_order {
 
 ### Simulation Object C++ properties
 
-Sim objects are C++ objects.  They posess all of the capabilities of C++ objects.  This section
+Sim objects are C++ objects.  They possess all of the capabilities of C++ objects.  This section
 describes how to use some C++ features with sim objects.
 
 #### Simulation Object Instantiations
 
 ##### Multiple Instantiations
 
-Sim objects are instatiated within the S_define file. They are regular class objects, and as such
+Sim objects are instantiated within the S_define file. They are regular class objects, and as such
 are treated that way.  Sim objects may be multiply instantiated.  Multiply instantiated sim objects
 works with both C and C++ models contained within the sim object.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
  public:
     Ball obj ;
@@ -419,13 +419,13 @@ ballSimObject ball2 ;
 ##### Sim Object Constructor Arguments and Initializer Lists
 
 Sim objects instantiations may take arguments.  These arguments may be used in the sim object's
-initialzation list.  An initialization list constructs member variables of the class.  They
+initialization list.  An initialization list constructs member variables of the class.  They
 are listed as a comma separated list after the declaration of a constructor.  Arguments passed
 to the sim object constructor may be passed onto member variable constructors.
 
 C structures may be zeroed out when included in the sim object's initialization list.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
  public:
     Ball obj ;
@@ -445,7 +445,7 @@ ballSimObject ball(5) ;
 Arguments to sim objects may also be used to control job execution.  Most items in the job
 specification may be set to the value of an argument.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
  public:
     Ball obj ;
@@ -469,7 +469,7 @@ Sim objects may define multiple constructors.  Each constructor may define diffe
 parameters or even an entirely different set of jobs.  Arguments to the sim object
 instantiation determine which sim object constructor and which jobs are run.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
  public:
     Ball obj ;
@@ -495,7 +495,7 @@ ballSimObject ball2( "default_data" ) ;
 Sim objects may inherit from other sim objects.  Jobs in the derived class will be run after those
 of the base sim object class.  Both C and C++ jobs may be inherited.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
  public:
     Ball obj ;
@@ -520,7 +520,7 @@ anotherBallSimObject ball() ;
 Polymorphism can be used to dynamically set objects at initialization or even change object types
 during runtime.  Given an abstract class and two derived classes:
 
-```
+```C++
 class Ball {
     public:
         virtual void print_type() = 0 ;
@@ -539,7 +539,7 @@ class Soccerball : public Ball {
 
 We may use a Ball base pointer in the S_define.
 
-```
+```C++
 class ballSimObject : public Trick::SimObject {
     public:
         Ball * ball_ptr ;
@@ -551,12 +551,12 @@ class ballSimObject : public Trick::SimObject {
 ballSimObject ball ;
 ```
 
-ball_ptr is not instantiated when the simulation is compiled.  If nothing is assigned to ball_ptr
-before the first scheduled call of ball_ptr->print_type() then the call will fail and the sim
-will core.  We can allocate ball_ptr in the input file.  We can even change ball_ptr in the
+`ball_ptr` is not instantiated when the simulation is compiled.  If nothing is assigned to `ball_ptr`
+before the first scheduled call of `ball_ptr->print_type()` then the call will fail and the sim
+will core.  We can allocate `ball_ptr` in the input file.  We can even change `ball_ptr` in the
 middle of the simulation.
 
-```
+```python
 ball.ball_ptr = trick.TMM_declare_var_s("Soccerball[1]")
 trick.add_read(20.0 , """ball.ball_ptr = trick.TMM_declare_var_s("Baseball[1]")""")
 ```
@@ -580,7 +580,7 @@ integrate <integrator_name> (<integration_dt>) <sim_object_name> [,<sim_object_n
 
 An alternative instantiation syntax which is pure C++ is of the form:
 
-```
+```C++
 IntegLoopSimObject <integrator_name> (<integration_dt>, <sim_object_name> [,<sim_object_name_n>], NULL ) ;
 ```
 
@@ -591,21 +591,21 @@ cycle time in seconds. At least one sim object name must be specified followed b
 of additional sim object names separated by commas. An S_define can have at most one integrate
 statement per sim object, and at least one integrate statement for all sim objects.
 
-@section LEVEL3 Parameter Collection Mechanism
+### Parameter Collection Mechanism
 
 The parameter collection mechanism is probably the most difficult capability of the CP to 
 understand and utilize. This capability is useful when the user wants a single job to handle
-~@~Xn~@~Y number (either a known or unknown ~@~Xn~@~Y) of parameters of the same type. The parameter
+`n` number (either a known or unknown `n`) of parameters of the same type. The parameter
 collection mechanism is an alternative for a variable calling argument list The collection
 mechanism syntax in the S_define file is as follows:
 
-```
+```C++
 collect <reference> = { } ;
 ```
 
 or
 
-```
+```C++
 collect <reference> = { <reference_1> [,<reference_n>] } ;
 ```
 
@@ -614,7 +614,7 @@ be put in a create_connections section of the S_define file.  The advantage of t
 method is that not all of the collects must be listed in a single collect statement.
 This function call syntax may also be used in the input file to add collects at runtime.
 
-```
+```C++
 void create_connections() {
     reference = add_collect( reference , reference_1 ) ;
     reference = add_collect( reference , reference_2 ) ;
@@ -633,7 +633,7 @@ The collect statements in the S_define file must be supported by source code imp
 the math model developer. This collect support code can reside in any function in the simulation,
 including functions that are not listed in the S_define file. In general, for every collect
 statement in the S_define file, there are two places where source code must be developed: a
-data structure definition file (*.h) and a function source file (*.c).
+data structure definition file (`*.h`) and a function source file (`*.c`).
 
 As a real world example, orbital dynamics can include a large number of environmental effects
 for high precision state propagation, or a small number of effects for general purpose state
@@ -641,14 +641,14 @@ propagation. A spacecraft EOM derivative module should be designed to include an
 combination of known and unknown (future) effects. A low fidelity parameter collection for
 external torques on the spacecraft might look like:
 
-```
+```C++
 collect shuttle.orbital.rotation.external_torque[0] = {
             shuttle.aero.out.torque[0] } ;
 ```
 
 A higher fidelity parameter collection might look like:
 
-```
+```C++
 collect shuttle.orbital.rotation.external_torque[0] = {
             shuttle.aero.out.torque[0] ,
             shuttle.grav.out.gravity_gradient_torque[0] ,
@@ -657,7 +657,7 @@ collect shuttle.orbital.rotation.external_torque[0] = {
 
 For those cases when there are no parameters to collect:
 
-```
+```C++
 collect shuttle.orbital.rotation.external_torque[0] = { } ;
 ```
 
@@ -667,10 +667,12 @@ derivative module. Note that all parameters listed must be of the same type and 
 
 To use the parameter collection mechanism of the S_define file, the developer must perform three tasks:
 
-1 from the example above, the external_torque parameter must be declared in its data structure
-   definition file as a two dimensional void pointer, i.e. void ** external_torque ;,
-1 a loop must be placed in the derivative module which accesses the collected parameters, and
-1 the parameter collection statement must be added to the S_define.
+1. from the example above, the external_torque parameter must be declared in its data structure
+   definition file as a two dimensional void pointer, i.e. `void ** external_torque ;`,
+
+2. a loop must be placed in the derivative module which accesses the collected parameters, and
+
+3. the parameter collection statement must be added to the S_define.
 
 The external_torque parameter must be declared as a two dimensional void pointer for two reasons.
 First, the void type is not processed by the ICG. This means that this parameter cannot be recorded
@@ -686,9 +688,9 @@ To make the collection mechanism work, the developer must add specific collectio
 their module. For the above example, the derivative module code might look like the following; the
 text in bold indicates code which will be unchanged regardless of the parameters being collected:
 
-```
-#include ~@~\dynamics/v2/dynamics.h~@~]
-#include ~@~\sim_services/include/collect_macros.h~@~]
+```C++
+#include "dynamics/v2/dynamics.h"
+#include "sim_services/include/collect_macros.h"
 
 int derivative_job( DYN_ROT * R ) {
 
@@ -720,15 +722,17 @@ int derivative_job( DYN_ROT * R ) {
 
 Several aspects of this example code which need mentioning are listed below.
 
-1 A local pointer parameter must be declared of the same type as the parameters being
+1. A local pointer parameter must be declared of the same type as the parameters being
    collected, in this case the parameters being collected are double precision; hence,
-   double **collect ;.
-1 The shuttle.orbital.rotation.external_torque (actually a void**) is typecast as a
-   double** and assigned to the local variable: collect = (double**)R->external_torque ;.
-1 The number of parameters collected is saved in the first eight bytes before the
-   address to the external_torque parameter. The conditional statement of the for loop
-   demonstrates how the number of collected parameters is retrieved: NUM_COLLECT(collect).
-1 This example, and all other collection mechanism code implementations, assume the
+   `double **collect ;`.
+
+2. The `shuttle.orbital.rotation.external_torque` (actually a `void**`) is typecast as a
+   `double**` and assigned to the local variable: `collect = (double**)R->external_torque ;`.
+
+3. The number of parameters collected is saved in the first eight bytes before the
+   address to the `external_torque` parameter. The conditional statement of the for loop
+   demonstrates how the number of collected parameters is retrieved: `NUM_COLLECT(collect)`.
+4. This example, and all other collection mechanism code implementations, assume the
    developer knows the type and array size of the parameters being collected. In this
    example, the parameters collected were single dimensioned double precision arrays with
    three elements per array.
@@ -745,7 +749,7 @@ arbitrary code may be added to the create_connections section.
 There may be multiple create_connection sections in the S_define file.  They will be
 concatenated together in the order they appear in the S_define file.
 
-```
+```C++
 class AsimObject : public Trick::SimObject {
     public:
         modelA a ;
