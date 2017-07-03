@@ -12,7 +12,7 @@ Models written in other languages may be included in the simulation. It is possi
 
 Trick processes header files in order to auto generate IO source code for the simulation. IO source code is the heart of how Trick does its input processing. The following describes the syntax for a header file.
 
-```
+```C++
 /* [TRICK_HEADER]
 PURPOSE:
     (Purpose statement.)
@@ -77,17 +77,17 @@ class <class_name> {
 ```
 ##### Comment Header
 
-The Trick comment header, which is optional, begins with /* PURPOSE:. Within the Trick comment header, the PROGRAMMERS, REFERENCES, ASSUMPTIONS AND LIMITATIONS and ICG are optional entries. Since parentheses, (), are used to delineate fields within the comment header, parentheses are not allowed as characters within the comment fields. Any other formatted comments may appear before and/or after the Trick comment header.
+The Trick comment header, which is optional, begins with `/* PURPOSE:`. Within the Trick comment header, the `PROGRAMMERS`, `REFERENCES`, `ASSUMPTIONS AND LIMITATIONS` and `ICG` are optional entries. Since parentheses, (), are used to delineate fields within the comment header, parentheses are not allowed as characters within the comment fields. Any other formatted comments may appear before and/or after the Trick comment header.
 
-###### C++ Language Override, "LANGUAGE: (C++)"
+###### C++ Language Override, `LANGUAGE: (C++)`
 
-If a header file has a C++ extension (e.g *.hh ) Trick’s parsers will realize that it is a C++ file and handle it appropriately. If the extension is *.h, Trick will assume it is a C file (not C++). If you want to make a C++ header file name with the *.h extension, you must explicitly tell Trick it is a C++ file with the LANGUAGE: (C++) declaration in the Trick comment header.
+If a header file has a C++ extension (e.g *.hh ) Trick’s parsers will realize that it is a C++ file and handle it appropriately. If the extension is *.h, Trick will assume it is a C file (not C++). If you want to make a C++ header file name with the *.h extension, you must explicitly tell Trick it is a C++ file with the `LANGUAGE: (C++)` declaration in the Trick comment header.
 
-###### Telling ICG to ignore this header file, "ICG: (No)"
+###### Telling ICG to ignore this header file, `ICG: (No)`
 
-If ICG: (No) is in the comment header, Trick will not to process the header. This is useful if the header contains anything that Trick cannot process, or if the programmer wishes Trick to skip this header. For skipping entire sets of headers, see next item.
+If `ICG: (No)` is in the comment header, Trick will not to process the header. This is useful if the header contains anything that Trick cannot process, or if the programmer wishes Trick to skip this header. For skipping entire sets of headers, see next item.
 
-If ICG: (Nocomment) is in the comment header, Trick will not process any comments within the file. This option is useful if the user wants ICG to process the file but the file does not have comments that are Trick compliant.
+If `ICG: (Nocomment)` is in the comment header, Trick will not process any comments within the file. This option is useful if the user wants ICG to process the file but the file does not have comments that are Trick compliant.
 
 ###### Library Dependencies
 
@@ -111,7 +111,7 @@ For example, for a file this.c which calls
 * a function in a user object library my_library/libdog.a
 * a function foo.c
 
-The LIBRARY DEPENDENCY field might look like this:
+The `LIBRARY DEPENDENCY` field might look like this:
 
 ```
 LIBRARY DEPENDENCY:
@@ -132,11 +132,11 @@ If you use a relative path to the library, Trick will search the TRICK_CFLAGS fo
 
 `* <libraryname>.a`
 
-If you do NOT specify a relative path, Trick will NOT build the library for you. It will simply search your -L paths in your TRICK_USER_LINK_LIBS for the library. If found, it will link the library into the simulation.
+If you do NOT specify a relative path, Trick will NOT build the library for you. It will simply search your -L paths in your `TRICK_USER_LINK_LIBS` for the library. If found, it will link the library into the simulation.
 
-You may also have Trick link in a shared (lib*.so) library. You must supply the *.so extension. Trick will not automatically build a shared library, but it is smart enough to use it during link time.
+You may also have Trick link in a shared (`lib*.so`) library. You must supply the `*.so` extension. Trick will not automatically build a shared library, but it is smart enough to use it during link time.
 
-The LIBRARY DEPENDENCY field also handles the #ifdef, #else and #endif statements such that different object files and libraries may be linked for different cases. The previous example might look like this:
+The LIBRARY DEPENDENCY field also handles the `#ifdef`, `#else` and `#endif` statements such that different object files and libraries may be linked for different cases. The previous example might look like this:
 
 ```
 LIBRARY DEPENDENCY:
@@ -153,31 +153,31 @@ LIBRARY DEPENDENCY:
 
 Best practice is to add library dependencies for source code files for prototypes listed in the header.
 
-###### ICG_IGNORE_TYPES
+###### `ICG_IGNORE_TYPES`
 
-The ICG IGNORE TYPES field lists the structs or classes to be ignored. Any parameters of this type or inherited from are ignored. The ICG IGNORE TYPES field only valid for the current file. It does not extend to included header files.
+The `ICG IGNORE TYPES` field lists the structs or classes to be ignored. Any parameters of this type or inherited from are ignored. The `ICG IGNORE TYPES` field only valid for the current file. It does not extend to included header files.
 
-###### PYTHON_MODULE
+###### `PYTHON_MODULE`
 
-Specifying a python_module name will place any class/struct and function definitions in this header file in a python module of the same name. All classes and functions are flattened into the python trick namespace by default. This capability allows users to avoid possible name collisions between names when they are flattened.
+Specifying a `python_module` name will place any class/struct and function definitions in this header file in a python module of the same name. All classes and functions are flattened into the python `trick` namespace by default. This capability allows users to avoid possible name collisions between names when they are flattened.
 
 ##### Compiler Directives
 
-Trick handles all compiler directives (#if, #ifdef, #endif, #define, #include, etc.) ICG also uses the -D and -U command line arguments for defines and undefines, respectively.
+Trick handles all compiler directives (`#if`, `#ifdef`, `#endif`, `#define`, `#include`, etc.) ICG also uses the -D and -U command line arguments for defines and undefines, respectively.
 
 ##### trick_parse
 
-The trick_parse directive is a doxygen style field serving the same functionality as the PURPOSE keyword and ICG: (No).  The trick_parse directive like all doxygen style directives are prefixed with either a "\" or an "@" character.
+The trick_parse directive is a Doxygen style field serving the same functionality as the `PURPOSE` keyword and `ICG: (No)`.  The trick_parse directive like all Doxygen style directives are prefixed with either a `\` or an `@` character.
 
-@trick_parse(everything):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment, and treat all comments following variable definitions as Trick comments.
+`@trick_parse(everything)`:  Treat this comment as the Trick header comment.  Search for library dependencies in this comment, and treat all comments following variable definitions as Trick comments.
 
-@trick_parse(attributes):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Create I/O attributes for the classes and structures in the file, but do not read comments following variable definitions.
+`@trick_parse(attributes)`:  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Create I/O attributes for the classes and structures in the file, but do not read comments following variable definitions.
 
-@trick_parse(dependencies_only):  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Do not process the file any further.
+`@trick_parse(dependencies_only)`:  Treat this comment as the Trick header comment.  Search for library dependencies in this comment.  Do not process the file any further.
 
-##### trick_exclude_typename
+##### `trick_exclude_typename`
 
-@trick_exclude_typename(type) is equivalent to ICG_IGNORE_TYPES in a doxygen style field. The trick_exclude field lists the structs or classes to be ignored.  Multiple trick_exclude_typename fields may be used to ignore multiple types.
+`@trick_exclude_typename(type)` is equivalent to `ICG_IGNORE_TYPES` in a Doxygen style field. The `trick_exclude` field lists the structs or classes to be ignored.  Multiple `trick_exclude_typename` fields may be used to ignore multiple types.
   
 ##### Enumerated Type Definitions
 
@@ -187,7 +187,7 @@ An example follows:
 
 a.h
 
-```
+```C
 typedef enum {
    FIRST_ENUM = 45
 } A_ENUM ;
@@ -195,7 +195,7 @@ typedef enum {
 
 b.h
 
-```
+```C
 #include "a.h"
 
 typedef enum {
@@ -212,7 +212,7 @@ typedef enum {
 
 c.h
 
-```
+```C
 #include "b.h"
 
 typedef struct {
@@ -227,28 +227,28 @@ typedef struct {
 
 ##### Data Structure Definitions and Parameter Declarations
 
-The data structure type definition statements, typedef struct { ... } name;, and typedef union { ... } name; struct Foo { } name; follows standard C syntax, and are supported by Trick. However, Trick requires a C comment immediately following every parameter declaration.
+The data structure type definition statements, `typedef struct { ... } name;`, and `typedef union { ... } name;` `struct Foo { } name;` follows standard C syntax, and are supported by Trick. However, Trick requires a C comment immediately following every parameter declaration.
 
 ##### Parameter Data Types
 
-Trick allows any data type declaration within the data structure typedef statement. However, only the following data types will be processed by Trick:
+Trick allows any data type declaration within the data structure `typedef` statement. However, only the following data types will be processed by Trick:
 
-1 int,
-1 short,
-1 long,
-1 long long
-1 char,
-1 (un)signed int,
-1 (un)signed short,
-1 (un)signed long,
-1 (un)signed char,
-1 (un)singed long long,
-1 (un)signed short int,
-1 (un)signed long int,
-1 float,
-1 double,
-1 wchar_t,
-1 FILE *
+1 `int`,
+1 `short`,
+1 `long`,
+1 `long long`
+1 `char`,
+1 `(un)signed int`,
+1 `(un)signed short`,
+1 `(un)signed long`,
+1 `(un)signed char`,
+1 `(un)singed long long`,
+1 `(un)signed short int`,
+1 `(un)signed long int`,
+1 `float`,
+1 `double`,
+1 `wchar_t`,
+1 `FILE *`
 1 Bit fields (signed and unsigned) and
 1 previously processed structure, union, enumerated types and typedefs.
 
@@ -256,15 +256,15 @@ All other types are ignored. Types may be defined and used within the same heade
 
 ##### Pointers
 
-Any combination of pointers and array dimensions up to 8 dimensions may be used for parameter declarations; for example, double ** four_dimensional_array[2][2];, will be processed. Void pointers and function pointers are not processed. Parameters declared with pointers (like four_dimensional_array example), are treated differently; these are called unconstrained arrays. Trick will generate dynamic memory allocation source code for the developer which allows the developer to size the array dimensions (represented by the pointers) via special syntax in the runstream input file. The developer may 1) use the input file to input data to the arrays, 2) output the data via standard Trick logging functions, or 3) share the data through the variable server.
+Any combination of pointers and array dimensions up to 8 dimensions may be used for parameter declarations; for example, `double ** four_dimensional_array[2][2];`, will be processed. Void pointers and function pointers are not processed. Parameters declared with pointers (like `four_dimensional_array` example), are treated differently; these are called unconstrained arrays. Trick will generate dynamic memory allocation source code for the developer which allows the developer to size the array dimensions (represented by the pointers) via special syntax in the runstream input file. The developer may 1) use the input file to input data to the arrays, 2) output the data via standard Trick logging functions, or 3) share the data through the variable server.
 
-The user does have the option to perform their own memory management for parameters declared as pointers. In this case, instead of specifying the allocation in the input file, the user may allocate the data in a job. In order for Trick to process the data as if it was its own managed memory (and provide capabilities like logging, checkpointing, etc.), the memory address, and number and size of the allocation must be passed to the Trick TMM_declare_extern_var function. The user is also responsible for freeing the memory when done. For a code example.
+The user does have the option to perform their own memory management for parameters declared as pointers. In this case, instead of specifying the allocation in the input file, the user may allocate the data in a job. In order for Trick to process the data as if it was its own managed memory (and provide capabilities like logging, checkpointing, etc.), the memory address, and number and size of the allocation must be passed to the Trick `TMM_declare_extern_var` function. The user is also responsible for freeing the memory when done. For a code example.
 
 ##### Intrinsic typedef and struct Support
 
-Types declared using typedef struct, typedef union, and typedef enum are recognized by Trick. Intrinsic typedefs are supported as well and may be nested in structures. The example that follows details a header that Trick will handle:
+Types declared using `typedef struct`, `typedef union`, and `typedef enum` are recognized by Trick. Intrinsic typedefs are supported as well and may be nested in structures. The example that follows details a header that Trick will handle:
 
-```
+```C
 typedef unsigned char my_uchar;
 typedef char my_char;
 typedef wchar_t my_wchar;
@@ -328,24 +328,24 @@ Each parameter declaration within a data structure definition may be accompanied
 
 ###### The Input/Output Specification
 
-    The first three fields in the parameter comment are optional and specify the input/output processing for the parameter. I/O permissions may be set globally or individual capabilities may set their permissions separately. I/O permissions for checkpointing is available to set separately.
+The first three fields in the parameter comment are optional and specify the input/output processing for the parameter. I/O permissions may be set globally or individual capabilities may set their permissions separately. I/O permissions for checkpointing is available to set separately.
 
-To set all permissions for general variable access start the comment with one of the following fields, [\*\*|\*i|\*o|\*io]. trick_io([\*\*|\*i|\*o|\*io]) is an equivalent form to set general variable access.
+To set all permissions for general variable access start the comment with one of the following fields, `[**|*i|*o|*io]`. `trick_io([**|*i|*o|*io])` is an equivalent form to set general variable access.
 
-* \*\* indicates that Trick will not allow input or output for this parameter; i.e. the user can not input this parameter,record this parameter, or view its value.
-* \*i indicates that only input is allowed for the parameter. Parameter may be input through the checkpoint file or ref_assignment, but the parameter will not be recordable or written to a checkpoint file.
-* \*o indicates only output is allowed for the parameter. Parameter may be checkpointed or logged only. They are not reloaded during a checkpoint reload.
-* \*io specifies that both input and output are allowed for the parameter. This is the default condition if the field is omitted from the comment. Parameter may be in input file, may be checkpointed and logged.
+* `**` indicates that Trick will not allow input or output for this parameter; i.e. the user can not input this parameter,record this parameter, or view its value.
+* `*i` indicates that only input is allowed for the parameter. Parameter may be input through the checkpoint file or ref_assignment, but the parameter will not be recordable or written to a checkpoint file.
+* `*o` indicates only output is allowed for the parameter. Parameter may be checkpointed or logged only. They are not reloaded during a checkpoint reload.
+* `*io` specifies that both input and output are allowed for the parameter. This is the default condition if the field is omitted from the comment. Parameter may be in input file, may be checkpointed and logged.
 
-Checkpoint I/O may be set separately by adding trick_chkpnt_io([\*\*|\*i|\*o|\*io]) to the comment. If this optional field is not present the general I/O access field is used to determine checkpoint permissions.
+Checkpoint I/O may be set separately by adding `trick_chkpnt_io([**|*i|*o|*io])` to the comment. If this optional field is not present the general I/O access field is used to determine checkpoint permissions.
 
-* \*\* indicates that Trick will not allow checkpoint input or output. General variable access may still be available.
-* \*i indicates only checkpoint input is allowed for the parameter. Parameters will not be written to the checkpoint.
-* \*o indicates only checkpoint output is allowed for the parameter. Parameter is written to the checkpoint, but not reloaded.
-* \*io specifies that both input and output are allowed for the checkpointing.
+* `**` indicates that Trick will not allow checkpoint input or output. General variable access may still be available.
+* `*i` indicates only checkpoint input is allowed for the parameter. Parameters will not be written to the checkpoint.
+* `*o` indicates only checkpoint output is allowed for the parameter. Parameter is written to the checkpoint, but not reloaded.
+* `*io` specifies that both input and output are allowed for the checkpointing.
 
 ###### The Measurement Units Specification
-    The second field, trick_units([measurement_units]), is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. The following sections describe the new and the previous units specifications in header files, respectively.
+The second field, `trick_units([measurement_units])`, is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. The following sections describe the new and the previous units specifications in header files, respectively.
 
 Measurement units may be any combination of the below units. Prefixes are allowed only for Metric units.
 
@@ -398,11 +398,11 @@ Prefixes for Multiples and Submultiples
 
 ###### User Defined Attributes Fields
 
-    Following the measurement units specification, in the parameter comment, are two optional, user-defined attribute fields. Using these fields, a user can associate (up to 2) character strings with a parameter. These strings are stored in the ATTRIBUTES structures (in the io_src directory) generated by ICG. The first of these optional fields is delimited by brackets (‘[‘ and ‘]’) and is stored in the element ATTRIBUTES->alias. The second is delimited by braces (‘{‘ and ‘}’) and is stored in the element ATTRIBUTES->user_defined. The definition of the ATTRIBUTES structure is found in $TRICK_HOME/trick_source/sim_services/include/attributes.h.
+Following the measurement units specification, in the parameter comment, are two optional, user-defined attribute fields. Using these fields, a user can associate (up to 2) character strings with a parameter. These strings are stored in the ATTRIBUTES structures (in the io_src directory) generated by ICG. The first of these optional fields is delimited by brackets (‘[‘ and ‘]’) and is stored in the element ATTRIBUTES->alias. The second is delimited by braces (‘{‘ and ‘}’) and is stored in the element ATTRIBUTES->user_defined. The definition of the ATTRIBUTES structure is found in $TRICK_HOME/trick_source/sim_services/include/attributes.h.
 
 ###### Description Fields
 
-    The description field is required and must be the last field of the comment. The description field is basically everything after the first three fields. The description field may span multiple lines.
+The description field is required and must be the last field of the comment. The description field is basically everything after the first three fields. The description field may span multiple lines.
 
 ##### C++ Header Files
 
@@ -410,11 +410,14 @@ C++ headers may include constructs and concepts not found in C header files. In 
 
 ##### Public, Protected, and Private Access
 
-Trick is able to access a class's public data and methods for input processing, data recording, ASCII checkpoint and the variable server. Protected and private variables are not accessible by default. Trick is able to access this data if two friends are declared in the class.
+Trick is able to access a class's public data and methods for input processing, data recording, ASCII checkpoint and the variable server. Protected and private variables are not accessible by default. Trick is able to access this data if two `friend`s are declared in the class.
+
+```C++
 friend class InputProcessor ;
 friend void init_attr<class_name>() ;
+```
 
-These friends should appear at the top of the class. If the friends are not declared with a class Trick will ignore private and protected data.
+These `friend`s should appear at the top of the class. If the `friend`s are not declared with a class Trick will ignore private and protected data.
 
 ##### Inheritance
 
@@ -429,7 +432,7 @@ Trick may use model code with any type of inheritance. Some limitations are pres
 
 Currently one level of namespace is supported. Additional levels of namespaces are ignored. Similarly classes and enumerations embedded in other classes are ignored.
 
-```
+```C++
 namespace my_ns {
 // BB is processed
 class BB {
@@ -457,7 +460,7 @@ Trick attempts to process user defined templates. Simple templates are handled. 
 
 STLs may be used in models. However, STL variables are not data recordable, they are not visible in the variable server, nor are they directly accessible in the input file. STL variables may be checkpointed with user help. Trick provides function templates to checkpoint and restore STLs. The user needs to call 3 functions, a checkpoint, post_checkpoint, and restart class jobs.
 
-```
+```C++
 // A class with STLs to be checkpointed. 3 methods are defined to help Trick checkpoint the STLs
 class STLCheckpoint {
 public:
@@ -494,7 +497,7 @@ resotre_stl(my_double_vec , object_name ,“my_double_vec”) ;
 
 Calls to checkpoint the STLs in the S_define.
 
-```
+```C++
 class theSimObject : public Trick::SimObject {
 public:
 STLCheckpoint stls ;
@@ -513,7 +516,7 @@ and automatically set by Trick.
 ##### Noncopyable Objects
 
 Sometimes classes contain members that are not copyable or the math modeler wants to prevent the class from being copied. Declaring an unimplemented private copy constructor and assignment, "=", operator prevents the class from being copied.
-```
+```C++
 class CantCopyMe {
 private:
 CantCopyMe( const CantCopyMe & ) ;
@@ -523,7 +526,7 @@ CantCopyMe & operator = ( const CantCopyMe ) ;
 
 When using such classes in Trick, classes that include non copyable classes must also declare themselves not copyable. this extends all the way up to sim objects in the S_define.
 
-```
+```C++
 class MysimObject : public Trick::SimObject {
 public:
 CantCopyMe ccm ;
@@ -551,12 +554,12 @@ Add paths to exclude to the TRICK_ICG_EXCLUDE environment variable or makefile v
 
 ###### Excluding File
 
-Add "ICG: (No)" to the Trick comment header.
+Add `ICG: (No)` to the Trick comment header.
 
 ###### Excluding Lines
 
 When processing header files Trick defines 2 #define variables, TRICK_ICG and SWIG. Code may be excluded by enclosing it in #ifndef blocks.
-```
+```C++
 #ifndef TRICK_ICG
 code that cannot be processed by ICG
 #ifndef SWIG
@@ -569,7 +572,7 @@ code that cannot be processed by ICG or SWIG
 
 By source files, in this context, we mean functional model source code, i.e. *.c files.
 
-```
+```C
 /* [TRICK_HEADER]
 PURPOSE:
     (Purpose statement.)
