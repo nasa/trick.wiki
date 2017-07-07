@@ -56,9 +56,9 @@ trick.echo_jobs_on()
 trick.echo_jobs_off()
 
 # Turn on/off pausing execution before each job is run
-trick.debug_pause_on() ;
-trick.debug_pause_off() ;
-trick.debug_pause_signal() ; # signal sim to advance to next job while paused.
+trick.debug_pause_on()
+trick.debug_pause_off()
+trick.debug_pause_signal() # signal sim to advance to next job while paused.
 
 # Print stack trace if signal is caught. default True
 trick.exec_set_stack_trace(True|False)
