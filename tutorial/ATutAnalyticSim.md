@@ -117,7 +117,7 @@ whatever you like.
 Type, or cut and paste the contents of **Listing 2** and save.
 
 <a id=deciphering-the-trick Comments In The Header File></a>
-###Deciphering The Trick Comments In The Header File
+### Deciphering The Trick Comments In The Header File
 
 In the file above, note the comments at the top, and to the right of each
 structure member. These are specially formatted comments that are parsed by Trick.
@@ -189,7 +189,7 @@ Rather than requiring that, the [Common Units & Unit Prefixes](ATutUnitTables.md
 lists optional prefixes, and many of the most commonly used units in simulations
 at the Johnson Space Center Engineering Branch.
 
-####Composite Units (Making Units From Existing Units)
+#### Composite Units (Making Units From Existing Units)
 Often, units are composed of other predefined units as in the following unit
 specification examples:
 
@@ -201,7 +201,7 @@ specification examples:
 Note the operators `/` (division), `.`(multiplication), `^2`(square), and
 `^3`(cube) for composing unit specs.
  
-####Scaling Units With Unit Prefixes
+#### Scaling Units With Unit Prefixes
 
 Unit prefixes, listed in the table `Unit Prefixes`, below can also be prepended
 to unit specifications, as in the following examples:
@@ -209,7 +209,7 @@ to unit specifications, as in the following examples:
 * **k**m, **kilo**meters
 * **M**W, **mega**watts
 
-####Unicode Characters in Units
+#### Unicode Characters in Units
 
 Some units and unit-prefixes can also be represented using unicode characters.
 
@@ -243,7 +243,8 @@ lists Unicode characters that can be used in units specifications.
 | &#x2126;  | U+2126         | Ohm Sign              |
 | &#x212A;  | U+212A         | Kelvin Sign           |
 | &#x212B;  | U+212B         | Angstrom Sign         |
-####Specifying "No Units"
+
+#### Specifying "No Units"
 
 In Trick, a unit specification of "--" means *unit-less*. If your variable
 doesn't have units, use "--" as the unit specification.
@@ -785,7 +786,7 @@ changing the input file. The file is interpreted.
 trick.stop(5.2)
 ```
 
-By convention, the input file is placed in a RUN_* directory.
+By convention, the input file is placed in a `RUN_*` directory.
 
 ```bash
 % cd $HOME/trick_sims/SIM_cannon_analytic
