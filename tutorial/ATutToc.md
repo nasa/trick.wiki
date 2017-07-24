@@ -20,7 +20,7 @@
 5. [Recording Simulation Data](ATutRecordingData)<br>
    How to record data from our Trick-based cannon ball simulation.
 
-6. [Plotting Recorded Data](ATutPlottingData.md)<br>
+6. [Plotting Recorded Data](ATutPlottingData)<br>
    How to plot our recorded cannon ball data.
 
 7. [Running Real-time](ATutRunningRealtime)<br>
