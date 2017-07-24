@@ -13,7 +13,7 @@
 3. [Architecture of a Trick Simulation](ATutArchitecture)<br>
    How the parts of a Trick simulation are organized and assembled.
 
-4. [Building & Running a Trick-based Cannonball Simulation](ATutAnalyticSim.md)<br>
+4. [Building & Running a Trick-based Cannonball Simulation](ATutAnalyticSim)<br>
    In this section, we write, build, and execute a Trick-based cannon ball
    simulation.
 
