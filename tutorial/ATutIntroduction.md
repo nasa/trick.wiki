@@ -27,7 +27,7 @@ Trick is written in C/C++ and Java and supports both Linux and MacOSX computer
 operating systems.
 
 The name "Trick" is handed down from motocross. It is not an acronym. It is
-slang for "really cool"... or something of that nature. :-)
+slang for "really cool"... or something of that nature. :wink:
 
 ---
 
