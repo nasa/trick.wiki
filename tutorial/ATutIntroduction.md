@@ -1,6 +1,6 @@
 <!-- Section -->
 <a id=introduction></a>
-# Introduction
+# :checkered_flag: Introduction
 
 **Contents**
 
