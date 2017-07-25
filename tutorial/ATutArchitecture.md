@@ -84,4 +84,5 @@ That is, it is one instance of our cannonball model. I we were to create a secon
 ```CannonSimObject``` then our simulation would contain two independently runnable cannon ball models. 
 
 In the following sections we'll create the parts for a Trick-based cannonball simulation, and build it.
+
 ---
