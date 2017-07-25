@@ -9,7 +9,8 @@
 * [The Objective of This Tutorial](#the-objective-of-this-tutorial)<br>
 * [Installing Trick](#installing-trick)<br>
 
---
+***
+
 <a id=what-trick-is></a>
 ## What Trick Is
 
@@ -28,7 +29,7 @@ operating systems.
 The name "Trick" is handed down from motocross. It is not an acronym. It is
 slang for "really cool"... or something of that nature. :-)
 
---
+---
 
 <a id=the-goal-of-trick></a>
 ## The Goal of Trick
@@ -40,7 +41,7 @@ required capabilities. Trick seeks to reliably accomplish this by automating
 the implementation of commonly needed simulation capabilities, and by automating
 the process of building the executable.
 
---
+---
 
 <a id=the-objective-of-this-tutorial></a>
 ## The Objective of This Tutorial
@@ -56,7 +57,7 @@ The intent here is not to teach about simulation math models, nor to teach about
 C programming, nor UNIX, but rather to teach about the Trick architecture and
 its capabilities.
 
---
+---
 
 <a id=installing-trick></a>
 ## Installing Trick
@@ -87,4 +88,4 @@ setenv PATH ${PATH}:${TRICK_HOME}/bin
 
 Close and then re-open your terminal window.
 
---
+---

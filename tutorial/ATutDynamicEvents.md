@@ -12,7 +12,7 @@
 * [Calling **regula_falsi()**](#calling-regula-falsi)
 * [Updating Our Cannonball Simulation](#updating-our-cannonball-simulation)
 
---
+***
 
 <a id=what-are-dynamic-events></a>
 ## What are Dynamic Events?

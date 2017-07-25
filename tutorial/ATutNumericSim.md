@@ -20,7 +20,7 @@
    * [Running The Cannonball With Trick Integration](#running-the-cannonball-with-trick-integration)
    * [Numeric Versus Analytical](#numeric_vs_analytical)
 
---
+***
 
 <a id=how-trick-does-numerical-integration></a>
 ## How Trick Does Numerical Integration

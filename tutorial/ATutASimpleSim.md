@@ -10,7 +10,7 @@
   - [Listing 1 - **cannon.c**](#listing_1_cannon.c)
 * [Limitations Of The Simulation](#limitations-of-the-simulation)<br>
 
---
+***
 
 In this tutorial, we are going to build a cannonball simulation. We will start out with
 a non-Trick-based simulation. Then we will build a Trick-based simulation. Then we
@@ -19,7 +19,7 @@ concepts as we go.
 
 The commands following `%` should typed in and executed.
 
---
+---
  
 <a id=cannonball-problem-stated></a>
 ### Cannonball Problem Statement
@@ -32,7 +32,7 @@ Determine the trajectory and time of impact of a cannon ball that is fired
 with an initial speed and initial angle. Assume a constant acceleration of
 gravity (g), and assume no aerodynamic forces.
 
---
+---
 <a id=modeling-the-cannonball></a>
 ### Modeling the Cannonball
 
@@ -75,7 +75,7 @@ Solving for t (using the quadratic formula), we get the time of impact:
 
 ![](tutorial/images/equation_analytic_t_impact.png)
 
---
+---
 <a id=a-cannonball-simulation-without-trick></a>
 ### Code For a non-Trick Cannonball Simulation
 
@@ -155,7 +155,7 @@ Impact time=5.096840 position=220.699644
 ```
 Voila! A cannonball simulation. So why do we need Trick!?
 
---
+---
  
 <a id=limitations-of-the-simulation></a>
 ### Limitations of the Simulation
@@ -180,4 +180,4 @@ we want to be able to synchronize simulation-time with "wall clock" time.
 
 In the next section, we'll see how a Trick simulation goes together, and how it helps us to easily integrate user-supplied simulation models with commonly needed simulation capabilites.
 
---
+---

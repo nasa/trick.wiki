@@ -7,7 +7,7 @@
 * [The Simulation Definition File](#the-simulation-definition-file)<br>
 * [The Parts of an S_define](#the-parts-of-an-sdefine)<br>
 
---
+***
 
 Trick builds computer simulations by combining Trick parts with the user-defined
 parts. The Trick parts add capabilities that are commonly needed in computer
@@ -28,7 +28,7 @@ Some tasks only executed once. The task that calculates the state for each time 
 
 A Trick-based simulation would be organized in a similar way, but would provide much more capability ... **automatically**. By scanning the model code for data-type information, task scheduling requirements, and other model code details, Trick is able to generate commonly needed computer simulation capabilities with little or no user effort.
 
---
+---
  
 <a id=the-simulation-definition-file></a>
 ### The Simulation Definition File (S_define)
@@ -51,7 +51,7 @@ simulation:
 * The specific variable instances of the data-types.
 * Job scheduling Specifications
 
---
+---
 
 <a id=the-parts-of-an-sdefine></a>
 ### The Parts of an S_define
@@ -84,4 +84,4 @@ That is, it is one instance of our cannonball model. I we were to create a secon
 ```CannonSimObject``` then our simulation would contain two independently runnable cannon ball models. 
 
 In the following sections we'll create the parts for a Trick-based cannonball simulation, and build it.
---
+---

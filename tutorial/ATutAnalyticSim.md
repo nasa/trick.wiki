@@ -23,11 +23,11 @@
    * [Running the Simulation](#running-the-simulation)<br>
      - [Listing 9 : **input.py**](#listing_9_input_py)
 
---
+***
 
 In this and subsequent sections, we're going to build and run a Trick-based cannonball simulation.
 
---
+---
  
 <a id=organizing-the-simulation-code-in-directories></a>
 ### Organizing the Simulation Code in Directories
@@ -41,7 +41,7 @@ We'll begin by creating a directory system to hold our simulation source code:
 %  mkdir -p trick_sims/SIM_cannon_analytic/models/cannon/include
 ```
 
---
+---
  
 <a id=representing-the-cannonball></a>
 ### Representing the Cannonball
@@ -141,7 +141,7 @@ These are each described in **Figure 2** and in the sections below.
 
 **Figure 2 - Data Member Comments**
 
---
+---
  
 <a id=the-input_output-io-specification></a>
 #### The Input/Output (I/O) Specification
@@ -155,12 +155,12 @@ output are allowed.
 * `*io` is the default and means the parameter may be used for input or output.
 * `**` tells Trick that you do NOT want this parameter processed.
 
---
+---
 
 #### Comment Field
 The comment field is extracted and used in GUI tools to describe variables.
 
---
+---
 
 <a id=units-specification></a>
 #### Units Specification
@@ -249,7 +249,7 @@ lists Unicode characters that can be used in units specifications.
 In Trick, a unit specification of "--" means *unit-less*. If your variable
 doesn't have units, use "--" as the unit specification.
 
---
+---
  
 <a id=initializing-the-cannonball-simulation></a>
 ### Initializing the Cannonball Simulation
@@ -828,4 +828,4 @@ Elmer Fudd, "Where did he go?" Why was it so fast? Where is the trajectory?
 To get a peek into the simulation, you may, among other things, record data and
 stripchart data while running real-time.
 
---
+---
