@@ -21,7 +21,7 @@ the wiki pages.
 
 ### Tutorial
 
-The [Trick tutorial](TutorialHome) explains how to start using Trick.
+The [Trick Tutorial](Tutorial) explains how to start using Trick.
 
 ### Related Projects that use Trick
 
