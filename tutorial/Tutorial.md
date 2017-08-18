@@ -35,4 +35,7 @@
 10. [Dynamic Events - Making Contact](ATutDynamicEvents)<br>
     When interesting things happen between simulation times steps.
 
+11. [Trick Variable Server](TutVariableServer)<br>
+    How to interact with a running simulation.
+
 --
