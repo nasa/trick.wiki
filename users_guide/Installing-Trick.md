@@ -59,7 +59,7 @@ At the time of this writing (March 2015) the Oracle JDK 1.8 is available from th
 Alternatively OpenJDK is available through yum
 
 ```bash
-yum install java-1.8.0-openjdk
+yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
 ```
 
 Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
