@@ -188,8 +188,6 @@ Optionally install openmotif.  OpenMotif dependencies are not installed, they ar
 
 Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use "brew install --ignore-dependencies openmotif" to skip installing these packages.
 
-(Alex 12/20/16, What is this?  We don't need to do this if udunits is installed with brew. ) You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
-
 #### Windows 10 (Creators Update spring 2017)
 
 Trick runs with the Creators Update, build 10.0.15063.
