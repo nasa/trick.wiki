@@ -118,7 +118,7 @@ Trick requires development packages from the base repositories
 
 ```bash
 # dnf commands are run as root or sudo
-dnf install bison flex gcc gcc-c++ libxml2-devel make \
+dnf install bison flex gcc gcc-c++ libxml2-devel make ncurses-devel \
  openmotif openmotif-devel python-devel perl swig zlib-devel
 dnf install llvm llvm-devel llvm-static clang clang-devel
 dnf install perl-Text-Balanced perl-Digest-MD5
