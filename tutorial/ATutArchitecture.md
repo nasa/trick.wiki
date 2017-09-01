@@ -73,7 +73,7 @@ is mandatory. Every S\_define file should contain the following line:
 
 ```#include "sim_objects/default_trick_sys.sm"```
 
-Headers files, that supply data-types for user-defined models should be
+Header files that supply data-types for user-defined models should be
 included using ```##include```. Note the double hash (#). 
  
 ```Trick::SimObject``` is a special base-class data-type for creating new class data-types that group 1) related data members of a model, and 2) job scheduling specifications for a model. The example above declares a new class ```CannonSimObject``` that contains one data member ```cannon```, and three job specifications. 
