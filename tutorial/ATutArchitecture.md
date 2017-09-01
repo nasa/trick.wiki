@@ -80,8 +80,8 @@ included using ```##include```. Note the double hash (#).
 
 Once a new SimObject-derived class has been defined, we can create an instance of it.
 In the example above the variable ```dyn``` is an instance of ```CannonSimObject```.
-That is, it is one instance of our cannonball model. I we were to create a second instance of 
-```CannonSimObject``` then our simulation would contain two independently runnable cannon ball models. 
+That is, it is one instance of our cannonball model. If we were to create a second instance of 
+```CannonSimObject``` then our simulation would contain two independently runnable cannonball models. 
 
 In the following sections we'll create the parts for a Trick-based cannonball simulation, and build it.
 
