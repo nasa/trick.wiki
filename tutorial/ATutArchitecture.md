@@ -63,7 +63,7 @@ The ```PURPOSE:``` keyword (note that the colon is part of the keyword)
 specifies a brief description of the S\_define file. It is mandatory.
 
 ```LIBRARY DEPENDENCIES``` specifies the model source files that need to be
-compiled before building build the simulation. Trick headers in these files
+compiled before building the simulation. Trick headers in these files
 may specify additional source code dependencies, and so forth. Libraries may
 also be specified for linking into the final simulation executable.
 
