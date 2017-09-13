@@ -91,6 +91,8 @@ You could also use `udunits2` with the `-H` option to determine whether the unit
 | g, gram[s]                      |
 | lb, pound[s]                    |
 | slug, slug[s]                   |
+
+NOTE: For Trick 13 and earlier, use 'sl' instead of 'slug'.
          
 <a id=force></a>
 ### Force
