@@ -48,7 +48,7 @@ Trick also requires development packages from the base and epel repositories
 ```bash
 # From the base repository
 yum install bison flex gcc gcc-c++ libxml2-devel make ncurses-devel \
- openmotif openmotif-devel python-devel perl swig zlib-devel
+ openmotif openmotif-devel python-devel perl perl-Digest-MD5 swig zlib-devel 
 #UDUnits is required and is in the EPEL repository
 yum install udunits2 udunits2-devel
 ```
