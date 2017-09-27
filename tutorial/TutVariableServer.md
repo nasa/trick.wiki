@@ -380,9 +380,6 @@ tk.mainloop()
 | VS\_IP\_ERROR     | -1    | Protocol Error|
 | VS\_VAR\_LIST     |  0    | A list of variable values. |
 | VS\_VAR\_EXISTS   |  1    | Response to var\_exists( variable_name )|
-| VS\_SIE\_RESOURCE |  2    |         | 
-| VS\_LIST\_SIZE    |  3    |         |
-| VS\_STDIO         |  4    |         |
 
 <a id=the-variable-server-api></a>
 ### The Variable Server API
