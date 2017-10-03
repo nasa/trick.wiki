@@ -19,8 +19,8 @@ Provides an infrastructure for interfacing software with physical input devices.
 In the early 1990s, the Software, Robotics, and Simulation Division (ER) at the NASA Johnson Space Center developed Trick as a framework to support operational performance evaluations of the Shuttle Remote Manipulator System (also known as Canadarm). The SRMS simulation allowed engineers to prototype and test SRMS flight software, perform dynamic load analysis, and assisted in both ground and in-flight training. SRMS hardware-in-the-loop simulations are used in both the Neutral Buoyancy Lab (NBL) and the Multi-Use Remote Maniuplator Development Facility (MRMDF).
 
 <p align="center">
-<img src="images/RelatedProjects/NBL.jpg" height=300px title="Neutral Buoyancy Lab (NBL)">
-<img src="images/RelatedProjects/MRMDF.jpg" height=300px title="Multi-Use Remote Manipulator Development Facility (MRMDF)">
+<img src="images/RelatedProjects/NBL.jpg" height=250px title="Neutral Buoyancy Lab (NBL)">
+<img src="images/RelatedProjects/MRMDF.jpg" height=250px title="Multi-Use Remote Manipulator Development Facility (MRMDF)">
 </p>
 
 ---
