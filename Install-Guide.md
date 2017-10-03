@@ -1,5 +1,5 @@
-#### [Home](Home) → Install Guide
-
+| [Home](Home) → Install Guide |
+|------------------------------|
 
 # Introduction
 This document will walk you through the process of installing Trick on your computer. Please read each section carefully. If you have questions,
