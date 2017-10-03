@@ -1,0 +1,248 @@
+| [Home](WikiHome.md) → Install Guide |
+---
+
+# Introduction
+This document will walk you through the process of installing Trick on your computer. Please read each section carefully. If you have questions,
+
+# 1.) Prerequisites
+## A.) Package Dependencies
+Trick requires various free third party utilities in order to function. All the following products are used by Trick and may already be installed as part of your OS distribution. **Install any missing dependencies with your operating system's package manager.**
+
+| Utility       | Version   | Description               | Usage                                                         |
+|-:|:-:|:-:|:-|
+| gcc and g++   | 4.8+      | C/C++ Compiler            | Compiles Trick and Trick simulations.                         |
+| clang/llvm    | 3.4.2     | C/C++ Compiler            | Utilized by the interface code generator.                     |
+| python        | 2.6       | Programming Language      | Lets the user to interact with a simulation.                  |
+| perl          | 5.6       | Programming Language      | Allows executable scripts in the bin directory to run.        |
+| java          | 1.8       | Programming Language      | Necessary for Trick GUIs.                                     |
+| swig          | 1.3.40    | Language Interfacing      | Connects the python input processor with Trick's C code.      |
+| make          | 3.78      | Build Automation          | Automates the building and cleaning of Trick.                 |
+| openmotif     | 2.2.0     | GUI Toolkit               | Covers Trick GUIs not made with Java.                         |
+| udunits       | 2.x       | C Unit Library/Database   | Provides support for units of physical quantities.            |
+
+## Notes
+### Clang/LLVM compiler and libraries
+Clang/LLVM can be installed and located manually should your package manager fail to acquire it. You can tell Trick where to find Clang/LLVM with the "--with-llvm" configuration option specified [below](TODO).
+### Java
+Trick needs the javac compiler included in the Java Development Kit (JDK). Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK located [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+**Installing both the Oracle JDK and OpenJDK may lead to problems and confusion.** Both use the alternatives program to tell the system which *java* to use, but the OpenJDK packages are inconsistent in their alternatives priority settings and result in unintuitive installation results.
+
+---
+
+## B.) Operating Systems
+Trick runs on GNU/Linux and MacOSX, though any System V/POSIX compatible UNIX workstation should accept the Trick software with very little source code porting. Below are instructions for installing the prerequisites on popular operating systems here at NASA.
+
+| Quick Jump Menu |
+|---|
+|[RedHat Enterprise Linux (RHEL) 7](#redhat7)|
+|[RedHat Enterprise Linux (RHEL) 6](#redhat6)|
+|[Fedora 24](#fedora24)|
+|[Ubuntu 16.04/15.10](#ubuntu16.04)|
+|[Ubuntu 15.04](#ubuntu15.04)|
+|[MacOSX 10.12/10.11](#macosx)|
+|[Windows 10.0.15063 (Creators Update)](#windows10)|
+
+---
+<a name="redhat7"></a>
+
+### RedHat Enterprise Linux (RHEL) 7
+The [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository holds the Clang, LLVM, and UDUNITS packages required by Trick.
+
+```bash
+yum install epel-release
+yum install llvm llvm-devel llvm-static clang clang-devel udunits2 udunits2-devel
+yum install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel perl swig zlib-devel
+```
+
+Be sure to install the Oracle JDK. Alternatively, install OpenJDK with this command:
+```bash
+yum install java-1.8.0-openjdk
+```
+
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository you installed earlier.
+```bash
+yum install hdf5-devel gsl-devel gtest-devel
+```
+
+---
+<a name="redhat6"></a>
+
+### RedHat Enterprise Linux (RHEL) 6
+Follow the RHEL 7 instructions above.
+
+Trick requires GCC version 4.8+ to compile. GCC 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability. Follow the instructions [here](https://access.redhat.com/documentation/en-US/Red_Hat_Software_Collections/2/html-single/2.3_Release_Notes/index.html#sect-Installation-Subscribe) to gain access to the Red Hat Software Collections content set.
+
+Alternatively, download and compile GCC manually.
+
+---
+<a name="fedora24"></a>
+
+### Fedora 24
+Trick requires development packages from the base repositories.
+
+```bash
+dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel perl swig zlib-devel llvm llvm-devel llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 udunits2 udunits2-devel
+```
+
+Be sure to install the Oracle JDK. Alternatively, install OpenJDK with this command:
+```bash
+dnf install java-1.8.0-openjdk-devel
+```
+
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
+
+```bash
+dnf install hdf5-devel gsl-devel gtest-devel
+```
+
+---
+<a name="ubuntu16.04"></a>
+
+### Ubuntu 16.04/15.10
+All packages required for Trick may be installed through apt-get.
+
+```bash
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common libmotif-dev make openjdk-8-jdk python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
+```
+
+---
+<a name="ubuntu15.04"></a>
+
+### Ubuntu 15.04
+Follow the 16.04 instructions above.
+
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator. The instructions below install clang 3.6. 
+
+```bash
+sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
+```
+
+---
+<a name="macosx"></a>
+
+### MacOSX 10.12/10.11
+
+1. Download and install Command Line Tools for MacOSX by opening a terminal and running the following command.
+
+```bash
+xcode-select --install
+```
+
+2. Install Homebrew, MacOSX's unofficial package manager.
+
+```bash  
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+3. Install cask to get java and xquartz.
+
+```
+brew install caskroom/cask/brew-cask
+brew cask install java xquartz
+```
+
+4. Finally, install the remaining dependencies.
+
+```
+brew install llvm swig udunits openmotif  
+```
+
+Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use the following command to skip installing these packages if you encounter conflicts.
+```
+brew install --ignore-dependencies openmotif
+```
+
+---
+<a name="windows10"></a>
+
+### Windows 10.0.15063 (Creators Update)
+
+1.  Set up the Ubuntu Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
+
+2. Open a bash shell and install the following packages.
+```bash
+sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common libmotif-dev make python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
+```
+
+3.  Install Java JDK 8 through the ppa repository
+```bash
+sudo apt-add-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt install oracle-java8-installer
+```
+
+4. Install an X-windows server like [Xming.](https://sourceforge.net/projects/xming/?source=typ_redirect)
+
+5. Ensure hostname resolves to an address.  
+```bash
+# Get name of machine
+hostname
+# Get IP of name
+hostname -i
+# If hostname -i returns an error find IP address
+ifconfig
+# Add an entry to /etc/hosts to associate IP address to hostname "numeric.ip.address hostname"
+sudo <edit_cmd> /etc/hosts
+```
+
+---
+
+# 2.) Install Trick
+
+## A.) Clone Trick
+
+The following commands will clone the Trick repository into a folder named *Trick* in your home directory. You can install multiple copies of Trick in different locations to isolate your simulation environments from one another. 
+
+```bash
+cd ${HOME}
+git clone https://github.com/nasa/trick.git Trick
+```
+
+## B.) Configure Trick 
+Navigate to the *Trick* directory you just created and run the *configure* script.
+
+```bash
+cd ${HOME}/Trick
+./configure
+```
+
+The *configure* script will generate makefiles and locate project dependencies automatically. It may be necessary to specify dependency paths manually. Run the following command to see the possible options *configure* will accept.
+
+```bash
+./configure --help
+```
+
+## C.) Compile Trick
+Now that Trick has been configured and a makefile has been generated, we can run *make* and install Trick.
+
+```bash
+make
+```
+
+## D.) Update User Environment
+Open your *.profile* with a text editor. (This assumes you are using BASH for your shell.)
+
+```bash
+nano ~/.profile
+```
+
+Append the following lines to the end of the file
+
+```
+export TRICK_HOME = "${HOME}/Trick"
+export PATH=$PATH:${TRICK_HOME}/bin
+export TRICK_CFLAGS="-g -Wall -Wextra -Wshadow"
+export TRICK_CXXFLAGS="-g -Wall -Wextra -Wshadow"
+```
+
+The first line creates an environmental variable called "\$\{TRICK\_HOME\}" that we are using to indicate the location Trick was installed.
+
+The second line appends Trick's bin directory to the environment path. This allows you to easily access Trick's executable programs from any directory.
+
+The third and fourth lines set Trick's compilation flags for the C and C++ compilers. These flags provide Trick with the information it needs to compile your simulation.
+
+Save the '.profile' file, log out, and then log back in. **You must log out and back in to update your environmental variables before you can use them.**
+
+---
+
+You have completed the Trick installation.
