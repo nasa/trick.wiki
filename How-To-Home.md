@@ -1,5 +1,5 @@
 | [Home](Home) → How-To Guides |
----
+|------------------------------|
 
 # Appendix
 01. [How do I exclude code from being processed by Trick?](HowToExcludeCode.md)
