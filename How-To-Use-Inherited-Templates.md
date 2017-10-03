@@ -1,8 +1,8 @@
-| [Home](../WikiHome.md) → [How-To Home](HowToHome.md) → Use Inherited Templates |
----
+| [Home](Home) → [How-To Home](How-To-Home) → Use Inherited Templates |
+|---------------------------------------------------------------------|
 
-### How do I use inherited templates in the input file?
----
+# How do I use inherited templates in the input file?
+
 First, here is some documentation on how [SWIG handles templates](http://www.swig.org/Doc1.3/SWIGPlus.html#SWIGPlus_nn30).
 When inheriting from a template, we need to tell SWIG about the template using the SWIG %template
 statement.  The %template statement gives each template/argument combination a name.  The name can
