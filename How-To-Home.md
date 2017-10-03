@@ -1,4 +1,4 @@
-| [Home](../WikiHome.md) → How-To Guides |
+| [Home](Home) → How-To Guides |
 ---
 
 # Appendix
