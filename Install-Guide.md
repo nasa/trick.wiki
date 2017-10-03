@@ -4,8 +4,7 @@
 # Introduction
 This document will walk you through the process of installing Trick on your computer. Please read each section carefully. If you have questions,
 
-# 1.) Prerequisites
-## A.) Package Dependencies
+# Package Dependencies
 Trick requires various free third party utilities in order to function. All the following products are used by Trick and may already be installed as part of your OS distribution. **Install any missing dependencies with your operating system's package manager.**
 
 | Utility       | Version   | Description               | Usage                                                         |
@@ -29,7 +28,7 @@ Trick needs the javac compiler included in the Java Development Kit (JDK). Trick
 
 ---
 
-## B.) Operating Systems
+# Operating Systems
 Trick runs on GNU/Linux and MacOSX, though any System V/POSIX compatible UNIX workstation should accept the Trick software with very little source code porting. Below are instructions for installing the prerequisites on popular operating systems here at NASA.
 
 | Quick Jump Menu |
@@ -187,7 +186,7 @@ sudo <edit_cmd> /etc/hosts
 
 ---
 
-# 2.) Install Trick
+# Install Trick
 
 ## A.) Clone Trick
 
