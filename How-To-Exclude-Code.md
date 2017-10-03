@@ -1,8 +1,8 @@
 | [Home](Home) → [How-To Home](How-To-Home) → Exclude Code |
 |----------------------------------------------------------|
 
-### How do I exclude code from being processed by Trick?
----
+# How do I exclude code from being processed by Trick?
+
 #### Exclude directories via TRICK\_ICG\_EXCLUDE makefile or environment variable:
 ```
 export TRICK_ICG_EXCLUDE = dir1:dir2
