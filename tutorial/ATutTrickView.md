@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Viewing Real-Time Data |
+|-------------------------------------------------------------------|
+
 <!-- Section -->
 <a id=viewing-real-time-data-with-trick-view></a>
 ## Viewing Real-Time Data with Trick View (TV)
