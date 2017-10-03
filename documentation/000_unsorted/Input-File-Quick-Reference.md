@@ -138,6 +138,10 @@ trick.get_address(<var_name>)
 
 ## Realtime
 ```python
+# Enable real time
+trick.real_time_enable()
+# Disable real time
+trick.real_time_disable()
 # Lock all process memory into RAM.
 trick.exec_set_lock_memory(True|False)
 ```
