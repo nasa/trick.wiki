@@ -2,7 +2,7 @@
 |------------------------------|
 
 # Introduction
-This document will walk you through the process of installing Trick on your computer. Please read each section carefully. If you have questions,
+This document will walk you through the process of installing Trick on your computer. Please read each section carefully.
 
 # Package Dependencies
 Trick requires various free third party utilities in order to function. All the following products are used by Trick and may already be installed as part of your OS distribution. **Install any missing dependencies with your operating system's package manager.**
@@ -184,7 +184,7 @@ sudo <edit_cmd> /etc/hosts
 
 # Install Trick
 
-## A.) Clone Trick
+## 1.) Clone Trick
 
 The following commands will clone the Trick repository into a folder named *Trick* in your home directory. You can install multiple copies of Trick in different locations to isolate your simulation environments from one another. 
 
@@ -193,7 +193,7 @@ cd ${HOME}
 git clone https://github.com/nasa/trick.git Trick
 ```
 
-## B.) Configure Trick 
+## 2.) Configure Trick 
 Navigate to the *Trick* directory you just created and run the *configure* script.
 
 ```bash
@@ -207,14 +207,14 @@ The *configure* script will generate makefiles and locate project dependencies a
 ./configure --help
 ```
 
-## C.) Compile Trick
+## 3.) Compile Trick
 Now that Trick has been configured and a makefile has been generated, we can run *make* and install Trick.
 
 ```bash
 make
 ```
 
-## D.) Update User Environment
+## 4.) Update User Environment
 Open your *.profile* with a text editor. (This assumes you are using BASH for your shell.)
 
 ```bash
