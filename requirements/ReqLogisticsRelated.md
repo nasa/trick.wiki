@@ -1,4 +1,0 @@
-# Logistics Related Requirements
-
-TBD
-
