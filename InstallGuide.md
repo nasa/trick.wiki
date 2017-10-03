@@ -1,4 +1,4 @@
-#### [Home](WikiHome.md) → Install Guide
+#### [Home](Home) → Install Guide
 
 
 # Introduction
