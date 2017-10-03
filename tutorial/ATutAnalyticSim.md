@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Analytical Cannon Simulation |
+|-------------------------------------------------------------------------|
+
 <!-- Section -->
 <a id=building-and-running-a-trick-based-simulation></a>
 # Building & Running a Trick-based Simulation
