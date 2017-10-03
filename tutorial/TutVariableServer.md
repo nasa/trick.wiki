@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Variable Server |
+|------------------------------------------------------------|
+
 # Trick Variable Server
 
 **Contents**
