@@ -1,4 +1,4 @@
-| [Home](../WikiHome.md) → [Documentation Home](../DocumentationHome.md) → Monte Carlo |
+| [Home](Home) → [Documentation Home](Documentation-Home.) → Monte Carlo |
 |--------------------------------------------------------------------------------------|
 
 # Introduction
