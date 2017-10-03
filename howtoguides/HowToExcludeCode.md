@@ -1,5 +1,5 @@
-| [Home](../WikiHome.md) → [How-To Home](HowToHome.md) → Exclude Code |
----
+| [Home](Home) → [How-To Home](How-To-Home) → Exclude Code |
+|---------------------------------------------------------------------|
 
 ### How do I exclude code from being processed by Trick?
 ---
