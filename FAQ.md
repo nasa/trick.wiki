@@ -1,5 +1,5 @@
-| [Home](../WikiHome.md) → Frequently Asked Questions (FAQ) |
----
+| [Home](Home) → Frequently Asked Questions (FAQ) |
+|-------------------------------------------------|
 
 # Appendix
 01. [What is Trick?](#whatistrick)
