@@ -8,7 +8,7 @@ The Trick Simulation Environment, developed at the NASA Johnson Space Center, is
 |:-:|:-:|:-:|
 | Follow the installation guide to properly configure Trick on your operating system. | Complete the tutorial to become familiar with the basics. | Visit the documentation for a more complete understanding of Trick. |
 
-| [Related Projects](Related-Projects) | [Frequently Asked Questions](FAQ) | [How-To Guides](How-To-Guides) |
+| [Related Projects](Related-Projects) | [Frequently Asked Questions](FAQ) | [How-To Guides](How-To-Home) |
 |:-:|:-:|:-:|
 | View some of the many projects that use Trick. | Read some of the most frequently asked questions pertaining to Trick. | See a collection of how-to guides detailing common Trick processes. |
 
