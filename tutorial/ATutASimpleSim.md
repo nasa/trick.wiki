@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → A Simple Simulation |
+|----------------------------------------------------------------|
+
 <!-- Section -->
 <a id=simulating-a-cannonball></a>
 ## A Simple (non-Trick) Simulation
