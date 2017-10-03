@@ -1,5 +1,5 @@
-| [Home](WikiHome.md) → Related Projects |
----
+| [Home](Home) → Related Projects |
+|---------------------------------|
 
 # Open Source Projects
 
