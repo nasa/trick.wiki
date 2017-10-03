@@ -1,5 +1,5 @@
 | [Home](Home) → [Tutorial Home](Tutorial) → Plotting Recorded Data |
-|--------------------------------------------------------|
+|-------------------------------------------------------------------|
 
 <a id=viewing-recorded-data></a>
 ## Viewing Recorded Data
