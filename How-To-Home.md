@@ -1,4 +1,4 @@
-| [Home](Home) → How-To Guides |
+| [Home](Home) → How-To Home |
 |------------------------------|
 
 # Appendix
