@@ -47,8 +47,8 @@ Trick also requires development packages from the base and epel repositories
 
 ```bash
 # From the base repository
-yum install bison flex gcc gcc-c++ libxml2-devel make \
- openmotif openmotif-devel python-devel perl swig zlib-devel
+yum install bison flex gcc gcc-c++ libxml2-devel make ncurses-devel \
+ openmotif openmotif-devel python-devel perl perl-Digest-MD5 swig zlib-devel 
 #UDUnits is required and is in the EPEL repository
 yum install udunits2 udunits2-devel
 ```
@@ -59,7 +59,7 @@ At the time of this writing (March 2015) the Oracle JDK 1.8 is available from th
 Alternatively OpenJDK is available through yum
 
 ```bash
-yum install java-1.8.0-openjdk
+yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
 ```
 
 Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
@@ -73,8 +73,8 @@ yum install hdf5-devel gsl-devel gtest-devel
 Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
 
 ```bash
-wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
-rpm -ivh yum-conf-softwarecollections-1.0-1.el6.noarch.rpm
+wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-2.0-1.el6.noarch.rpm
+rpm -ivh yum-conf-softwarecollections-2.0-1.el6.noarch.rpm
 
 # From the software collections repository
 yum install devtoolset-3-gcc-c++
@@ -118,7 +118,7 @@ Trick requires development packages from the base repositories
 
 ```bash
 # dnf commands are run as root or sudo
-dnf install bison flex gcc gcc-c++ libxml2-devel make \
+dnf install bison flex gcc gcc-c++ libxml2-devel make ncurses-devel \
  openmotif openmotif-devel python-devel perl swig zlib-devel
 dnf install llvm llvm-devel llvm-static clang clang-devel
 dnf install perl-Text-Balanced perl-Digest-MD5
@@ -187,8 +187,6 @@ Optionally install openmotif.  OpenMotif dependencies are not installed, they ar
 11. brew install openmotif  
 
 Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use "brew install --ignore-dependencies openmotif" to skip installing these packages.
-
-(Alex 12/20/16, What is this?  We don't need to do this if udunits is installed with brew. ) You also need to tell it the correct location for the udunits library when you run configure. For example, `./configure --with-udunits=/usr/local/Cellar/udunits/2.2.20`.
 
 #### Windows 10 (Creators Update spring 2017)
 

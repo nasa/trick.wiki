@@ -63,7 +63,7 @@ The ```PURPOSE:``` keyword (note that the colon is part of the keyword)
 specifies a brief description of the S\_define file. It is mandatory.
 
 ```LIBRARY DEPENDENCIES``` specifies the model source files that need to be
-compiled before building build the simulation. Trick headers in these files
+compiled before building the simulation. Trick headers in these files
 may specify additional source code dependencies, and so forth. Libraries may
 also be specified for linking into the final simulation executable.
 
@@ -73,15 +73,15 @@ is mandatory. Every S\_define file should contain the following line:
 
 ```#include "sim_objects/default_trick_sys.sm"```
 
-Headers files, that supply data-types for user-defined models should be
+Header files that supply data-types for user-defined models should be
 included using ```##include```. Note the double hash (#). 
  
 ```Trick::SimObject``` is a special base-class data-type for creating new class data-types that group 1) related data members of a model, and 2) job scheduling specifications for a model. The example above declares a new class ```CannonSimObject``` that contains one data member ```cannon```, and three job specifications. 
 
 Once a new SimObject-derived class has been defined, we can create an instance of it.
 In the example above the variable ```dyn``` is an instance of ```CannonSimObject```.
-That is, it is one instance of our cannonball model. I we were to create a second instance of 
-```CannonSimObject``` then our simulation would contain two independently runnable cannon ball models. 
+That is, it is one instance of our cannonball model. If we were to create a second instance of 
+```CannonSimObject``` then our simulation would contain two independently runnable cannonball models. 
 
 In the following sections we'll create the parts for a Trick-based cannonball simulation, and build it.
 

@@ -223,7 +223,7 @@ If all goes well, you should see:
 
 ```Trick Build Process Complete```
 
-### Step 6 - Run the Simulation:w
+### Step 6 - Run the Simulation
 
 Execute the Simulation:
 
