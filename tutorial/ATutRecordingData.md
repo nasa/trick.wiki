@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Recording Simulation Data |
+|----------------------------------------------------------------------|
+
 <!-- Section -->
 <a id=recording-simulation-data></a>
 ## Recording Simulation Data
