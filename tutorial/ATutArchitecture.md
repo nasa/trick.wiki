@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Trick Simulation Architecture |
+|--------------------------------------------------------|
+
 <!-- Section -->
 <a id=architecture-of-a-trick-simulation></a>
 ## Architecture of a Trick Simulation
