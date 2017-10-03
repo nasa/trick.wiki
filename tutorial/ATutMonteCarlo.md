@@ -1,7 +1,6 @@
-| [Home](../WikiHome.md) → [Tutorial Home](../Tutorial.md) → Monte Carlo |
-----------------------------------------------------------------------------
+| [Home](Home) → [Tutorial Home](Tutorial) → Monte Carlo |
+|--------------------------------------------------------|
 
-# Introduction
 Monte Carlo is an advanced simulation capability provided by Trick that allows users to repeatedly run copies of a simulation with different input values. Users can vary the input space of a simulation via input file, random value generation, or by calculating values from previous Monte Carlo runs in a process called optimization. This tutorial will show you how to develop simulations that can take advantage of this capability.
 
 ## Core Simulation
@@ -171,7 +170,7 @@ trick-dre &
 ```
 
 <p align="center">
-<img src="images/Trick-DRE.png" width=750px>
+<img src="tutorial/images/Trick-DRE.png" width=750px>
 </p>
 
 #### Steps
@@ -194,14 +193,14 @@ trick-dp &
 ```
 
 <p align="center">
-<img src="images/Trick-DP.png" width=750px>
+<img src="tutorial/images/Trick-DP.png" width=750px>
 </p>
 
 Find the RUN_test in the Runs Tree panel and add it to your run selections. Click the blue lightning bolt to open Trick Quick Plot.
 
 
 <p align="center">
-<img src="images/Trick-QP.png" width=750px>
+<img src="tutorial/images/Trick-QP.png" width=750px>
 </p>
 
 Expand the cso.cannon.pos[0-1] variable in the left pane and create a curve with pos[1] as the Y axis and pos[0] as the X axis. Once your DP Content looks like the above image, click the comparison plot button in the actions menu.
@@ -216,7 +215,7 @@ In each of the bellow sections, you can repeat these steps to visualize the diff
 **What would be the optimal launch angle required to ensure our cannonball travels the furthest distance?** Let us assume that we have no conception of physics or trigonometry and that we don't already know the answer.
 
 <p align="center">
-<img src="images/OptimalLaunchAngle.png" width=550px>
+<img src="tutorial/images/OptimalLaunchAngle.png" width=550px>
 </p>
 
 ## Input Files
@@ -272,7 +271,7 @@ trick.stop(15)
 Run the simulation and plot the runs like you did earlier. You will see something similar to the following:
 
 <p align="center">
-<img src="images/Trick-QP-File.png">
+<img src="tutorial/images/Trick-QP-File.png">
 </p>
 
 ## Random Input Generation
@@ -319,7 +318,7 @@ trick.stop(15)
 Run the script and plot the curves. You will end up with something similar to this:
 
 <p align="center">
-<img src="images/Trick-QP-Random.png">
+<img src="tutorial/images/Trick-QP-Random.png">
 </p>
 
 ## Optimization
@@ -449,5 +448,5 @@ CannonSimObject cso;
 Run the script and plot the curves. You will see this:
 
 <p align="center">
-<img src="images/Trick-QP-Calculated.png">
+<img src="tutorial/images/Trick-QP-Calculated.png">
 </p>
