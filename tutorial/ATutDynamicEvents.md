@@ -1,3 +1,6 @@
+| [Home](Home) → [Tutorial Home](Tutorial) → Dynamic Events |
+|-----------------------------------------------------------|
+
 <!-- Section -->
 <a id=dynamic-events-making-contact></a>
 # Dynamic Events - Making Contact
