@@ -13,4 +13,4 @@ The Trick Simulation Environment, developed at the NASA Johnson Space Center, is
 | View some of the many projects that use Trick. | Read some of the most frequently asked questions pertaining to Trick. | See a collection of how-to guides detailing common Trick processes. |
 
 ---
-Trick is released under the NASA Open Source Agreement Version 1.3 [license](LICENSE).
+Trick is released under the NASA Open Source Agreement Version 1.3 [license](trick/LICENSE).
