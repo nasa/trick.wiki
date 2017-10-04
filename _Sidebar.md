@@ -1,7 +1,7 @@
-[Tutorial](TutorialHome)
+[Tutorial](Tutorial)
 
-[User Guide](Users-Guide)
-* [Installing Trick](Installing-Trick) 
+[User Guide](Documentation-Home)
+* [Install Guide](Install-Guide) 
 * [Simulation Definition File](Simulation-Definition-File)
 * [Input File Quick Reference](Input-File-Quick-Reference)
 * [Input File](Input-File)
