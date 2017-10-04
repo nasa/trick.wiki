@@ -6,4 +6,4 @@
 * [Input File Quick Reference](Input-File-Quick-Reference)
 * [Input File](Input-File)
 
-[FAQ](FAQ-%28under-construction%29)
+[FAQ](FAQ)
