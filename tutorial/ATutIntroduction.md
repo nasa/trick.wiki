@@ -66,7 +66,7 @@ its capabilities.
 ## Installing Trick
 
 If Trick is not already installed on your machine, then you will need to do that
-first, by following the directions at: [Installing-Trick](Installing-Trick).
+first, by following the directions at: [[Install-Guide]].
 
 Once Trick is installed on your machine, you will need add the Trick **bin**
 directory to your execution path. For the sake of example, let us assume that
