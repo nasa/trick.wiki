@@ -10,7 +10,7 @@ The Trick Simulation Environment, developed at the NASA Johnson Space Center, is
     <col width="33%">
     <thead>
         <tr>
-            <th><a href="https://github.com/nasa/trick/wiki/Install-Guide">Install Guide</a></th>
+            <th><a href="Install-Guide">Install Guide</a></th>
             <th><a href="https://github.com/nasa/trick/wiki/Tutorial">Tutorial</a></th>
             <th><a href="https://github.com/nasa/trick/wiki/Documentation-Home">Documentation</a></th>
         </tr>
