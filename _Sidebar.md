@@ -1,4 +1,4 @@
-# Quick Jump Menu
+## Quick Jump Menu
 [Wiki Home](Home)<br>
 [Install Guide](Install-Guide)<br>
 [Tutorial](Tutorial)<br>
@@ -7,7 +7,7 @@
 [FAQ](FAQ)<br>
 [How-To Guides](How-To-Home)<br>
 
-# Commonly Viewed Links
+## Commonly Viewed Links
 [Simulation Definition File](Simulation-Definition-File)<br>
 [Input File](Input-File)<br>
 [Input File Quick Reference](Input-File-Quick-Reference)<br>
