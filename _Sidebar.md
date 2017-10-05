@@ -1,9 +1,13 @@
+## Quick Jump Menu
+[Wiki Home](Home)
+[Install Guide](Install-Guide)
 [Tutorial](Tutorial)
-
-[User Guide](Documentation-Home)
-* [Install Guide](Install-Guide) 
-* [Simulation Definition File](Simulation-Definition-File)
-* [Input File Quick Reference](Input-File-Quick-Reference)
-* [Input File](Input-File)
-
+[Documentation](Documentation-Home)
+[Related Projects](Related-Projects)
 [FAQ](FAQ)
+[How-To Guides](How-To-Home)
+
+## Commonly Viewed Links
+[Simulation Definition File](Simulation-Definition-File)
+[Input File Quick Reference](Input-File-Quick-Reference)
+[Input File](Input-File)
