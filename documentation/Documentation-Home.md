@@ -37,7 +37,7 @@ The user guide contains information pertinent to Trick users. These pages will h
     01. [Realtime Clock](Realtime-Clock)  
     01. [Realtime Sleep Timer](Realtime-Timer)  
     01. [Realtime Injector](Realtime-Injector)  
-    01. [Monte Carlo](UG-Monte-Carlo) :heavy_check_mark:
+    01. [Monte Carlo](UserGuide-Monte-Carlo) :heavy_check_mark:
     01. [Master Slave](Master-Slave)  
     01. [Data Record](Data-Record)  
     01. [Checkpoints](Checkpoints)  
