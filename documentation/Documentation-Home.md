@@ -1,5 +1,5 @@
 | [Home](Home) → Documentation Home |
-|-----------------------------------|
+|------------------------------------|
 
 # User Guide
 The user guide contains information pertinent to Trick users. These pages will help you create Trick simulations and understand how certain aspects of Trick function. 
@@ -60,3 +60,5 @@ The user guide contains information pertinent to Trick users. These pages will h
 
 01. [Miscellaneous Trick Tools](Miscellaneous-Trick-Tools)  
     01. [Python Variable Server Client](Python-Variable-Server-Client)
+ 
+01. [Software Requirements Specification](SRS)

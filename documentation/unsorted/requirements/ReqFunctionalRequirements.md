@@ -1,4 +1,0 @@
-# Functional Requirements
-
-TBD
-

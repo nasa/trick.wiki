@@ -1,4 +1,0 @@
-# Computer Resource Requirements
-
-TBD
-

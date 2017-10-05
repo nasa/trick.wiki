@@ -1,4 +1,0 @@
-# Training Related Requirements
-
-TBD
-
