@@ -3,6 +3,8 @@
 
 Monte Carlo is an advanced simulation capability provided by Trick that allows users to repeatedly run copies of a simulation with different input values. Users can vary the input space of a simulation via input file, random value generation, or by calculating values from previous Monte Carlo runs in a process called optimization. This tutorial will show you how to develop simulations that can take advantage of this capability.
 
+**For a thorough explanation of Monte Carlo and its features, read the [Monte Carlo User Guide](UserGuide-Monte-Carlo).
+
 ## Core Simulation
 The core simulation this tutorial is built around is a slight modification of the Analytical Cannon simulation created earlier in the tutorial. **The primary modification made was to change the *init_angle* attribute from radians to degrees.**
 
