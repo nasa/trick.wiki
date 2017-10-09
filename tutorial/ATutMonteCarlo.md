@@ -206,7 +206,7 @@ Find the RUN_test in the Runs Tree panel and add it to your run selections. Clic
 Expand the cso.cannon.pos[0-1] variable in the left pane and create a curve with pos[1] as the Y axis and pos[0] as the X axis. Once your DP Content looks like the above image, click the comparison plot button in the actions menu.
 
 <p align="center">
-<img src="images/RUN_test_plot.png" width=750px>
+<img src="tutorial/images/RUN_test_plot.png" width=750px>
 </p>
 
 In each of the bellow sections, you can repeat these steps to visualize the differences between Monte Carlo implementations.
