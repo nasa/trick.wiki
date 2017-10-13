@@ -43,20 +43,35 @@ Trick runs on GNU/Linux and MacOSX, though any System V/POSIX compatible UNIX wo
 <a name="redhat7"></a>
 
 ### RedHat Enterprise Linux (RHEL) 7
-The [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository holds the Clang, LLVM, and UDUNITS packages required by Trick.
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
 
 ```bash
-yum install epel-release
-yum install llvm llvm-devel llvm-static clang clang-devel udunits2 udunits2-devel
-yum install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel perl swig zlib-devel
+# From the EPEL repository
+yum install llvm llvm-devel llvm-static clang clang-devel
+
 ```
 
-Be sure to install the Oracle JDK. Alternatively, install OpenJDK with this command:
+Trick also requires development packages from the base and epel repositories
+
 ```bash
-yum install java-1.8.0-openjdk
+# From the base repository
+yum install bison flex gcc gcc-c++ libxml2-devel make ncurses-devel \
+ openmotif openmotif-devel python-devel perl perl-Digest-MD5 swig zlib-devel 
+#UDUnits is required and is in the EPEL repository
+yum install udunits2 udunits2-devel
 ```
 
-Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository you installed earlier.
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Alternatively OpenJDK is available through yum
+
+```bash
+yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel
+```
+
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
+
 ```bash
 yum install hdf5-devel gsl-devel gtest-devel
 ```
@@ -65,11 +80,47 @@ yum install hdf5-devel gsl-devel gtest-devel
 <a name="redhat6"></a>
 
 ### RedHat Enterprise Linux (RHEL) 6
-Follow the RHEL 7 instructions above.
+Trick requires gcc version 4.8+ to compile.  gcc 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability.  To install the software collections, the software collections reposotory needs to be added as a yum repository and the scl-utils package needs to be optionally installed.  The instructions below are specific to Scientific Linux 6, an RHEL derivative.  Repository location will be different for the official RHEL 6 and CentOS.
 
-Trick requires GCC version 4.8+ to compile. GCC 4.9 is available through RHEL's [Software Collections](https://access.redhat.com/documentation/en/red-hat-software-collections/) capability. Follow the instructions [here](https://access.redhat.com/documentation/en-US/Red_Hat_Software_Collections/2/html-single/2.3_Release_Notes/index.html#sect-Installation-Subscribe) to gain access to the Red Hat Software Collections content set.
+```bash
+wget http://ftp.scientificlinux.org/linux/scientific/6x/external_products/softwarecollections/yum-conf-softwarecollections-2.0-1.el6.noarch.rpm
+rpm -ivh yum-conf-softwarecollections-2.0-1.el6.noarch.rpm
 
-Alternatively, download and compile GCC manually.
+# From the software collections repository
+yum install devtoolset-3-gcc-c++
+```
+
+Trick requires the clang/llvm compiler to compile and link the Trick Interface Code Generator.  clang/llvm is available through the [Extra Packages for Enterprise Linux](https://fedoraproject.org/wiki/EPEL) repository.  Download and install the 'epel-release' package.
+
+```bash
+# From the EPEL repository
+yum install llvm llvm-devel llvm-static clang clang-devel
+```
+
+Trick also requires development packages from the base and epel repositories
+
+```bash
+# From the base repository
+yum install bison flex gcc gcc-c++ libxml2-devel make \
+ openmotif openmotif-devel python-devel perl swig zlib-devel
+#UDUnits is required and is in the EPEL repository
+yum install udunits2 udunits2-devel
+```
+
+The javac compiler must be installed.  The javac compiler is included with the Java Development Kit (JDK).  Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK. 
+At the time of this writing (March 2015) the Oracle JDK 1.8 is available from the [Oracle download site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Alternatively OpenJDK is available through yum
+
+```bash
+yum install java-1.8.0-openjdk
+```
+
+Trick makes use of several optional packages if they are present on the system.  These include using the HDF5 package for logging, the GSL packages for random number generation, and google test (gtest) for Trick's unit testing.  These are available from the EPEL repository
+
+```bash
+yum install hdf5-devel gsl-devel gtest-devel
+```
 
 ---
 <a name="fedora24"></a>
@@ -78,7 +129,9 @@ Alternatively, download and compile GCC manually.
 Trick requires development packages from the base repositories.
 
 ```bash
-dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel perl swig zlib-devel llvm llvm-devel llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 udunits2 udunits2-devel
+dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel \
+ perl swig zlib-devel llvm llvm-devel llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 \
+ udunits2 udunits2-devel
 ```
 
 Be sure to install the Oracle JDK. Alternatively, install OpenJDK with this command:
@@ -99,7 +152,9 @@ dnf install hdf5-devel gsl-devel gtest-devel
 All packages required for Trick may be installed through apt-get.
 
 ```bash
-sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common libmotif-dev make openjdk-8-jdk python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common \
+ libmotif-dev make openjdk-8-jdk python2.7-dev swig zlib1g-dev llvm llvm-dev clang \
+ libclang-dev libudunits2-dev
 ```
 
 ---
@@ -158,7 +213,8 @@ brew install --ignore-dependencies openmotif
 
 2. Open a bash shell and install the following packages.
 ```bash
-sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common libmotif-dev make python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
+sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common \
+ libmotif-dev make python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
 ```
 
 3.  Install Java JDK 8 through the ppa repository
