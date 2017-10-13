@@ -129,8 +129,9 @@ yum install hdf5-devel gsl-devel gtest-devel
 Trick requires development packages from the base repositories.
 
 ```bash
-dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif openmotif-devel python-devel \
- perl swig zlib-devel llvm llvm-devel llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 \
+dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif \
+ openmotif-devel python-devel perl swig zlib-devel llvm llvm-devel \
+ llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 \
  udunits2 udunits2-devel
 ```
 
@@ -152,9 +153,9 @@ dnf install hdf5-devel gsl-devel gtest-devel
 All packages required for Trick may be installed through apt-get.
 
 ```bash
-sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common \
- libmotif-dev make openjdk-8-jdk python2.7-dev swig zlib1g-dev llvm llvm-dev clang \
- libclang-dev libudunits2-dev
+sudo apt-get install bison curl flex g++ libx11-dev libxml2-dev libxt-dev \
+ libmotif-common libmotif-dev make openjdk-8-jdk python2.7-dev swig \
+ zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
 ```
 
 ---
@@ -213,8 +214,9 @@ brew install --ignore-dependencies openmotif
 
 2. Open a bash shell and install the following packages.
 ```bash
-sudo apt install bison curl flex g++ libx11-dev libxml2-dev libxt-dev libmotif-common \
- libmotif-dev make python2.7-dev swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
+sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
+ libxt-dev libmotif-common libmotif-dev make python2.7-dev \
+ swig zlib1g-dev llvm llvm-dev clang libclang-dev libudunits2-dev
 ```
 
 3.  Install Java JDK 8 through the ppa repository
