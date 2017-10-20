@@ -266,36 +266,17 @@ The *configure* script will generate makefiles and locate project dependencies a
 ```
 
 ## 3.) Compile Trick
-Now that Trick has been configured and a makefile has been generated, we can run *make* and install Trick.
+Now that Trick has been configured and a makefile has been generated, we can run *make* to compile Trick.
 
 ```bash
 make
 ```
 
-## 4.) Update User Environment
-Open your *.profile* with a text editor. (This assumes you are using BASH for your shell.)
+## 4.) Optionally Update Your Environment
+Gone are the days when you needed to set several environment variables to use Trick. Trick can now be used completely environmentlessly. You no longer need to set `TRICK_HOME` and friends.
 
-```bash
-nano ~/.profile
-```
+Trick still makes use of shell variables, but their existence is only required during simulation compilation and execution. If they are not set, Trick will infer them without polluting your environment. Furthermore, they will be available to any processes that are spawned as part of compilation or execution, so even your own tools may no longer need these variables to be manually set.
 
-Append the following lines to the end of the file
+Similarly, Trick does not require its executables to be on your `PATH`, but you may find it convenient to add them if you prefer to not specify the full path to `trick-CP` every time you build a sim. They are located in `bin` under Trick's root directory. However, if you frequently work with multiple versions of Trick, it is often easier to use a full path than to keep changing an environment variable.
 
-```
-export TRICK_HOME = "${HOME}/Trick"
-export PATH=$PATH:${TRICK_HOME}/bin
-export TRICK_CFLAGS="-g -Wall -Wextra -Wshadow"
-export TRICK_CXXFLAGS="-g -Wall -Wextra -Wshadow"
-```
-
-The first line creates an environmental variable called "\$\{TRICK\_HOME\}" that we are using to indicate the location Trick was installed.
-
-The second line appends Trick's bin directory to the environment path. This allows you to easily access Trick's executable programs from any directory.
-
-The third and fourth lines set Trick's compilation flags for the C and C++ compilers. These flags provide Trick with the information it needs to compile your simulation.
-
-Save the '.profile' file, log out, and then log back in. **You must log out and back in to update your environmental variables before you can use them.**
-
----
-
-You have completed the Trick installation.
+Finally, although setting `TRICK_CFLAGS` and `TRICK_CXXFLAGS` is not necessary, it can be useful to do so if you want a set of flags (`-g` or `-Wall`, for instance) to be applied to all simulation builds.
