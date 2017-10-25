@@ -272,6 +272,15 @@ Now that Trick has been configured and a makefile has been generated, we can run
 make
 ```
 
+You can also install Trick on your machine by running *sudo make install* after you compile Trick.
+
+```bash
+sudo make install
+```
+
+You will need super user privileges in order to copy files directly to your **/usr/local** directory. 
+
+
 ## 4.) Optionally Update Your Environment
 Gone are the days when you needed to set several environment variables to use Trick. Trick can now be used completely environmentlessly. You no longer need to set `TRICK_HOME` and friends.
 
