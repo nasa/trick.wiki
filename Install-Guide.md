@@ -22,6 +22,17 @@ Trick requires various free third party utilities in order to function. All the 
 ## Notes
 ### Clang/LLVM compiler and libraries
 Clang/LLVM can be installed and located manually should your package manager fail to acquire it. You can tell Trick where to find Clang/LLVM with the "--with-llvm" configuration option specified [below](TODO).
+### 32-bit Mode
+If you intend to build Trick in 32-bit mode, you will need 32-bit versions of the libraries in the above table. If a 32-bit version of udunits is not available through your package manager, you can build it from [source](ftp://ftp.unidata.ucar.edu/pub/udunits/udunits-2.2.25.tar.gz):
+```bash
+tar xfvz udunits-2.2.25.tar.gz
+cd udunits-2.2.25
+export CFLAGS="-m32"
+./configure --prefix=/usr/lib
+make
+make install
+```
+
 ### Java
 Trick needs the javac compiler included in the Java Development Kit (JDK). Trick will work with either the Oracle JDK or OpenJDK, but we prefer the Oracle JDK located [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 **Installing both the Oracle JDK and OpenJDK may lead to problems and confusion.** Both use the alternatives program to tell the system which *java* to use, but the OpenJDK packages are inconsistent in their alternatives priority settings and result in unintuitive installation results.
@@ -266,7 +277,7 @@ The *configure* script will generate makefiles and locate project dependencies a
 ```
 
 ## 3.) Compile Trick
-Now that Trick has been configured and a makefile has been generated, we can run *make* to compile Trick.
+Now that Trick has been configured and a makefile has been generated, we can run *make* to compile Trick. To build Trick in 32-bit mode, first set the `TRICK_FORCE_32BIT` environment variable to `1`.
 
 ```bash
 make
@@ -283,10 +294,12 @@ You will need super user privileges in order to copy files directly to the defau
 
 
 ## 4.) Optionally Update Your Environment
-Gone are the days when you needed to set several environment variables to use Trick. Trick can now be used completely environmentlessly. You no longer need to set `TRICK_HOME` and friends.
+Gone are the days when you needed to set several environment variables to use Trick. Trick can now be used completely environmentlessly*. You no longer need to set `TRICK_HOME` and friends.
 
 Trick still makes use of shell variables, but their existence is only required during simulation compilation and execution. If they are not set, Trick will infer them without polluting your environment. Furthermore, they will be available to any processes that are spawned as part of compilation or execution, so even your own tools may no longer need these variables to be manually set.
 
 Similarly, Trick does not require its executables to be on your `PATH`, but you may find it convenient to add them if you prefer to not specify the full path to `trick-CP` every time you build a sim. They are located in `bin` under Trick's root directory. However, if you frequently work with multiple versions of Trick, it is often easier to use a full path than to keep changing an environment variable.
 
 Finally, although setting `TRICK_CFLAGS` and `TRICK_CXXFLAGS` is not necessary, it can be useful to do so if you want a set of flags (`-g` or `-Wall`, for instance) to be applied to all simulation builds.
+
+*The exception to this is if you're building in 32-bit mode, in which case the `TRICK_FORCE_32BIT` environment variable must be set to `1` before you build Trick or any simulation.
