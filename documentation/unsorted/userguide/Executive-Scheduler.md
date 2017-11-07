@@ -9,7 +9,9 @@ The scheduler is implemented by the Trick::Executive class.
 
 The next set of flowcharts details how the Trick main executable runs.
 
-![Executive Initialization](images/executive_flowchart/initialization.png)
+<p align="center">
+<img src="images/executive_flowchart/initialization.png">
+</p>
 
 **Figure 1 Executive Initialization**
 
