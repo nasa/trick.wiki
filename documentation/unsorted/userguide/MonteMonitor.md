@@ -19,7 +19,7 @@ Pass <code>--help</code> for a description of available options. For additional 
 The GUI pictured below may have a different look and feel based on the architecture of the machine on which it is running,
 but the functionality will remain the same.
 
-![Monte Monitor](userguide/images/MonteMonitor.jpg)
+![Monte Monitor](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MonteMonitor.jpg)
 
 ##### Progress Bar
 

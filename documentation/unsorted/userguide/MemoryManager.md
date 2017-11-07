@@ -371,7 +371,7 @@ double (*A)[3][4] = (double(*)[3][4]) TMM_declare_var_s("double A[3][4]");
 (*A)[2][3] = 23.0;
 ```
 
-![Figure1](userguide/images/MM_figure_1.jpg)
+![Figure1](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_1.jpg)
 
 ####Checkpoint Content
 ```
@@ -413,7 +413,7 @@ A[2][2] = 22.0;
 A[2][3] = 23.0;
 ```
 
-![Figure2](userguide/images/MM_figure_2.jpg)
+![Figure2](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_2.jpg)
 
 ####Checkpoint Content
 ```
@@ -466,7 +466,7 @@ A[2][2] = 22.0;
 A[2][3] = 23.0;
 ```
 
-![Figure3](userguide/images/MM_figure_3.jpg)
+![Figure3](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_3.jpg)
 
 ####Checkpoint Content
 ```
