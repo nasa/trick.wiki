@@ -28,7 +28,7 @@ If you intend to build Trick in 32-bit mode, you will need 32-bit versions of th
 tar xfvz udunits-2.2.25.tar.gz
 cd udunits-2.2.25
 export CFLAGS="-m32"
-./configure --prefix=/usr/lib
+./configure --prefix=/usr
 make
 make install
 ```
