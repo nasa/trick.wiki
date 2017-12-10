@@ -486,6 +486,7 @@ LIBRARY DEPENDENCIES:
     (
       (cannon/src/cannon_init.c)
       (cannon/src/cannon_analytic.c)
+      (cannon/src/cannon_shutdown.c)
     )
 *************************************************************/
 
@@ -501,7 +502,7 @@ class CannonSimObject : public Trick::SimObject {
             ("default_data") cannon_default_data( &cannon ) ;
             ("initialization") cannon_init( &cannon ) ;
             (0.01, "scheduled") cannon_analytic( &cannon ) ;
-            ("shutdown") cannon_shutdown(& cannon) ;
+            ("shutdown") cannon_shutdown( &cannon ) ;
         }
 } ;
 
@@ -550,7 +551,7 @@ prototypes in a header file (the preferred method).
 PURPOSE: (S_define Header)
 LIBRARY_DEPENDENCY: ((cannon/src/cannon_analytic.c)
 (cannon/src/cannon_init.c)
-(cannon/src/cannon_default_data.c))
+(cannon/src/cannon_shutdown.c))
 *********************************************************************/
 #include "sim_objects/default_trick_sys.sm"
 ##include "cannon/include/cannon.h"
@@ -566,8 +567,11 @@ class CannonSimObject : public Trick::SimObject {
             ("initialization") cannon_init( &cannon ) ;
             ("default_data") cannon_default_data( &cannon ) ;
             (0.01, "scheduled") cannon_analytic( &cannon ) ;
+            ("shutdown") cannon_shutdown( &cannon) ;
         }
 } ;
+
+CannonSimObject dyn ;
 ```
 
 **Listing 7a - `Alternate Way of Adding Prototypes to S_define`**
