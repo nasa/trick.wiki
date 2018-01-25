@@ -24,6 +24,13 @@ The user may also add their own subscriber by creating a derived class from Tric
 
 The MessageThreadedCout class is included with the simulation but not activated by default.  When activated messages will be written to the standard output stream like MessageCout, but internally we use a separate thread to do the writing.  This helps real-time performance.
 
+To activate the MessageThreadedCout class, add these 2 lines to the input file.
+
+```python
+trick_message.mtcout.init()
+trick.message_subscribe(trick_message.mtcout)
+```
+
 ### User accessible routines
 
 To publish a message:
