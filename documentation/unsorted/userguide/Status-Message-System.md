@@ -16,9 +16,13 @@ There can be any number of Message Subscribers, whose job is to receive (and usu
 - Trick::MessageFile - outputs messages to a file named "send_hs" in the RUN directory
 - Trick::MessageTCDevice - outputs messages to a socket at port 7200, used by the Simulation Control Panel for its Status Messages display
 
-So by default, when you publish a message, it will be output by the three subscribers above.
+When you publish a message, it will be output by the three subscribers above.
 A subscriber can be enabled / disabled at any time during simulation execution to output / ignore messages as desired.
 The user may also add their own subscriber by creating a derived class from Trick::MessageSubscriber.
+
+- Trick::MessageThreadedCout - outputs messages to the standard output stream asynchronously.
+
+The MessageThreadedCout class is included with the simulation but not activated by default.  When activated messages will be written to the standard output stream like MessageCout, but internally we use a separate thread to do the writing.  This helps real-time performance.
 
 ### User accessible routines
 
@@ -40,13 +44,10 @@ If the message subscriber's color is enabled (see below), then a particular colo
 To subscribe / unsubscribe Trick's default subscribers (these call ::message_subscribe / ::message_unsubscribe mentioned above):\n
 By default these are all subscribed. You can use subscribe/unsubscribe throughout a simulation to turn on/off messages at will.
 
-```
-int message_cout_subscribe() ;
-int message_cout_unsubscribe() ;
-int message_file_subscribe() ;
-int message_file_unsubscribe() ;
-int message_device_subscribe() ;
-int message_device_unsubscribe() ;
+```python
+trick.message_unsubscribe(trick_message.mcout)
+trick.message_unsubscribe(trick_message.mdevice)
+trick.message_unsubscribe(trick_message.mfile)
 ```
 
 To enable / disable Trick's default subscribers:\n
