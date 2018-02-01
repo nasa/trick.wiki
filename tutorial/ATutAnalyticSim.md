@@ -730,7 +730,7 @@ TRICK_CXXFLAGS= -g -Wall -Wextra -Wshadow
 The source code and environment are set up. The Trick simulation build tool is
 called **trick-CP** (Trick Configuration Processor). It is responsible for
 parsing through the S_define, finding structures, functions, and ultimately
-creating a simulation executable. Give it a whirl.
+creating a simulation executable.
 
 ```
 % cd $HOME/trick_sims/SIM_cannon_analytic
