@@ -446,6 +446,7 @@ In our case we're just going to print the final cannon ball state.
 /************************************************************************
 PURPOSE: (Print the final cannon ball state.)
 *************************************************************************/
+#include <stdio.h>
 #include "../include/cannon.h"
 #include "trick/exec_proto.h"
 
