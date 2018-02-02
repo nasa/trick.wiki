@@ -812,9 +812,18 @@ To run the simulation, simply execute the `S_main*exe`:
 ```
 
 If all is well, something similar to the following sample output will be
-splashed on the terminal.
+displayed on the terminal.
 
 ```
+IMPACT: ModelTime = 5.096839959, pos = 220.699644186
+
+========================================
+      Cannon Ball State at Shutdown     
+t = 5.2, pos = [220.7, 0], vel = [0, 0]
+========================================
+     REALTIME SHUTDOWN STATS:
+            ACTUAL INIT TIME:        0.159
+         ACTUAL ELAPSED TIME:        0.163
 SIMULATION TERMINATED IN
   PROCESS: 0
   ROUTINE: Executive_loop_single_thread.cpp:98
@@ -823,9 +832,9 @@ SIMULATION TERMINATED IN
        SIMULATION START TIME:        0.000
         SIMULATION STOP TIME:        5.200
      SIMULATION ELAPSED TIME:        5.200
-        ACTUAL CPU TIME USED:        0.176
-       SIMULATION / CPU TIME:       29.491
-     INITIALIZATION CPU TIME:        0.172
+        ACTUAL CPU TIME USED:        0.139
+       SIMULATION / CPU TIME:       37.332
+     INITIALIZATION CPU TIME:        0.135
 ```
 
 ### What Happened?
