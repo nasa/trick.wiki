@@ -837,12 +837,5 @@ SIMULATION TERMINATED IN
      INITIALIZATION CPU TIME:        0.135
 ```
 
-### What Happened?
-
-Now what? The simulation has run? What did it do? In the immortal words of
-Elmer Fudd, "Where did he go?" Why was it so fast? Where is the trajectory?
-
-To get a peek into the simulation, you may, among other things, record data and
-stripchart data while running real-time.
-
+We got the same answer! But, what about the trajectory? In the next section, we’ll see how to record our simulation variables to a file, so we can plot them.
 ---
