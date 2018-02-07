@@ -345,56 +345,7 @@ Checkpoint I/O may be set separately by adding `trick_chkpnt_io([**|*i|*o|*io])`
 * `*io` specifies that both input and output are allowed for the checkpointing.
 
 ###### The Measurement Units Specification
-The second field, `trick_units([measurement_units])`, is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. The following sections describe the new and the previous units specifications in header files, respectively.
-
-Measurement units may be any combination of the below units. Prefixes are allowed only for Metric units.
-
-```
-Trick Measurement Units Summary
--------------------------------
-                Time:   s min  hr day
-Angular Displacement:   r   d  as  am rev
-             Voltage:   v
-            Amperage: amp
-          Resistance: ohm
-               Sound:  dB
-            Unitless:  -- cnt one mol
-
-English System Units
---------------------
- Linear Displacement:  ft  in  yd  mi  n.m.
-                Mass:  sl lbm
-               Force:  oz lbf
-         Temperature:   R   F
-              Energy:   BTU
-               Power:   hp
-            Pressure:   psi
-
-Metric System Units
--------------------
- Linear Displacement:   m
-                Mass:   g  mt
-               Force:   N
-         Temperature:   C   K
-              Energy:   J   TNT
-               Power:   W
-            Pressure:   Pa  atm
-           Frequency:   Hz
-
-Prefixes for Multiples and Submultiples
-(Not valid for English system units)
----------------------------------------
-10**-1    d           10      da
-10**-2    c           10**2    h
-10**-3    m           10**3    k
-10**-6    u           10**6    M
-10**-9    n           10**9    G
-10**-12   p           10**12   T
-10**-15   f           10**15   P
-10**-18   a           10**18   E
-10**-21   z           10**21   Z
-10**-24   y           10**24   Y
-```
+The second field, `trick_units([measurement_units])`, is a required field and specifies the internal source code units for the parameter. These units are important because they give the input processor the knowledge of what units the user's input data needs to be converted to. Trick uses a third-party package, UDUNITS, for units support. It's syntax is specified [here](https://www.unidata.ucar.edu/software/udunits/udunits-current/doc/udunits/udunits2lib.html#Syntax).
 
 ###### User Defined Attributes Fields
 
