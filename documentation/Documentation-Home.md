@@ -54,8 +54,7 @@ The user guide contains information pertinent to Trick users. These pages will h
 
 01. [Simulation Utilities](Simulation-Utilities)  
     01. [Trickcomm](Trickcomm)  
-    01. [Math Utilities](Math-Utilities)  
-    01. [Abstract Data Types](Abstract-Data-Types)  
+    01. [Math Utilities](Math-Utilities)   
 
 01. [Miscellaneous Trick Tools](Miscellaneous-Trick-Tools)  
     01. [Python Variable Server Client](Python-Variable-Server-Client)
