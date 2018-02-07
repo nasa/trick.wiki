@@ -54,7 +54,6 @@ The user guide contains information pertinent to Trick users. These pages will h
 
 01. [Simulation Utilities](Simulation-Utilities)  
     01. [Trickcomm](Trickcomm)  
-    01. [Units Conversion](Units-Conversion)  
     01. [Math Utilities](Math-Utilities)  
     01. [Abstract Data Types](Abstract-Data-Types)  
 
