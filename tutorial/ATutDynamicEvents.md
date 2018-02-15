@@ -80,7 +80,7 @@ double cannon_impact( CANNON* C ) {
     C->rf.error = C->pos[1] ;              /* Specify the event boundary. */
     now = get_integ_time() ;               /* Get the current integration time */
     tgo = regula_falsi( now, &(C->rf) ) ;  /* Estimate remaining integration time. */ 
-    if (tgo == 0.0) {                      /* If we are at the event, it's action time! */1
+    if (tgo == 0.0) {                      /* If we are at the event, it's action time! */
         now = get_integ_time() ;
         reset_regula_falsi( now, &(C->rf) ) ; 
         C->impact = 1 ;
