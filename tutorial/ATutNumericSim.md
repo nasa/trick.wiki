@@ -14,9 +14,9 @@
    * [Updating the Cannonball Sim to use Numerical Integration](#updating-the-cannonball-sim-to-use-numerical-integration)
       - [Listing - **cannon_numeric.h**](#listing_cannon_numeric_h)
    * [Creating a Derivative Class Job](creating-a-derivative-class-job)
-      - [Listing - **cannon_deriv.c**](#listing_cannon_deriv_c)
+      - [Listing - **cannon_deriv()**](#listing_cannon_deriv_func)
    * [Creating an Integration Class Job](#creating-an-integration-class-job)
-      - [Listing - **cannon_integ.c**](#listing_cannon_integ_c)
+      - [Listing - **cannon_integ()**](#listing_cannon_integ_func)
    * [Updating the S_define File](#updating-the-s_define-file)
       - [Listing - **S_define**](#listing_s_define)  
    * [Updating the input.py File](#updating-the-input-py-file)
@@ -225,8 +225,22 @@ int cannon_deriv(CANNON*) ;
 % vi cannon_numeric.h <edit and save>
 ```
 
+### Create **cannon_numeric.c.**
+
+**Header and Includes for `cannon_numeric.c `**
+
+```c
+/*********************************************************************
+  PURPOSE: ( Trick numeric )
+*********************************************************************/
+#include <stddef.h>
+#include "trick/integrator_c_intf.h"
+#include "../include/cannon_numeric.h"
+```
+
+
 <a id=creating-a-derivative-class-job></a>
-## Creating a Derivative Class Job
+#### Creating a Derivative Class Job
 
 In the case of the cannon ball sim, we are making numerous simplifications, like
 assuming that the acceleration of gravity is constant (in real life, it is not)
@@ -234,30 +248,21 @@ and ignoring aerodynamic drag. This means that our cannon ball simulation is not
 as accurate as it might be, but for our purposes here, which is to teach how to
 use Trick, it should be fine.
 
-<a id=listing_cannon_deriv_c></a>
-**Listing - `cannon_deriv.c`**
+<a id=listing_cannon_deriv_func></a>
+**Listing - `cannon_deriv()`**
 
 ```c
-/*********************************************************************
-  PURPOSE: ( Trick integration )
-*********************************************************************/
-#include "../include/cannon_numeric.h"
-#include <math.h>
-
 int cannon_deriv(CANNON* C) {
     C->acc[0] = 0.0 ;
     C->acc[1] = -9.81 ;
     return(0);
 }
-```
 
-```bash
-% cd SIM_cannon_integ/models/cannon/src
-% vi cannon_deriv.c <edit and save>
 ```
+:point_right: **Add cannon\_deriv() to cannon\_numeric.c.**
 
 <a id=creating-an-integration-class-job></a>
-## Creating an Integration Class Job
+#### Creating an Integration Class Job
 
 For our cannon ball sim, our integration job needs to:
 
@@ -275,17 +280,10 @@ variable number of parameters. When calling these functions, the last parameter
 Forgetting the final NULL will likely cause the simulation to crash and ... It
 won't be pretty.
 
-<a id=listing_cannon_integ_c></a>
-**Listing - `cannon_integ.c`**
+<a id=listing_cannon_integ_func></a>
+**Listing - `cannon_integ()`**
 
 ```c
-/*********************************************************************
-  PURPOSE: ( Try Trick integration )
-*********************************************************************/
-#include <stddef.h>
-#include "trick/integrator_c_intf.h"
-#include "../include/cannon_numeric.h"
-
 int cannon_integ(CANNON* C) {
     int ipass;
 
@@ -317,10 +315,7 @@ int cannon_integ(CANNON* C) {
 
 ```
 
-```bash
-% cd SIM_cannon_integ/models/cannon/src
-% vi cannon_integ.c
-```
+:point_right: **Add cannon\_integ() to cannon\_numeric.c.**
 
 <a id=updating-the-s_define-file></a>
 ## Updating the S_define File
@@ -377,8 +372,7 @@ The updated S_define is:
 /****************************************************************
 PURPOSE: (S_define File for SIM_cannon_numeric.)
 LIBRARY_DEPENDENCY: ((cannon/src/cannon_init.c)
-                     (cannon/src/cannon_integ.c)
-                     (cannon/src/cannon_deriv.c))
+                     (cannon/src/cannon_numeric.c))
 ****************************************************************/
 #include "sim_objects/default_trick_sys.sm"
 ##include "cannon/include/cannon_numeric.h"
