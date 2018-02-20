@@ -325,7 +325,7 @@ Next, our S_define file needs to be updated.
 ### Update LIBRARY DEPENDENCIES
 In the `LIBRARY_DEPENDENCY` section, replace:
 `(cannon/src/cannon_analytic.c)`
-with `(cannon/src/cannon_integ.c)` and `(cannon/src/cannon_deriv.c)`.
+with `(cannon/src/cannon_numeric.c)`.
 
 ### Update ##include Header File
 
