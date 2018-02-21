@@ -188,7 +188,7 @@ And then copy the sim directory.
 
 ```bash
 % cd ..
-% cp -r SIM_cannon_analytic SIM_cannon_integ
+% cp -r SIM_cannon_analytic SIM_cannon_numeric
 ```
 
 ### Create **cannon_numeric.h.**
@@ -221,7 +221,7 @@ int cannon_deriv(CANNON*) ;
 #endif
 ```
 ```bash
-% cd SIM_cannon_integ/models/cannon/include
+% cd SIM_cannon_numeric/models/cannon/include
 % vi cannon_numeric.h <edit and save>
 ```
 
@@ -234,6 +234,7 @@ int cannon_deriv(CANNON*) ;
   PURPOSE: ( Trick numeric )
 *********************************************************************/
 #include <stddef.h>
+#include <stdio.h>
 #include "trick/integrator_c_intf.h"
 #include "../include/cannon_numeric.h"
 ```
@@ -253,11 +254,16 @@ use Trick, it should be fine.
 
 ```c
 int cannon_deriv(CANNON* C) {
-    C->acc[0] = 0.0 ;
-    C->acc[1] = -9.81 ;
+
+    if (!C->impact) {
+        C->acc[0] = 0.0 ;
+        C->acc[1] = -9.81 ;
+    } else {
+        C->acc[0] = 0.0 ;
+        C->acc[1] = 0.0 ;
+    }
     return(0);
 }
-
 ```
 :point_right: **Add cannon\_deriv() to cannon\_numeric.c.**
 
@@ -384,7 +390,8 @@ class CannonSimObject : public Trick::SimObject {
         ("initialization") cannon_init( &cannon ) ;
         ("default_data") cannon_default_data( &cannon ) ;
         ("derivative") cannon_deriv( &cannon) ;
-        ("integration") trick_ret= cannon_integ( & cannon);
+        ("integration") trick_ret= cannon_integ( &cannon);
+        ("shutdown") cannon_shutdown( &cannon);
     }
 };
 
@@ -415,7 +422,7 @@ There is nothing different about running with Trick integration. We just need to
 build the simulation and run it.
 
 ```
-% cd $HOME/trick_sims/SIM_cannon_integ
+% cd $HOME/trick_sims/SIM_cannon_numeric
 % trick-CP
 ```
 
@@ -437,12 +444,12 @@ Trick integration.
 There should be the two SIMs in the "Sims/Runs" pane of trick-dp:
 
     1. `SIM_cannon_analytic`, and
-    2. `SIM_cannon_integ`.
+    2. `SIM_cannon_numeric`.
 
 2. Double click `SIM_cannon_analytic->RUN_test`
 This will move `SIM_cannon_analytic/RUN_test` to the selection box.
 
-3. Double click `SIM_cannon_integ->RUN_test`
+3. Double click `SIM_cannon_numeric->RUN_test`
 Now the two RUNs we wish to compare will be present in the selection box.
 
 4. Double click `SIM_cannon_analytic/DP_cannon_xy`

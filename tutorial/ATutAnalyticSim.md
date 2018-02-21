@@ -404,7 +404,7 @@ int cannon_analytic( CANNON* C ) {
         C->vel[1] = 0.0;
         if ( !C->impact ) {
             C->impact = 1;
-            fprintf(stderr, "\n\nIMPACT: ModelTime = %.9f, pos = %.9f\n\n", C->impactTime, C->pos[0] ) ;
+            fprintf(stderr, "\n\nIMPACT: t = %.9f, pos[0] = %.9f\n\n", C->impactTime, C->pos[0] ) ;
         }
     }
     /*
@@ -454,10 +454,10 @@ int cannon_shutdown( CANNON* C) {
     double t = exec_get_sim_time();
     printf( "========================================\n");
     printf( "      Cannon Ball State at Shutdown     \n");
-    printf( "t = %g, pos = [%g, %g], vel = [%g, %g]\n", t, C->pos[0], C->pos[1], C->vel[0], C->vel[1] );
+    printf( "t = %g\n", t);
+    printf( "pos = [%.9f, %.9f]\n", C->pos[0], C->pos[1]);
+    printf( "vel = [%.9f, %.9f]\n", C->vel[0], C->vel[1]);
     printf( "========================================\n");
-    C->impactTime = 0.0;
-    C->impact = 0.0;
     return 0 ;
 }
 ```
@@ -815,15 +815,18 @@ If all is well, something similar to the following sample output will be
 displayed on the terminal.
 
 ```
-IMPACT: ModelTime = 5.096839959, pos = 220.699644186
+IMPACT: t = 5.096839959, pos[0] = 220.699644186
 
 ========================================
       Cannon Ball State at Shutdown     
-t = 5.2, pos = [220.7, 0], vel = [0, 0]
+t = 5.2
+pos = [220.699644186, 0.000000000]
+vel = [0.000000000, 0.000000000]
 ========================================
      REALTIME SHUTDOWN STATS:
-            ACTUAL INIT TIME:        0.159
-         ACTUAL ELAPSED TIME:        0.163
+     REALTIME TOTAL OVERRUNS:            0
+            ACTUAL INIT TIME:        0.203
+         ACTUAL ELAPSED TIME:       12.434
 SIMULATION TERMINATED IN
   PROCESS: 0
   ROUTINE: Executive_loop_single_thread.cpp:98
@@ -832,9 +835,9 @@ SIMULATION TERMINATED IN
        SIMULATION START TIME:        0.000
         SIMULATION STOP TIME:        5.200
      SIMULATION ELAPSED TIME:        5.200
-        ACTUAL CPU TIME USED:        0.139
-       SIMULATION / CPU TIME:       37.332
-     INITIALIZATION CPU TIME:        0.135
+        ACTUAL CPU TIME USED:        0.198
+       SIMULATION / CPU TIME:       26.264
+     INITIALIZATION CPU TIME:        0.144
 ```
 
 We got the same answer! But, what about the trajectory? In the next section, we’ll see how to record our simulation variables to a file, so we can plot them.

@@ -87,7 +87,7 @@ double cannon_impact( CANNON* C ) {
         C->impactTime = now ;
         C->vel[0] = 0.0 ; C->vel[1] = 0.0 ;
         C->acc[0] = 0.0 ; C->acc[1] = 0.0 ;
-        fprintf(stderr, "\n\nIMPACT: SimTime = %.9f, pos = %.9f\n\n", now, C->pos[0] ) ;
+        fprintf(stderr, "\n\nIMPACT: t = %.9f, pos[0] = %.9f\n\n", now, C->pos[0] ) ;
     }
     return (tgo) ;
 }
@@ -235,7 +235,14 @@ Execute the Simulation:
 You should see:
 
 ```
-IMPACT: SimTime = 5.096839959, ModelTime = 5.096839959, pos = 220.699644186
+IMPACT: t = 5.096839959, pos[0] = 220.699644186
+
+========================================
+      Cannon Ball State at Shutdown
+t = 5.2
+pos = [220.699644186, 0.000000000]
+vel = [0.000000000, 0.000000000]
+========================================
 ```
 
 **It's the same answer we got from our analytic simulation!**
