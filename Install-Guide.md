@@ -184,7 +184,7 @@ sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 ---
 <a name="macosx"></a>
 
-### MacOSX 10.12/10.11
+### MacOSX 10.13/10.12/10.11
 
 1. Download and install Command Line Tools for MacOSX by opening a terminal and running the following command.
 
@@ -194,26 +194,40 @@ xcode-select --install
 
 2. Install Homebrew, MacOSX's unofficial package manager.
 
-```bash  
+```bash
+# bash  
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+or
+```csh
+# csh
+curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | ruby
 ```
 
 3. Install cask to get java and xquartz.
 
-```
-brew install caskroom/cask/brew-cask
+```bash
+# brew install caskroom may not be required anymore
+# brew install caskroom/cask/brew-cask
 brew cask install java xquartz
 ```
 
 4. Finally, install the remaining dependencies.
 
 ```
-brew install llvm swig udunits openmotif  
+# (3/13/18) The default version for llvm is now 6.0 which does not work with Xcode 9.2.
+# The current workaround is to install llvm@5 and configure Trick to use llvm@5
+brew install llvm@5 swig udunits openmotif  
 ```
 
 Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use the following command to skip installing these packages if you encounter conflicts.
 ```
 brew install --ignore-dependencies openmotif
+```
+
+To configure Trick to use the llvm@5 directory
+```
+./configure --with-llvm=/usr/local/opt/llvm@5
 ```
 
 ---
@@ -223,7 +237,7 @@ brew install --ignore-dependencies openmotif
 
 1.  Set up the Ubuntu Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
 
-2. Open a bash shell and install the following packages.
+2. Open a bash shell and install the following packages.with
 ```bash
 sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
  libxt-dev libmotif-common libmotif-dev make python2.7-dev \
