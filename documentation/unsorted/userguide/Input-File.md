@@ -11,14 +11,14 @@ its associated input file syntax, will be discussed.
 
 The parameter naming convention for ALL input parameters is the parameter's actual
 source code name. The following is a line from an input file :
-
+```python
 ball.obj.state.output.position[0] = 1.0 ;
-
+```
 In this example, ball is the sim object name in the S_define file for a sim object
 which contains the data structure named obj, where the obj data structure declaration
 is as follows:
 
-```
+```cpp
 class BallSimObject : Trick::SimObject { 
 ...
   Ball obj ;
@@ -28,9 +28,9 @@ class BallSimObject : Trick::SimObject {
 BallSimObject ball ;
 ```
 
-<tt>state</tt> is a class found in the Ball class.
+`state` is a class member found in the `Ball` class.
 
-```
+```cpp
 class Ball {
 ...
     public:
@@ -39,10 +39,10 @@ class Ball {
 };
 ```
 
-<tt>output</tt> is a member of the BallState class, and finally <tt>position</tt> is
-a member of the BallStateOutput class.
+`output` is a member of the `BallState` class, and finally `position` is
+a member of the `BallStateOutput` class.
 
-```
+```cpp
 class BallState {
 ...
   public:
@@ -60,7 +60,7 @@ class BallStateOutput {
 
 Arrays of simulation parameters may be read and written to with one Python statement.
 
-```
+```python
 """
 These variables are declared in the ball structure.
 double da[3] ;
@@ -84,9 +84,9 @@ print ball.daa
 
 ### Accessing Simulation Enumerated Types
 
-Global Enumerations are available through the "trick" module.
+Global Enumerations are available through the `trick` module.
 
-```
+```python
 # from sim_services/include/Flag.h
 
 print trick.True trick.False trick.Yes trick.No
@@ -99,7 +99,7 @@ Almost all functions and public object methods are available to call from the Py
 Arguments must be filled in just as they would be in C/C++ code.  There is more information about what
 Trick simulation services routines are available later in this chapter.
 
-```
+```python
 # Trick simulation services routines are called by "trick.<function>".
 trick.exec_get_sim_time()
 trick.checkpoint(100.0)
@@ -116,7 +116,7 @@ ball.obj.state.print_position()
 When calling functions, intrinsic typed simulation variables, e.g. int or double, will not work directly
 as intrisic typed arguments.
 
-```
+```cpp
 // If we have a c function
 void foo( double d) ;
 
@@ -127,16 +127,16 @@ double length ; /* (m) length */
 
 This call in the input will not work
 
-```
+```python
 # Will not work
 foo(length)
 ```
 
 The reason is that in python space the variable length is an object that contains both the value of length
-and the units.  The built in python command float() will strip the units off leaving a double that can be
+and the units.  The built in python command `float()` will strip the units off leaving a double that can be
 used in the function call.
 
-```
+```python
 # Works
 foo(float(length))
 ```
@@ -148,10 +148,10 @@ Structure and class variables do not carry around units, and therefore the units
 It is possible to create new objects and allocate new memory for structures directly in the Python
 input file.  There are at least two ways to allocate memory.
 
-The first method is to call the Trick::MemoryManager routines to allocate memory.  This is the preferred method.
-There are 3 Trick::MemoryManager calls with varying arguments that can be used to allocate memory
+The first method is to call the `Trick::MemoryManager` routines to allocate memory.  This is the preferred method.
+There are 3 `Trick::MemoryManager` calls with varying arguments that can be used to allocate memory
 
-```
+```python
 trick.TMM_declare_var_s("declaration")
 trick.TMM_declare_var_1d("enh_type_spec", e_elems)
 trick.alloc_type(e_elems , "enh_type_spec")
@@ -191,9 +191,9 @@ variables in C/C++ routines.  And like local variables in C/C++ if the python va
 input file, then python will try and free the memory associated with the local object.  Memory allocated this
 way is not checkpointable or data recordable.
 
-For example if we are trying to instantiate a new C++ "Ball" object in the input file.
+For example if we are trying to instantiate a new C++ `Ball` object in the input file.
 
-```
+```python
 # The new_ball_1 instantiation is at the top level, new_ball_1 will not be freed.
 new_ball_1 = trick.Ball() ;
 
@@ -206,10 +206,10 @@ def foo():
 
 To stop python from freeing this memory we must tell python that it does not own the memory.
 This can be done in two ways.  1) Tell Python it does not own the memory by modifying the
-<tt>thisown</tt> flag.  2) Use a non-constructor routine that allocates memory and returns that
+`thisown` flag.  2) Use a non-constructor routine that allocates memory and returns that
 to the Python variable.
 
-```
+```python
 # In the above example, we can avoid new_ball_2 from being freed
 # when foo returns by setting the thisown flag to 0 in the new_ball_2 object.
 
@@ -238,7 +238,7 @@ def foo():
 
 Comments in Python come in two forms.
 
-```
+```python
 # A single line comment starts with a '#' sign
 
 """
@@ -251,7 +251,7 @@ three sets of double quotes.
 
 There are several ways to include files in Python.
 
-```
+```python
 # One way is to use the execfile command
 execfile("Modified_data/data_record.py")
 
@@ -267,7 +267,7 @@ import my_new_module
 Local variables may be used anywhere in the Python input file.  Local variables will follow normal
 Python scoping rules.  Shortcut variable names may be created to reference simulation variables.
 
-```
+```python
 my_position = ball.obj.state.output.position
 
 my_position[0] = 4.5
@@ -279,9 +279,9 @@ print ball.obj.state.output_position
 
 ### Environment Variables
 
-Environment Variables are available through the Python <tt>os.getenv</tt> call
+Environment Variables are available through the Python `os.getenv` call
 
-```
+```python
 print os.getenv("TRICK_CFLAGS")
 ```
 
@@ -292,9 +292,9 @@ structure definition file declaration. It specifies the units for the internal s
 use for that parameter. However, Trick users also have certain control over units specification
 from the input file.
 
-trick.attach_units() attaches a unit to a value or some Python objects.
+`trick.attach_units()` attaches a unit to a value or some Python objects.
 
-```
+```python
 """
 This variables is declared in the ball structure.
 double position[3] ;     /* (m) X,Y,Z position */
@@ -322,17 +322,17 @@ ball.position = [trick.attach_units( "ft" , 1.0 ) , trick.attach_units( "m" , 2.
 
 Printing parameters in the Python script will include the attached units.
 
-```
-print ball.position
+```pycon
+>>> print ball.position
 [1.0m , 2.0m , 3.0m]
 ```
 
 ### Time Based Input Processing
 
 The input processor allows pieces of the input file to be processed at a later simulation time.
-To process code at a later time call trick.add_read(<time>, "<code_to_be_executed>"). 
+To process code at a later time call `trick.add_read(<time>, "<code_to_be_executed>")`. 
 
-```
+```python
 # simple statement
 trick.add_read(1.0 , "ball.obj.state.out.position[0] = 4.0") ;
 
@@ -355,11 +355,11 @@ trick.add_read(read , ... )
 
 ### Freeze the Simulation
 
-To freeze a simulation call trick.freeze([<freeze_time>]).  trick.freeze() called with no
+To freeze a simulation call `trick.freeze([<freeze_time>])`.  `trick.freeze()` called with no
 arguments will freeze immediately.  An optional freeze time may be provided to freeze some time
 in the future.
 
-```
+```python
 # Freezes immediately
 trick.freeze()
 
@@ -373,11 +373,11 @@ trick.freeze(trick.exec_get_sim_time() + 5.0)
 
 ### Checkpoint the Simulation
 
-To checkpoint a simulation call trick.checkpoint([<checkpoint_time>]).  trick.checkpoint() called with no
+To checkpoint a simulation call `trick.checkpoint([<checkpoint_time>])`.  `trick.checkpoint()` called with no
 arguments will checkpoint immediately.  An optional checkpoint time may be provided to checkpoint some time
 in the future.
 
-```
+```python
 # Checkpoints immediately
 trick.checkpoint()
 
@@ -394,7 +394,7 @@ To shutdown a simulation call trick.stop([<stop_time>]).  trick.stop() called wi
 arguments will shutdown immediately.  An optional stop time may be provided to shutdown some time
 in the future.
 
-```
+```python
 # Stop immediately
 trick.stop()
 
@@ -413,7 +413,7 @@ For information on how Trick processes events during runtime, see [[Event Proces
 
 #### Basic Event Usage
 
-```
+```python
 # Create an event that can be viewed and manipulated in MTV, and can be checkpointed
 <event name> =  trick.new_event("<event name>")
 # Alternatively, you can create an unnamed event (hidden in MTV and not checkpointable)
@@ -451,7 +451,7 @@ trick.add_event(<event name>)
 
 #### Advanced Event (Malfunction) Usage
 
-```
+```python
 # Insert the event before/after a "target" job so that it is evaluated then (as opposed to top of frame)
 # Note that the event cycle is ignored in this case, the event takes on the cycle time of the target job
 # Also note that an event can be inserted before/after multiple target jobs,
@@ -517,12 +517,12 @@ trick.delete_event(<event_name>)
 
 #### Setting variables synchronously: Real Time Variable Injector
 
-You can also use rti_add/rti_fire commands in your event action syntax (or as standalone commands in the input file or
+You can also use `rti_add`/`rti_fire` commands in your event action syntax (or as standalone commands in the input file or
 via the variable server) to set variables. See "Real Time Variable Injector".
 
 #### Accessing the current Event state
 
-```
+```python
 <event name>.condtion_fired(<index>)          # boolean:  test if a particular event condition fired this cycle
 <event name>.condition_fired_count(<index>)   # integer:  number of times a particular event condition has fired
 <event name>.condtion_fired_time(<index>)     # double:   last sim time a particular event condition has fired
@@ -543,7 +543,7 @@ via the variable server) to set variables. See "Real Time Variable Injector".
 
 Hopefully this example shows the various things you can do using events without being too confusing. Even the event components themselves can be queried and changed.
 
-```
+```python
 # In this event example:
 #    evaluate velocity before integration...
 #    if it is over 50, print a message
