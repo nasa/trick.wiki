@@ -178,7 +178,7 @@ require one assignment for each of its non-composite data members.
 - Checkpoint Directives - invoke a checkpoint specific command.
 
 
-###Writing Checkpoints
+### Writing Checkpoints
 
 Checkpoint every allocation that the MemoryManager knows about to a std::stream.
 ```
@@ -223,7 +223,7 @@ Checkpoint every allocation that the MemoryManager knows about to a file.
 void  TMM_write_checkpoint( const char* filename) ;
 ```
 
-###Example - Checkpointing a Named, Local Allocation
+### Example - Checkpointing a Named, Local Allocation
 In the example below we ask the Memory Manager to allocate an array of three
 doubles named *dbl_array*. **declare_var** returns a pointer to the array. Using
 the pointer, we then initialize the array. Finally we checkpoint the variable to
@@ -252,7 +252,7 @@ Declarations* section cause variables to be allocated just like the declare_var(
 call above.  The assignments in the *Variable Assignments* section restore the
 values of the variables.
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 double dbl_array[3];
@@ -262,7 +262,7 @@ dbl_array =
     {1.1, 2.2, 3.3};
 ```
 
-###Example - Checkpointing an Anonymous, Local Allocation
+### Example - Checkpointing an Anonymous, Local Allocation
 In the following example, we are not giving a name to the variable that we are
 creating.
 
@@ -278,7 +278,7 @@ trick_MM->write_checkpoint( std::cout );
 In the checkpoint below, notice that the variable is given a **temporary** name
 for checkpointing.
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 double trick_anon_local_0[3];
@@ -288,7 +288,7 @@ trick_anon_local_0 =
     {1.1, 2.2, 3.3};
 ```
 
-###Example - Checkpointing a Named, External Allocation
+### Example - Checkpointing a Named, External Allocation
 In this example, we are allocating the memory for the variable directly rather
 than asking the Memory Manager to do it.
 
@@ -307,7 +307,7 @@ Because this object is **extern**, the MemoryManager must be able to lookup its
 address by name. Therefore the simulation must ensure that the object exists and
 is cataloged before attempting to reload its contents from a checkpoint.
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 // extern double dbl_array[3];
@@ -317,7 +317,7 @@ dbl_array =
     {1.1, 2.2, 3.3};
 ```
 
-###Example - Checkpointing an Anonymous, External Allocation
+### Example - Checkpointing an Anonymous, External Allocation
 
 In the following example, we are allocating the memory for the variable directly
 and not giving it a name. **This is typically not a good idea**.
@@ -340,7 +340,7 @@ extern object, we need to make sure that it has a name, and is cataloged.
 In the checkpoint note the temporary name indciates that the variable is
 allocated externally to the Memory Manager.
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 
@@ -349,9 +349,9 @@ trick_anon_extern_0 =
     {1.1, 2.2, 3.3};
 ```
 
-###Example - Checkpointing a Constrained Array
+### Example - Checkpointing a Constrained Array
 
-####Allocation of an two-dimensional constrained array of doubles:
+#### Allocation of an two-dimensional constrained array of doubles:
 
 ```
 #include "memorymanager_c_intf.h"
@@ -373,7 +373,7 @@ double (*A)[3][4] = (double(*)[3][4]) TMM_declare_var_s("double A[3][4]");
 
 ![Figure1](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_1.jpg)
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 double A[3][4];
@@ -388,9 +388,9 @@ A =
     };
 ```
 
-###Example - Checkpointing an Unconstrained Array
+### Example - Checkpointing an Unconstrained Array
 
-####Allocation of an anonymous two-dimensional unconstrained array of doubles:
+#### Allocation of an anonymous two-dimensional unconstrained array of doubles:
 
 ```
 #include "memorymanager_c_intf.h"
@@ -415,7 +415,7 @@ A[2][3] = 23.0;
 
 ![Figure2](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_2.jpg)
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 double* trick_anon_local_0[3];
@@ -437,7 +437,7 @@ trick_anon_local_3 =
     {20, 21, 22, 23};
 ```
 
-###Example - Another Checkpoint of an Unconstrained Array
+### Example - Another Checkpoint of an Unconstrained Array
 
 Allocation of a two-dimensional unconstrained array of doubles with contiguous storage:
 
@@ -468,7 +468,7 @@ A[2][3] = 23.0;
 
 ![Figure3](https://github.com/nasa/trick/wiki/documentation/unsorted/userguide/images/MM_figure_3.jpg)
 
-####Checkpoint Content
+#### Checkpoint Content
 ```
 // Variable Declarations.
 double* A[3];
@@ -514,7 +514,7 @@ int Trick::MemoryManager::read_checkpoint_from_string(const char *s);
 ```
 int Trick::MemoryManager::read_checkpoint_from_string(const char *s);
 ```
-###Example: Checkpoint Restore from C++
+### Example: Checkpoint Restore from C++
 
 ```
 #include "MemoryManager.hh"
@@ -533,7 +533,7 @@ for (int ii=0; ii < 10; ii++) {
 }
 std::cout << std::endl;
 ```
-####Output
+#### Output
 ```
 1 2 3 4 5 6 7 8 9 10
 ```
