@@ -160,6 +160,14 @@ drg.set_job_class(<string class_name>)
 ```
  
 
+### Changing the Max File Size of a Data Record Group (Ascii and Binary only)
+
+The default size of a data record is 1 GiB. A new size can be set through the set_max_file_size method. For unlimited size, pass 0.
+
+```python
+drg.set_max_file_size(<uint64 file_size_in_bytes>)
+```
+
 ### Example Data Recording Group
 
 This is an example of a data recording group in the input file
@@ -206,6 +214,17 @@ int Trick::DataRecordGroup::set_cycle
 int Trick::DataRecordGroup::set_freq
 int Trick::DataRecordGroup::set_job_class
 int Trick::DataRecordGroup::set_max_buffer_size
+
+```
+This list of routines provide file size configuration for Ascii and Binary:
+
+```c++
+
+int set_max_size_record_group (const char * in_name, uint64_t bytes ) ;
+int dr_set_max_file_size ( uint64_t bytes ) ;
+
+int Trick::DataRecordGroup::set_max_file_size
+
 ```
 
 This list of routines provide some additional configuration for DR_Ascii format only:
