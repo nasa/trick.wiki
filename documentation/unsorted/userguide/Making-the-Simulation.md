@@ -32,41 +32,22 @@ Model source files are found through LIBRARY DEPENDENCIES. Starting in the S_def
 
 Sometimes a programmer may want Trick to pick up specific compiler flags or some special makefile rule for building a model or building the simulation. Trick allows the programmer to override the default Makefile rules with a facility we are calling "makefile overrides".
 
-For overrides in model directories, a user can create a file called "makefile_overrides". In this file s/he can override any of the rules that are within the Makefile. When a make_build command is issued, this makefile_overrides file is looked for and if it is present, it is included from the Makefile. The rules contained in the overrides file are then read in when make is called.
+For overrides in model directories, a user can create a file called `makefile_overrides`. This file allows the user to augment or override rules in the main simulation `makefile`. `makefile_overrides` applies to all files in the directory in which it is located. Additionally, special treatment is afforded to directories specifically named `src`. In such directories, if no `makefile_overrides` exists, the parent directory is searched as well, and any `makefile_overrides` found there applies to the files in `src` in addition to the parent directory. Again, searching of the parent directory only occurs for directories named `src`, and the search does not extend beyond the immediate parent directory. This special treatment of `src` is a relic of the past, and you should prefer putting `makefile_overrides` in the same directory as the source files themselves.
 
-This same file is looked for in each directory when a CP is performed. Each "makefile_overrides" file in this case is read into memory and certain rules are translated so only those files in that directory are affected. Instead of just including these files (where there can be multiple files), all of the translated output is inserted into the Makefile.
+Additional make-like syntax is available in `makefile_overrides` to apply changes to subsets of files. `objects:` will be replaced with all object files to be created from all source files in the directory. For instance,
 
-For overrides in sim directories, there is a sim specific overrides file called "S_overrides.mk". If this file is present in the sim directory, it is included after the directory specific overrides. The rules in this file are the last word in how things are going to compile.
-
-#### Example Of How To Optimize A Model
-
-Go to model dir to optimize
-
-```
-UNIX Prompt> cd /user/me/trick_models/ball/L1
+```make
+objects: TRICK_CXXFLAGS += -Wall
 ```
 
-Edit a file called "makefile_overrides" with the following line:
+will cause all source files in the directory to be compiled with the additional flags. You can select a subset of files by extension by prepending `objects:` with the extension to affect:
 
+```make
+cpp_objects: TRICK_CXXFLAGS += -Wextra
 ```
-objects: TRICK_CFLAGS += -O3
-```
+will cause only files ending in `.cpp` to receive the additional flags.
 
-Do a make_build
-
-```
-UNIX Prompt>make_build
-```
-
-After make_build, look at Makefile. There is a line "include makefile_overrides". This is what will pick up the optimization flag.
-
-Build the model.
-
-```
-UNIX Prompt> make
-```
-
-That's it.
+For overrides in sim directories, there is a sim specific overrides file called `S_overrides.mk`. If this file is present in the sim directory, it is included after the directory-specific overrides. The rules in this file are the last word in how things are going to compile.
 
 #### Example Of How To Add a Pre-compiled Library to the Simulation
 
