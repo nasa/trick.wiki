@@ -47,8 +47,8 @@ cpp_objects: TRICK_CXXFLAGS += -Wextra
 ```
 will cause only files ending in `.cpp` to receive the additional flags.
 
-Other possibilities are: ```c_objects``` , '''f_objects''' , '''l_objects''' , '''y_objects''' , '''C_objects''' , '''cc_objects''' , '''cxx_objects''' , and
-'''CPLUSPLUS_objects''' .
+Other possibilities are: ```c_objects``` , ```f_objects``` , ```l_objects``` , ```y_objects``` , ```C_objects``` , ```cc_objects``` , ```cxx_objects``` , and
+```CPLUSPLUS_objects``` .
 
 For overrides in sim directories, there is a sim specific overrides file called `S_overrides.mk`. If this file is present in the sim directory, it is included after the directory-specific overrides. The rules in this file are the last word in how things are going to compile.
 
