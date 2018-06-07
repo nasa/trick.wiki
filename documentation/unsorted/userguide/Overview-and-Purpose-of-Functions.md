@@ -4,17 +4,14 @@ All functions listed in Table 1, can be started at the UNIX command prompt by en
 
 Name                         | Description
 ----                         | -----------
-CP                           | Configuration Processor - builds simulation executable
-fxplot                       | Data Products plots, tables, and displays generation
-trick_dp                     | Data Products user interface
-trick_ui                     | Trick developer’s interface
+trick-CP                           | Configuration Processor - builds simulation executable
+trick-fxplot                       | Data Products plots, tables, and displays generation
+trick-dp                     | Data Products user interface
 ICG                          |Interface Code Generator - parses header files and builds I/O code
-install_user                 | Installs user for current Trick environment
-kill_sim                     | Kills runaways simulations
+trick-killsim                     | Kills runaways simulations
 make                         | Standard UNIX make command
-make_build                   | Makefile builder
 S_main_${TRICK_HOST_CPU}.exe | Specific Trick Simulation
-trick_version                | Displays the currently installed Trick Release Version
+trick-version                | Displays the currently installed Trick Release Version
 
 **Table 1. Trick Processor and Utility Functions**
 
