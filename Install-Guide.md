@@ -280,6 +280,19 @@ ifconfig
 sudo <edit_cmd> /etc/hosts
 ```
 
+6. You may have to change the sslVersion that git uses.
+```bash
+# Edit ${HOME}/.gitconfig
+sudo <edit_cmd> ${HOME}/.gitconfig
+```
+
+Add the following text to ${HOME}/.gitconfig
+
+```
+[httpd]
+    sslVersion = tlsv1.2
+```
+
 ### Windows 10 Version 1703 OS build 15063 (Creators Update)
 
 1.  Set up the Ubuntu Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
