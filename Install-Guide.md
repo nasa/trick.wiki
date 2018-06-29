@@ -283,7 +283,7 @@ sudo <edit_cmd> /etc/hosts
 6. You may have to change the sslVersion that git uses.
 ```bash
 # Edit ${HOME}/.gitconfig
-sudo <edit_cmd> ${HOME}/.gitconfig
+<edit_cmd> ${HOME}/.gitconfig
 ```
 
 Add the following text to ${HOME}/.gitconfig
