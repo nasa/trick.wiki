@@ -333,14 +333,14 @@ The following commands will clone the Trick repository into a folder named *Tric
 
 ```bash
 cd ${HOME}
-git clone https://github.com/nasa/trick.git Trick
+git clone https://github.com/nasa/trick
 ```
 
 ## 2.) Configure Trick 
-Navigate to the *Trick* directory you just created and run the *configure* script.
+Navigate to the *trick* directory you just created and run the *configure* script.
 
 ```bash
-cd ${HOME}/Trick
+cd ${HOME}/trick
 ./configure
 ```
 
