@@ -253,7 +253,7 @@ To configure Trick to use the llvm@5 directory
 ```bash
 sudo apt-get update
 sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
- libxt-dev libmotif-common libmotif-dev make python2.7-dev \
+ libxt-dev libxtst6 libxi6 libmotif-common libmotif-dev make python2.7-dev \
  swig zlib1g-dev llvm-6.0-dev llvm clang libclang-dev libudunits2-dev
 ```
 
