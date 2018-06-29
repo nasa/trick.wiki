@@ -329,7 +329,7 @@ sudo <edit_cmd> /etc/hosts
 
 ## 1.) Clone Trick
 
-The following commands will clone the Trick repository into a folder named *Trick* in your home directory. You can install multiple copies of Trick in different locations to isolate your simulation environments from one another. 
+The following commands will clone the Trick repository into a folder named *trick* in your home directory. You can install multiple copies of Trick in different locations to isolate your simulation environments from one another. 
 
 ```bash
 cd ${HOME}
