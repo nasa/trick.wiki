@@ -244,6 +244,40 @@ To configure Trick to use the llvm@5 directory
 ---
 <a name="windows10"></a>
 
+### Windows 10.0.16299 (Fall Creators Update)
+
+1.  Install Ubuntu 18.04 in the Windows Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide).
+
+2. Open a bash shell and install the following packages
+
+```bash
+sudo apt-get update
+sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
+ libxt-dev libmotif-common libmotif-dev make python2.7-dev \
+ swig zlib1g-dev llvm-6.0-dev clang libclang-dev libudunits2-dev
+```
+
+3.  Install Java JDK 8 through the ppa repository
+```bash
+sudo apt-add-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt install oracle-java8-installer
+```
+
+4. Install an X-windows server like [Xming.](https://sourceforge.net/projects/xming/?source=typ_redirect)
+
+5. Ensure hostname resolves to an address.  
+```bash
+# Get name of machine
+hostname
+# Get IP of name
+hostname -i
+# If hostname -i returns an error find IP address
+ifconfig
+# Add an entry to /etc/hosts to associate IP address to hostname "numeric.ip.address hostname"
+sudo <edit_cmd> /etc/hosts
+```
+
 ### Windows 10.0.15063 (Creators Update)
 
 1.  Set up the Ubuntu Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
