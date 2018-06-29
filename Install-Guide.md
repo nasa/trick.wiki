@@ -244,7 +244,7 @@ To configure Trick to use the llvm@5 directory
 ---
 <a name="windows10"></a>
 
-### Windows 10.0.16299 (Fall Creators Update)
+### Windows 10 version 1709 OS build 16299 (Fall Creators Update)
 
 1.  Install Ubuntu 18.04 in the Windows Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide).
 
@@ -280,7 +280,7 @@ ifconfig
 sudo <edit_cmd> /etc/hosts
 ```
 
-### Windows 10.0.15063 (Creators Update)
+### Windows 10 Version 1703 OS build 15063 (Creators Update)
 
 1.  Set up the Ubuntu Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
 
