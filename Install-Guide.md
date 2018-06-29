@@ -257,6 +257,8 @@ sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
  swig zlib1g-dev llvm-6.0-dev clang libclang-dev libudunits2-dev
 ```
 
+*Note This will install more than 100 dependent packages on a new machine.
+
 3.  Install Java JDK 8 through the ppa repository
 ```bash
 sudo apt-add-repository ppa:webupd8team/java
