@@ -147,7 +147,7 @@ yum install hdf5-devel gsl-devel gtest-devel
 ---
 <a name="fedora24"></a>
 
-### Fedora 24
+### Fedora 28, 24
 Trick requires development packages from the base repositories.
 
 ```bash
