@@ -171,7 +171,7 @@ dnf install hdf5-devel gsl-devel gtest-devel
 ---
 <a name="ubuntu16.04"></a>
 
-### Ubuntu 16.04/15.10
+### Ubuntu 18.04/16.04/15.10
 All packages required for Trick may be installed through apt-get.
 
 ```bash
