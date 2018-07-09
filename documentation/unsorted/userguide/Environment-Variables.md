@@ -77,6 +77,10 @@ This will not show up in the current shell environment, but will be set for each
 
 TRICK_CONVERT_SWIG_FLAGS contains flags sent to the convert_swig utility. Currently the flags only support "-s" which allows convert_swig to process STLs.
 
+### TRICK_SWIG_FLAGS and TRICK_SWIG_CFLAGS
+
+TRICK_SWIG_FLAGS are the options that are passed to SWIG (see the SWIG documentation). TRICK_SWIG_CFLAGS are the the options passed to the c/c++ compiler when compiling SWIG objects. 
+
 ### TRICK_EXCLUDE
 
 A colon separated list of directories to skip when processing files.
