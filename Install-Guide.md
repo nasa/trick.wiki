@@ -154,7 +154,7 @@ Trick requires development packages from the base repositories.
 dnf install bison flex gcc gcc-c++ libxml2-devel make openmotif \
  openmotif-devel python-devel perl swig zlib-devel llvm llvm-devel \
  llvm-static clang clang-devel perl-Text-Balanced perl-Digest-MD5 \
- udunits2 udunits2-devel
+ udunits2 udunits2-devel ncurses-devel
 ```
 
 Be sure to install the Oracle JDK. Alternatively, install OpenJDK with this command:
