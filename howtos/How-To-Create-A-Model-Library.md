@@ -41,7 +41,7 @@ objs/attr_object0.o : build/<path to model_home>/io_header.cpp
 # For SWIG auto generated code
 objs/swig_object0.o : build/<path to model_home>/header.i
     ${SWIG} ${TRICK_INCLUDE} ${TRICK_DEFINES} ${TRICK_VERSIONS} -c++ -python -includeall -ignoremissing -w201,362,389,451 -outdir ${PWD}/trick -o build/<path to model_home>/header.i
-    ${TRICK_CPPC) ${TRICK_CXXFLAGS} ${SWIG_CFLAGS} -c build/<path to model_home>/py_header.cpp -o $@
+    ${TRICK_CPPC) ${TRICK_CXXFLAGS} ${TRICK_SYSTEM_SWIG_CFLAGS} -c build/<path to model_home>/py_header.cpp -o $@
 ```
 
 4. Create a makefile snippet to tell simulations to include your library. This snippet is usually included in the targeted simulation through the S\_overrides.mk file. Here is an example of some rules to of the snippet
