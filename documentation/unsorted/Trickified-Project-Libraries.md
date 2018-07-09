@@ -179,7 +179,7 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
     TRICK_PYTHON_PATH += :$(MYPROJECT_HOME)/trickified/python
 
     # Tell SWIG where to find py_*.i files
-    SWIG_FLAGS += -I$(MYPROJECT_HOME)/trickified
+    TRICK_SWIG_FLAGS += -I$(MYPROJECT_HOME)/trickified
 
     # Link in the Trickified object
     TRICK_LDFLAGS += $(MYPROJECT_TRICK)
