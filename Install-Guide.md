@@ -226,9 +226,7 @@ brew cask install java xquartz
 4. Finally, install the remaining dependencies.
 
 ```bash
-# (3/13/18) The default version for llvm is now 6.0 which does not work with Xcode 9.2.
-# The current workaround is to install llvm@5 and configure Trick to use llvm@5
-brew install llvm@5 swig udunits openmotif  
+brew install llvm swig udunits openmotif  
 ```
 
 Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use the following command to skip installing these packages if you encounter conflicts.
@@ -236,8 +234,9 @@ Openmotif may install dependent packages that conflict with other installations,
 brew install --ignore-dependencies openmotif
 ```
 
-To configure Trick to use the llvm@5 directory
+To configure Trick with an older llvm (No longer needed now that llvm 6 works with Xcode 9.2).
 ```bash
+brew install llvm@5
 ./configure --with-llvm=/usr/local/opt/llvm@5
 ```
 
