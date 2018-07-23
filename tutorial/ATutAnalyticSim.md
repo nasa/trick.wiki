@@ -327,7 +327,7 @@ Some important things to note:
 * These are just C functions. Trick will have them compiled, and linked into the simulation
 executable.
 
-* Both functions take as arguements, a pointer to the CANNON data-type, that we defined in `cannon.h`.
+* Both functions' arguments have a pointer to the CANNON data-type which was defined in `cannon.h`.
 
 * Both functions return an **int**. Returning 0 indicates success. Non-zero indicates failure. 
 The return values can optionally be used (by setting trick\_ret in the S\_define) to terminate the simulation. 
@@ -339,14 +339,13 @@ The return values can optionally be used (by setting trick\_ret in the S\_define
 
 Type in the contents of **Listing 3** and save.
 
-
 <a id=updating-the-cannonball-state-over-time></a>
 ### Updating The Cannonball State Over Time
 
 Trick's job scheduler provides a **"Scheduled"** job type for periodically calling functions when the sim is in RUN (cyclic) mode. 
 
 In the case of our cannonball simulation, where there is an analytical solution, we can
-calculate the the cannonball state by simply evaluating a function at each time step.
+calculate the the cannonball state by evaluating a function at each time step.
 
 <a id=listing_4_cannon_analytic_h></a>
 **Listing 4 - `cannon_analytic.h`**
