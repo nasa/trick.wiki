@@ -31,7 +31,7 @@ A Trick-based simulation is organized similarly and is defined in a simulation d
 
 ![](tutorial/images/S_define_pic.png)
 
-An S_define file specifies, and ties together everything necessary to build a
+The S_define file specifies and ties together everything necessary to build a
 simulation:
 
 * The source code that implements the simulation models.
