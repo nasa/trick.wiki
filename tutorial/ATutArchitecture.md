@@ -63,7 +63,7 @@ is mandatory. Every S\_define file should contain the following line:
 Header files that supply data-types for user-defined models should be
 included using ```##include```. Note the double hash (#). 
  
-```Trick::SimObject``` is a special base-class data-type for creating new class data-types that group 1) related data members of a model, and 2) job scheduling specifications for a model. The example above declares a new class ```CannonSimObject``` that contains one data member ```cannon```, and three job specifications. 
+```Trick::SimObject``` is the base-class used to 1) declare data members of a model, and 2) set job scheduling specifications for a model. The example above declares a new class ```CannonSimObject``` that contains one data member ```cannon```, and three job specifications. 
 
 Once a new SimObject-derived class has been defined, we can create an instance of it.
 In the example above the variable ```dyn``` is an instance of ```CannonSimObject```.
