@@ -92,3 +92,4 @@ setenv PATH ${PATH}:${TRICK_HOME}/bin
 Close and then re-open your terminal window.
 
 ---
+[Next Page](https://github.com/nasa/trick/wiki/ATutASimpleSim)
