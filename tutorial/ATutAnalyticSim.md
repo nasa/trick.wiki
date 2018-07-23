@@ -52,15 +52,14 @@ We'll begin by creating a directory system to hold our simulation source code:
 To represent the cannonball model, we need to create a header file (**cannon.h**)
 that will contain:
 
-* a structured data type that we'll call CANNON, to represent our cannonball, and
-* prototypes for a couple of functions we'll use to initialize instances
-of CANNON. 
+* A CANNON structure to hold the state of the cannonball, and
+* Prototypes for cannonball functions
 
-The CANNON data-type needs to contain the cannonball's initial conditions,
+The CANNON data-type contains the cannonball's initial conditions,
 its acceleration, velocity, and position, the model time, whether the cannonball
 has impacted the ground, and the time of impact.
 
-The prototypes will declare two functions for intializing our CANNON data-type.
+The prototypes will declare two functions for initializing our CANNON data-type.
 We'll discuss these in the next section.
 
 <a id=listing_2_cannon_h></a>
