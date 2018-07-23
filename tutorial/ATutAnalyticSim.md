@@ -469,7 +469,7 @@ int cannon_shutdown( CANNON* C) {
 ## The Simulation Definition File (S_define)
 
 To automate the build process of a Trick based simulation, Trick needs to
-"learn" about the specific variables, data types, functions, and scheduling
+know about the variables, user source code locations, data types, functions, and scheduling
 requirements of a simulations models. This starts with the simulation
 definition file (**S_define**), an example of which, that we will use to define
 our Cannonball simulation is shown in Listing 7, below.
