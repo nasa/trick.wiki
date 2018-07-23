@@ -124,11 +124,11 @@ Type, or cut and paste the contents of **Listing 2** and save.
 In the file above, note the comments at the top, and to the right of each
 structure member. These are specially formatted comments that are parsed by Trick.
 
-The comment at the top of the file, containing the keyword :`PURPOSE:` (the colon
-is part of the keyword) is call a "Trick header". The presence of a Trick
-header lets Trick know that it should scan the remainder of the file to collect
-and store information about the data types it contains. Trick header may may
-contain additional keywords, but we will get to that later.
+The comment at the top of the file, containing the keyword `PURPOSE:` (the colon
+is part of the keyword) is called a "Trick header". The presence of a Trick
+header lets Trick know that it should scan the file to collect information about 
+the data types it contains. The Trick header may contain additional keywords and will
+be detailed later.
 
 To the right of each structure member is a comment that (optionally) provides
 the following information for the member:
