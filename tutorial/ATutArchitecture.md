@@ -44,8 +44,7 @@ simulation:
 <a id=the-parts-of-an-sdefine></a>
 ### The Parts of an S_define
 
-At the top of the S_define file is a special comment block, containing a couple
-of TRICK keywords, followed by information in parentheses. 
+At the top of the S_define file is a special comment block.  The comment block contains Trick keywords followed by information in parentheses. 
 
 The ```PURPOSE:``` keyword (note that the colon is part of the keyword)
 specifies a brief description of the S\_define file. It is mandatory.
