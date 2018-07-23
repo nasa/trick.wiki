@@ -73,3 +73,4 @@ That is, it is one instance of our cannonball model. If we were to create a seco
 In the following sections we'll create the parts for a Trick-based cannonball simulation, and build it.
 
 ---
+[Next Page](https://github.com/nasa/trick/wiki/ATutAnalyticSim)
