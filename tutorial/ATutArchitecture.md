@@ -20,7 +20,7 @@ We divided our non-Trick simulation code into:
 * Running the sim
 * Cleanup/Shutdown
 
-A Trick-based simulation is organized similarly and defined in a simulation definition file (S\_define).  The S\_define specifies the data types, functions/methods and scheduling requirements for the simulation's models.  Trick generates a simulation executable based on the S\_define.
+A Trick-based simulation is organized similarly and is defined in a simulation definition file (S\_define).  The S\_define specifies the data types, functions/methods and scheduling requirements for the simulation's models.  Trick generates a simulation executable based on the S\_define.
 
 ---
  
