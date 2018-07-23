@@ -127,8 +127,8 @@ structure member. These are specially formatted comments that are parsed by Tric
 The comment at the top of the file, containing the keyword `PURPOSE:` (the colon
 is part of the keyword) is called a "Trick header". The presence of a Trick
 header lets Trick know that it should scan the file to collect information about 
-the data types it contains. The Trick header may contain additional keywords and will
-be detailed later.
+the data types it contains. The full Trick header syntax will be detailed later, for
+now, `PURPOSE:` is all that is necessary.
 
 To the right of each structure member is a comment that (optionally) provides
 the following information for the member:
