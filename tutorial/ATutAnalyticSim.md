@@ -148,7 +148,7 @@ These are each described in **Figure 2** and in the sections below.
 <a id=the-input_output-io-specification></a>
 #### The Input/Output (I/O) Specification
 
-An I/O specification is an optional field that specifies allowed data flow
+An I/O specification is an optional field that specifies data flow
 direction for a variable. The default, `*io` , specifies that both input and
 output are allowed.
 
