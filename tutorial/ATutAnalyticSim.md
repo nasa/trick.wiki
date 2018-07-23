@@ -168,8 +168,8 @@ The comment field is extracted and used in GUI tools to describe variables.
 #### Units Specification
 A unit specification indicates the units of measure for a variable. For example,
 in the figure above, (m/s) indicates that `init_speed` is a measure of meters
-per second. These allow unit conversions to be easily performed in the Trick input
-file processor, Trick View, and when creating pretty plots.
+per second. Unit specs allow unit conversions to be performed by the Trick input
+file processor, Trick View and plotting tools.
 
 As of Version 17.0, Trick uses [UDUNITS2](http://www.unidata.ucar.edu/software/udunits/),
 an Open Source unit conversion package, developed at http://www.unidata.ucar.edu.
