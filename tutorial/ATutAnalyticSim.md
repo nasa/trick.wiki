@@ -265,9 +265,8 @@ Trick based simulations perform a three-part initialization of simulation
 variables. The first part runs "**default-data**" jobs, that is, it calls one or
 more user-provided C functions, whose purpose is to set default values for the
 simulation's variables. In the second initialization step, Trick executes the
-simulation's Python "**input file**". In the input file, the simulation user may
-specify the actual parameter values to be used. If a parameter value isn't set
-in the input file, its default value is used. In the third and final
+simulation's Python "**input file**". Variable assignments can be made in the input file. 
+If a parameter value isn't set in the input file, its default value is used. In the third and final
 initialization step, Trick runs "**initialization**" jobs. These perform any
 final initialization calculations, needed prior to running the sim.
 
