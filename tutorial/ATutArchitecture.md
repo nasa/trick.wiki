@@ -10,37 +10,22 @@
 * [The Simulation Definition File](#the-simulation-definition-file)<br>
 * [The Parts of an S_define](#the-parts-of-an-sdefine)<br>
 
-***
+*** 
 
-Trick builds computer simulations by combining Trick parts with the user-defined
-parts. The Trick parts add capabilities that are commonly needed in computer
-simulations, so that we can concentrate on the user-defined parts, that make our
-simulation unique.
+We divided our non-Trick simulation code into: 
 
-At the top of our non-Trick simulation program, we defined all of our variables. These represent the state of our cannonball model. 
+* Variable declarations 
+* Variable default data assignments
+* Variable initialization by calculation
+* Running the sim
+* Cleanup/Shutdown
 
-We divided our code into well-defined tasks : 
-
-* Initialization of variables by assignment
-* Initialization of variables by calculation.
-* Periodic calculation of the model state.
-* Cleanup/Shutdown.
-
-We also made sure that our tasks were executed in the appropriate order. 
-Some tasks only executed once. The task that calculates the state for each time step was executed periodically.
-
-A Trick-based simulation would be organized in a similar way, but would provide much more capability ... **automatically**. By scanning the model code for data-type information, task scheduling requirements, and other model code details, Trick is able to generate commonly needed computer simulation capabilities with little or no user effort.
+A Trick-based simulation is organized similarly and defined in a simulation definition file (S\_define).  The S\_define specifies the data types, functions/methods and scheduling requirements for the simulation's models.  Trick generates a simulation executable based on the S\_define.
 
 ---
  
 <a id=the-simulation-definition-file></a>
 ### The Simulation Definition File (S_define)
-
-To build a simulation, Trick first needs to "learn" about the parts that make 
-the particular simulation unique. It needs to learn about the specific variables,
-data types, functions, and scheduling requirements of a simulation's models.
-This starts with the simulation definition file (S\_define), an example of which
-is shown below.
 
 ### Example S_define File
 
