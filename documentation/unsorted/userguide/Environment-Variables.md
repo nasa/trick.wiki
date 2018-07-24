@@ -1,4 +1,4 @@
-A very important part of building Trick simulations is understanding the environment and how to manipulate it. Trick maintains a list of variables. Each variable has a default value that may be overridden by setting the value in the environment. Trick resolves these variables by a call to a function called "gte". You can type in "${TRICK_HOME}/bin/gte" on the command line to see what the "Trick environment" is.
+A very important part of building Trick simulations is understanding the environment and how to manipulate it. Trick maintains a list of variables. Each variable has a default value that may be overridden by setting the value in the environment. Trick resolves these variables by a call to a function called "trick-gte". You can type in "${TRICK_HOME}/bin/trick-gte" on the command line to see what the "Trick environment" is.
 
 A Trick simulation may run with no UNIX environment. However, for simulation development, there is a set of UNIX variables that may be in your UNIX environment. For instance, you may have TRICK_CFLAGS defined.
 
