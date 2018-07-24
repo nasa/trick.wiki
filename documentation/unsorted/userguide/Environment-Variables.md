@@ -1,8 +1,4 @@
-A very important part of building Trick simulations is understanding the environment and how to manipulate it. Trick maintains a list of variables. Each variable has a default value that may be overridden by setting the value in the environment. Trick resolves these variables by a call to a function called "trick-gte". You can type in "${TRICK_HOME}/bin/trick-gte" on the command line to see what the "Trick environment" is.
-
-A Trick simulation may run with no UNIX environment. However, for simulation development, there is a set of UNIX variables that may be in your UNIX environment. For instance, you may have TRICK_CFLAGS defined.
-
-The user’s environment is very important to building a correct simulation and it can be complex at times. If you have questions, please contact a Trick representative.
+A Trick sim may run with no UNIX environment; however, Trick uses a list of variables for building sims e.g. TRICK_CFLAGS.  Each variable has a default value that may be overridden by setting the value in the environment. Trick resolves these variables by a call to a function called "trick-gte". Type in "${TRICK_HOME}/bin/trick-gte" on the command line to see what the "Trick environment" is.
 
 ### Adding ${TRICK_HOME}/bin to PATH
 
@@ -133,5 +129,3 @@ MAKEFLAGS is not a Trick environment variable. It is used with the GNU make util
 ```
 UNIX Prompt> setenv MAKEFLAGS –j10
 ```
-
-(circa 2007?) We have used the parallel make to build Trick on an 8 core system in a gee-whiz time of only 25 seconds! In the year 2016, or thereabouts, Trick will be compiled in 1 second. Imagine that!!! Of course, we are assuming that there will be such a thing as Trick... By then, hopefully, Trick will be written in a language that needs no compilation. So really, make will be a thing of the past... And this section will not exist in the User’s Guide! Assuming of course that the editor, at that time, actually reads the thing. 
