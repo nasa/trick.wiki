@@ -167,7 +167,7 @@ Trick handles all compiler directives (`#if`, `#ifdef`, `#endif`, `#define`, `#i
 
 ##### trick_parse
 
-The trick_parse directive is a Doxygen style field serving the same functionality as the `PURPOSE` keyword and `ICG: (No)`.  The trick_parse directive like all Doxygen style directives are prefixed with either a `\` or an `@` character.
+The trick_parse directive is a Doxygen style field serving the same functionality as the `PURPOSE:` keyword and `ICG: (No)`.  The trick_parse directive like all Doxygen style directives are prefixed with either a `\` or an `@` character.
 
 `@trick_parse(everything)`:  Treat this comment as the Trick header comment.  Search for library dependencies in this comment, and treat all comments following variable definitions as Trick comments.
 
