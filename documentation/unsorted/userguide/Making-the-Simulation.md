@@ -7,7 +7,7 @@ TRICK_CFLAGS and TRICK_CXXFLAGS affect where model source files are searched for
 Make and the makefiles contain all of the magic of building a simulation. When a simulation is ready to be built for the very first time run we run the configuration processor script (CP) in the simulation directory.
 
 ```
-UNIX prompt> CP
+UNIX prompt> trick-CP
 ```
 
 CP creates a small makefile and calls make to start the simulation build process. The small makefile does not change and is the same from simulation to simulation. It can be copied from another simulation directory and the CP step may be skipped. From this point CP does not need to be run again, all compilations use "make".
