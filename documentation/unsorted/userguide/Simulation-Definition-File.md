@@ -763,7 +763,8 @@ class AsimObject : public Trick::SimObject {
 } ;
 
 class BsimObject: public Trick::SimObject {
-    public:         
+    public:
+        modelB b ;       
 };
 
 AsimObject A ;
