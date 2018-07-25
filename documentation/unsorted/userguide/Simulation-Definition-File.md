@@ -1,4 +1,4 @@
-The Simulation Definition File or S_define is the file which outlays the architecture
+The Simulation Definition File or S_define is the file which lays out the architecture
 of the simulation.  Details about job frequencies, job class, job data, importing/exporting
 data to other simulations, freeze cycles, integration, etc. are all housed in this one file.
 It is the file which Trick's main processor, CP, parses to determine what will be part of
@@ -763,7 +763,10 @@ class AsimObject : public Trick::SimObject {
 } ;
 
 class BsimObject: public Trick::SimObject {
-    public:simObject A ;
+    public:         
+};
+
+AsimObject A ;
 BsimObject B ;
 
 void create_connections() {
