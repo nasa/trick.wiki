@@ -1,10 +1,10 @@
 ### Simulation Compilation Environment Variables
 
-The -Ipaths in TRICK_CFLAGS and TRICK_CXXFLAGS tell Trick where to find model source files.  The flags also can contain compiler settings, for instance the -g flag is used for compiling in debug mode. See section Trick_Environment for more information to how to set TRICK_CFLAGS and TRICK_CXXFLAGS.
+The -Ipaths in TRICK_CFLAGS and TRICK_CXXFLAGS tell Trick where to find model source files.  The flags also can contain compiler settings, for instance the -g flag is used for compiling in debug mode. See section Trick_Environment for more detail and information about variables for doing things such as linking in external libraries, setting the compiler etc.
 
 ### Making the Simulation for the First Time.
 
-Make and the makefiles contain all of the rules for building the simulation. When a simulation is ready to be built for the very first time, the configuration processor script (CP) is executed in the simulation directory.
+Makefiles contain all of the rules for building the simulation. When a simulation is ready to be built for the very first time, the configuration processor script (CP) is executed in the simulation directory.
 
 ```
 UNIX prompt> trick-CP
@@ -12,7 +12,7 @@ UNIX prompt> trick-CP
 
 CP creates a small makefile and calls "make" to start the simulation build process. The small makefile is the same from simulation to simulation. It can even be copied from another simulation directory, skipping the CP step entirely. Once the small makefile is created, CP does not need to be run again, compilation can be accomplished by running "make".
 
-When make is invoked, the first rule it executes is to parse the S_define file. The parser from this point will be referred to as CP. CP was the main compilation command before Trick 10. Using the S_define file created by the user, the CP finds all source code related to the simulation, builds the code using a C compiler, and puts it all together to make one executable. In its processing it gathers/generates all the IO source code, default data, recursive header/object dependencies and external library dependencies.
+When make is invoked, it calls CP to process the user-created S_define file. CP finds all source code related to the simulation, builds the code using a C/C++ compiler, and puts it all together to make one executable. CP also auto-generates codeIn its processing it gathers/generates all the IO source code, default data, recursive header/object dependencies and external library dependencies.
 
 After the initial CP is run, when there are changes made to model source code or the S_define file, they are recompiled using make.
 
