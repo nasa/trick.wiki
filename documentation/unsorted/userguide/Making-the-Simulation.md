@@ -1,10 +1,10 @@
 ### Simulation Compilation Environment Variables
 
-TRICK_CFLAGS and TRICK_CXXFLAGS affect where model source files are searched for and how the files are compiled. See section Trick_Environment for more information to how to set TRICK_CFLAGS and TRICK_CXXFLAGS when compiling a simulation.
+The -Ipaths in TRICK_CFLAGS and TRICK_CXXFLAGS tell Trick where to find model source files.  The flags also can contain compiler settings, for instance the -g flag is used for compiling in debug mode. See section Trick_Environment for more information to how to set TRICK_CFLAGS and TRICK_CXXFLAGS.
 
 ### Making the Simulation for the First Time.
 
-Make and the makefiles contain all of the magic of building a simulation. When a simulation is ready to be built for the very first time, the configuration processor script (CP) is executed in the simulation directory.
+Make and the makefiles contain all of the rules for building the simulation. When a simulation is ready to be built for the very first time, the configuration processor script (CP) is executed in the simulation directory.
 
 ```
 UNIX prompt> trick-CP
