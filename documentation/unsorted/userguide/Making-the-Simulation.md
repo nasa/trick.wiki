@@ -26,9 +26,9 @@ Trick compiles all user model source code referenced in the S_define either thro
 
 Header files are double pound "##" included in the S_define.  Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files yields the full list of header files.
 
-Model source files are found through LIBRARY DEPENDENCIES specified in the Trick header comment at the top of the S_define and model source files.  A recursive search is made beginning at the S_define and for all model source files as well as header files. See S_define_Library_Dependencies for more information on how to add dependencies in the S_define file. See Library_Dependencies for more information on how to add dependencies to model source code. 
+Model source files are found through LIBRARY DEPENDENCIES specified in the Trick header comment at the top of the S_define and model source files.  A recursive search is made beginning at the S_define, following all model source and header files. For details, see S_define_Library_Dependencies and Library_Dependencies.
 
-Once the enRules to compile all of these files are written to the makefile.
+Once the entire source tree is created, rules to compile all of these files are written to the makefile.
 
 ### Changing Simulation Compilation through Makefile Overrides
 
