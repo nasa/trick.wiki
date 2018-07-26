@@ -10,7 +10,7 @@ Make and the makefiles contain all of the rules for building the simulation. Whe
 UNIX prompt> trick-CP
 ```
 
-CP creates a small makefile and calls "make" to start the simulation build process. The small makefile is the same from simulation to simulation. It can even be copied from another simulation directory, skipping the CP step entirely. Once the small makefile is created, CP does not need to be run again, all compilations can be accomplished by running "make".
+CP creates a small makefile and calls "make" to start the simulation build process. The small makefile is the same from simulation to simulation. It can even be copied from another simulation directory, skipping the CP step entirely. Once the small makefile is created, CP does not need to be run again, compilation can be accomplished by running "make".
 
 When make is invoked, the first rule it executes is to parse the S_define file. The parser from this point will be referred to as CP. CP was the main compilation command before Trick 10. Using the S_define file created by the user, the CP finds all source code related to the simulation, builds the code using a C compiler, and puts it all together to make one executable. In its processing it gathers/generates all the IO source code, default data, recursive header/object dependencies and external library dependencies.
 
