@@ -22,11 +22,13 @@ UNIX prompt> make
 
 ### How Trick Finds Simulation Source Code
 
-Trick compiles all user model source code referenced in the S_define.  Most simulations require Trick to recursively follow code dependencies to build the entire source tree.
+Trick compiles all user model source code referenced in the S_define either through file inclusion or user supplied "library dependencies".  Trick begins at the S_define and recursively follows code dependencies to create the entire source tree.
 
-Header files are double pound "##" included in the S_define.  Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files gives us the full list of header files.
+Header files are double pound "##" included in the S_define.  Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files yields the full list of header files.
 
-Model source files are found through LIBRARY DEPENDENCIES. Starting in the S_define file, any LIBRARY DEPENDENCIES listed are searched for. See S_define_Library_Dependencies for more information on how to add dependencies in the S_define file. All of the header files gathered from the previous step are also searched for library dependencies. Finally all model source code found from the previous steps is recursively searched for additional dependencies. See Library_Dependencies for more information on how to add dependencies to model source code. Rules to compile all of these files are written to the makefile.
+Model source files are found through LIBRARY DEPENDENCIES specified in the Trick header comment at the top of the S_define and model source files.  A recursive search is made beginning at the S_define and for all model source files as well as header files. See S_define_Library_Dependencies for more information on how to add dependencies in the S_define file. See Library_Dependencies for more information on how to add dependencies to model source code. 
+
+Once the enRules to compile all of these files are written to the makefile.
 
 ### Changing Simulation Compilation through Makefile Overrides
 
