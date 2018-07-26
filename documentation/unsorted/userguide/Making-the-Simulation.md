@@ -22,9 +22,9 @@ UNIX prompt> make
 
 ### How Trick Finds Simulation Source Code
 
-Trick must compile a list of all of the source code required to create the simulation described in the S_define file. Trick does this by creating a list of required header files, and the automatic I/O source code it must build to go with those header files, and the model source code files.
+Trick compiles all user model source code referenced in the S_define. Trick also auto-generates I/O code from user C/C++ header files and generates code so that simulations can use Python input that map to their structures/classes.
 
-Header files are searched for starting from the S_define file. Any file that is double pound "##" included in the S_define file is automatically included in the list of header files. Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files gives us the full list of header files.
+Header files are double pound "##" included in the S_define.  Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files gives us the full list of header files.
 
 Model source files are found through LIBRARY DEPENDENCIES. Starting in the S_define file, any LIBRARY DEPENDENCIES listed are searched for. See S_define_Library_Dependencies for more information on how to add dependencies in the S_define file. All of the header files gathered from the previous step are also searched for library dependencies. Finally all model source code found from the previous steps is recursively searched for additional dependencies. See Library_Dependencies for more information on how to add dependencies to model source code. Rules to compile all of these files are written to the makefile.
 
