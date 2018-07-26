@@ -4,7 +4,7 @@ TRICK_CFLAGS and TRICK_CXXFLAGS affect where model source files are searched for
 
 ### Making the Simulation for the First Time.
 
-Make and the makefiles contain all of the magic of building a simulation. When a simulation is ready to be built for the very first time run we run the configuration processor script (CP) in the simulation directory.
+Make and the makefiles contain all of the magic of building a simulation. When a simulation is ready to be built for the very first time, we run the configuration processor script (CP) in the simulation directory.
 
 ```
 UNIX prompt> trick-CP
