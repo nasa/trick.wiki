@@ -11,7 +11,7 @@ Trick requires various free third party utilities in order to function. All the 
 |-:|:-:|:-:|:-|
 | [gcc] and g++   | 4.8+      | C/C++ Compiler            | Compiles Trick and Trick simulations.                         |
 | [clang]/[llvm]    | 3.4.2     | C/C++ Compiler            | Utilized by the interface code generator.                     |
-| [python]        | 2.6       | Programming Language      | Lets the user to interact with a simulation.                  |
+| [python]        | 2.6       | Programming Language      | Lets the user interact with a simulation.                  |
 | [perl]          | 5.6       | Programming Language      | Allows executable scripts in the bin directory to run.        |
 | [java]          | 1.8       | Programming Language      | Necessary for Trick GUIs.                                     |
 | [swig]          | 1.3.40    | Language Interfacing      | Connects the python input processor with Trick's C code.      |
