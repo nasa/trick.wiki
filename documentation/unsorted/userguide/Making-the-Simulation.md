@@ -22,7 +22,7 @@ UNIX prompt> make
 
 ### How Trick Finds Simulation Source Code
 
-Trick compiles all user model source code referenced in the S_define. Trick also auto-generates I/O code from user C/C++ header files and generates code so that simulations can use Python input that map to their structures/classes.
+Trick compiles all user model source code referenced in the S_define.  Most simulations require Trick to recursively follow code dependencies to build the entire source tree.
 
 Header files are double pound "##" included in the S_define.  Each header file is recursively parsed to determine all lower level header files on which the top level header is dependent on. Doing this for all double pound files gives us the full list of header files.
 
