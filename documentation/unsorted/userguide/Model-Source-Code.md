@@ -41,7 +41,7 @@ Introduced in Trick 16
 */
 
 typedef enum {
-    enum_lable [=enum_value],
+    enum_label [=enum_value],
     last_enum_label [= enum_value]
 } enum_name ;
 
