@@ -19,7 +19,6 @@
       - [Listing - **cannon_integ()**](#listing_cannon_integ_func)
    * [Updating the S_define File](#updating-the-s_define-file)
       - [Listing - **S_define**](#listing_s_define)  
-   * [Updating the input.py File](#updating-the-input-py-file)
    * [Running The Cannonball With Trick Integration](#running-the-cannonball-with-trick-integration)
    * [Numeric Versus Analytical](#numeric_vs_analytical)
 
@@ -362,12 +361,22 @@ with:
    ("integration") trick_ret= cannon_integ( & cannon);
 ```
 
-### Add Integration Scheduler
-Finally, to the bottom of the S_define file, add:
+### Add Integration Scheduler and Integrator
+To the bottom of the S_define file, add:
 
 ```c++
 IntegLoop dyn_integloop (0.01) dyn ;
+void create_connections() {
+    dyn_integloop.getIntegrator(Runge_Kutta_4, 4);
+}
 ```
+
+The first line here defines an integration scheduler called `dyn_integloop` that executes `derivative` and `integration` jobs in the *dyn* SimObject. The integration rate is specified in parentheses.
+
+`create_connections` is a special function-like construct whose code is copied into S_source.cpp and is executed directly after SimObject instantiations. Common uses are to 1) instanciate integrators, and 2) connect data structures between SimObjects.
+
+`dyn_integloop.getIntegrator` configures our integration scheduler. Its first argument specifies the integration algorithm to be used. In the case `Runge_Kutta_4`. The second argument is the number of variables that are to be integrated. There are four variables for this simulation (pos[0], pos[1], vel[0], vel[1]).
+
 
 The updated S_define is:
 
@@ -397,23 +406,10 @@ class CannonSimObject : public Trick::SimObject {
 
 CannonSimObject dyn ;
 IntegLoop dyn_integloop (0.01) dyn ;
+void create_connections() {
+    dyn_integloop.getIntegrator(Runge_Kutta_4, 4);
+}
 ```
-
-<a id=updating-the-input-py-file></a>
-## Updating the input.py File
-
-Add the following line at the top of the file:
-
-```python
-dyn_integloop.getIntegrator(trick.Runge_Kutta_4, 4)
-```
-
-`dyn_integloop` is the name of your IntegLoop from the S_define.
-
-`trick.Runge_Kutta_4` is the chosen integration algorithm.
-
-The second argument is the number of variables that are to be integrated. There
-are four variables for this simulation (pos[0], pos[1], vel[0], vel[1]).
 
 <a id=running-the-cannonball-with-trick-integration></a>
 ## Running The Cannonball With Trick Integration
