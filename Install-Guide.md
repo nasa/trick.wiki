@@ -197,13 +197,15 @@ sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 
 ### MacOSX 10.13/10.12/10.11
 
-1. Download and install Command Line Tools for MacOSX by opening a terminal and running the following command.
+1. Install XCode from the App Store.
+
+2. Download and install Command Line Tools for MacOSX by opening a terminal and running the following command.
 
 ```bash
 xcode-select --install
 ```
 
-2. Install Homebrew, MacOSX's unofficial package manager.
+3. Install Homebrew, MacOSX's unofficial package manager.
 
 ```bash
 # bash  
@@ -215,7 +217,7 @@ or
 curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | ruby
 ```
 
-3. Install cask to get java and xquartz.
+4. Install cask to get java and xquartz.
 
 ```bash
 # brew install caskroom may not be required anymore
@@ -223,7 +225,7 @@ curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | r
 brew cask install java xquartz
 ```
 
-4. Finally, install the remaining dependencies.
+5. Finally, install the remaining dependencies.
 
 ```bash
 brew install llvm swig udunits openmotif  
