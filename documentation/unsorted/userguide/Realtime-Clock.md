@@ -19,7 +19,7 @@ Recompile Trick after the configure script.
 Clocks may be created by users.  To create a new clock, the class must inherit from
 the Trick::Clock.  Trick::Clock is an abstract class with several methods for the user
 to implement.  These methods provide the hardware specific code to initalize, access, and
-shutdown clock hardware. See ${TRICK_HOME}/trick_source/sim_services/Clock for examples
+shutdown clock hardware. See [${TRICK_HOME}/trick_source/sim_services/Clock](../../blob/master/trick_source/sim_services/Clock) for examples
 to how we implemented the GettimeofDay and the TPRO_CTE clock.  This is the list of
 routines that must be implemented by the user:
 
