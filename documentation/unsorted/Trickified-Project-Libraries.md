@@ -115,7 +115,9 @@ This line links in the Trickified object directly, which is cleaner than using t
 TRICK_EXT_LIB_DIRS += :$(HOME)/myproject/include
 ```
 
-This line tells Trick to expect `io_*` and `py_*` code for the headers in the specified directory, but not to generate it itself. This is different than `ICG_EXCLUDE`, which would cause Trick to ignore the headers entirely. Note that it is a colon-delimited list of paths.
+This line tells Trick to expect `io_*` and `py_*` code for the headers in the specified directory (and all directories below it), but not to generate it itself. This is different than `ICG_EXCLUDE`, which would cause Trick to ignore the headers entirely. Note that it is a colon-delimited list of paths.
+
+You'll need to be more selective if the sim itself or additional non-Trickified headers are under the same directory as Trickified headers. You may have to resort to individually specifying the full path to every Trickified header file, perhaps using some fancy `find` options to automatically generate the list.
 
 ```make
 TRICK_PYTHON_PATH += :$(HOME)/myproject/trickified/python
