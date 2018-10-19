@@ -70,7 +70,7 @@ exec_get_time_tics() returns the number of elapsed time tics.  The time tic is e
 
 Trick provides 2 calls to set the simulation time.
 
-```
+```c
 int exec_set_time( double in_time ) ;
 int exec_set_time_tics( long long in_time_tics ) ;
 ```
@@ -81,7 +81,7 @@ exec_set_time_tics() sets the simulation time based on time tics.  The time tic 
 
 #### Time tic
 
-```
+```c
 int exec_get_time_tic_value( void ) ;
 int exec_set_time_tic_value( int num_of_tics_per_second ) ;
 ```
@@ -96,7 +96,7 @@ Example 2:  Job 1 is set to run at 300Hz, 0.003333 seconds.  This is converted t
 
 The software frame sets the cycle rates of the top_of_frame and end_of_frame class jobs.  Jobs run at the software frame are used to synchronize to real-time, synchronize multiple simulations together, and inject variables values.  The scheduled loop and the freeze loop have separate software frame values.  They are read and written with the following commands.
 
-```
+```c
 int exec_set_software_frame(double) ;
 double exec_get_software_frame() ;
 long long exec_get_software_frame_tics() ;
@@ -125,7 +125,7 @@ exec_get_mode returns the current mode of the simulation.  See the SIM_MODE defi
 
 #### Commanding to Freeze
 
-```
+```c
 // C/C++ code
 #include "sim_services/Executive/include/exec_proto.h"
 exec_freeze()
@@ -179,7 +179,7 @@ double trick.exec_get_terminate_time() ;
 
 The most common way to shutdown a simulation is setting a terminate time.  When simulation elapsed time reaches the terminate time, the shutdown jobs are executed and the program terminates.
 
-```
+```c
 exec_terminate(const char *file_name, const char *error)
 exec_terminate_with_return(int ret_code, const char *file_name, int line, const char *error)
 ```
@@ -321,7 +321,7 @@ Jobs in different threads may need other jobs in other threads to run first befo
 
 #### Getting Thread ID
 
-```
+```c
 unsigned int exec_get_process_id() ;
 unsigned int exec_get_num_threads() ;
 ```
