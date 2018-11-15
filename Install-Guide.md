@@ -193,6 +193,57 @@ sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 ```
 
 ---
+
+<a name="macosx"></a>
+
+### MacOSX 10.14
+
+1. Install XCode from the App Store.
+
+2. Download and install Command Line Tools for MacOSX by opening a terminal and running the following command.
+
+```bash
+xcode-select --install
+```
+
+2. Install system header files into /usr/include
+```bash
+sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /
+```
+
+3. Install Homebrew, MacOSX's unofficial package manager.
+
+```bash
+# bash  
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+or
+```csh
+# csh
+curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | ruby
+```
+
+4. Install cask to get java and xquartz.
+
+```bash
+# brew install caskroom may not be required anymore
+# brew install caskroom/cask/brew-cask
+brew cask install java xquartz
+```
+
+5. Finally, install the remaining dependencies.
+
+```bash
+brew install llvm swig udunits openmotif  
+```
+
+Openmotif may install dependent packages that conflict with other installations, fontconfig and freetype.  Use the following command to skip installing these packages if you encounter conflicts.
+```bash
+brew install --ignore-dependencies openmotif
+```
+
+---
+
 <a name="macosx"></a>
 
 ### MacOSX 10.13/10.12/10.11
