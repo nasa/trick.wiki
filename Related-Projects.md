@@ -16,7 +16,7 @@ Provides an infrastructure for interfacing software with physical input devices.
 <img src="images/RelatedProjects/SRMS.jpg">
 </p>
 
-In the early 1990s, the Software, Robotics, and Simulation Division (ER) at the NASA Johnson Space Center developed Trick as a framework to support operational performance evaluations of the Shuttle Remote Manipulator System (also known as Canadarm). The SRMS simulation allowed engineers to prototype and test SRMS flight software, perform dynamic load analysis, and assisted in both ground and in-flight training. SRMS hardware-in-the-loop simulations are used in both the Neutral Buoyancy Lab (NBL) and the Multi-Use Remote Maniuplator Development Facility (MRMDF).
+In the early 1990s, the Software, Robotics, and Simulation Division (ER) at the NASA Johnson Space Center developed Trick as a framework to support operational performance evaluations of the Shuttle Remote Manipulator System (also known as Canadarm). The SRMS simulation allowed engineers to prototype and test SRMS flight software, perform dynamic load analysis, and assisted in both ground and in-flight training. SRMS hardware-in-the-loop simulations are used in both the Neutral Buoyancy Lab (NBL) and the Multi-Use Remote Manipulator Development Facility (MRMDF).
 
 <p align="center">
 <img src="images/RelatedProjects/NBL.jpg" title="Neutral Buoyancy Lab (NBL)">
