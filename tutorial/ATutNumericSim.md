@@ -387,7 +387,8 @@ The updated S_define is:
 /****************************************************************
 PURPOSE: (S_define File for SIM_cannon_numeric.)
 LIBRARY_DEPENDENCY: ((cannon/src/cannon_init.c)
-                     (cannon/src/cannon_numeric.c))
+                     (cannon/src/cannon_numeric.c)
+                     (cannon/src/cannon_shutdown.c))
 ****************************************************************/
 #include "sim_objects/default_trick_sys.sm"
 ##include "cannon/include/cannon_numeric.h"
