@@ -388,7 +388,7 @@ values of the message indicator are:
 - 0 returned variable value(s) from var_add or var_send
 - 1 returned value from var_exists
 - 2 returned value from send_sie_resource (special command used by Trick View)
-- 3 returned value from send_event_data (special command used by Events/Malfunctions Trick View)
+- 3 returned value from send_event_data (special command used by Events/Malfunctions Trick View) or var_send_list_size
 - 4 values redirected from stdio if var_set_send_stdio is enabled
 
 If the variable units are also specified along with the variable name in a var_add or
