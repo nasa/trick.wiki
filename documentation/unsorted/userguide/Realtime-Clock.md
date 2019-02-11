@@ -51,7 +51,7 @@ or a user defined clock use the following line in the Python input file.
 
 ```
 # Changes to the TPRO CTE clock
-trick.real_time_change_clock(trick_real_time.tpro_cte)
+trick.real_time_change_clock(trick_tpro.tpro_cte)
 # Changes to a user defined clock
 trick.real_time_change_clock(<user defined clock>)
 ```
