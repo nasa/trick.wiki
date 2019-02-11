@@ -42,9 +42,8 @@ Shuts down clock hardware, closes devices, etc.
 
 ### Specifying the Real-Time Clock
 
-Trick instantiates an instance of  the Trick::GetTimeOfDayClock and Trick::TPROCTEClock
-clocks by default.  The Trick::TPROCTEClock will be empty if TPRO CTE support is not
-enabled.
+Trick instantiates an instance of the Trick::GetTimeOfDayClock by default.
+Trick includes a realtime clock based on a TPRO timing card.  TPRO support must be enabled when compiling Trick core.  A Trick::TPROCTEClock class may be included in an S_define file with <code>##include "sim_objects/TPROClock.sm"</code>.
 
 Trick defaults to the Trick::GetTimeOfDay clock. To switch to the TPRO CTE clock
 or a user defined clock use the following line in the Python input file.
