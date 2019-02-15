@@ -296,7 +296,7 @@ brew install llvm@5
 ---
 <a name="windows10"></a>
 
-### Windows 10 version 1709 OS build 16299 (Fall Creators Update)
+### Windows 10 version 1803 and 1709
 
 1.  Install Ubuntu 18.04 in the Windows Linux Subsystem following these [instructions.](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide).
 
@@ -311,7 +311,7 @@ sudo apt install bison curl flex g++ libx11-dev libxml2-dev \
 
 *Note This will install about 150 dependent packages on a new machine.
 
-3.  Install Java JDK 10 through the ppa repository
+3.  Install Java JDK 11 through the ppa repository
 ```bash
 sudo apt-add-repository ppa:linuxuprising/java
 sudo apt update
