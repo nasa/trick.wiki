@@ -62,7 +62,15 @@ The result should be:
 
 `trickified.o` contains all of the `io_*.cpp` and `py_*.cpp` code. The name is configurable via the `TRICKIFY_OBJECT_NAME` variable, which can include directories, which will automatically be created if necessary.  `build` contains a lot of ICG and SWIG artifacts. You can't change its name or location at this time, but it's useful to keep around as it will allow you to rebuild only the parts of the project that change in the future. `python` includes a bunch of crazily-named Python modules which serve as the input file interface to the content of the header files. You can configure its location via the `TRICKIFY_PYTHON_DIR` variable. Directories will be automatically created as needed.
 
-`trickified.o` is actually a partially-linked object, not a library like you might have been expecting. The linker only links in objects from a library that are known to be needed at link time. However, Trick uses `dlsym` to dynamically load symbols at run time, so the linker can't know which symbols will be needed. We could force it to link all the symbols with an option (that differs between Linux and Mac), but it's simpler to just build an object. The linker always links all the symbols in an object. The technical distinction is important, but you can still think of it as a library and everything will be ok.
+Your Trickified library can be produced in three different formats based on the value of `TRICKIFY_BUILD_TYPE`:
+1. `STATIC` (.a)  
+Create a static library. This will require the use of `--whole-archive` (on Linux) or `-all_load`/`-force_load` (on Mac) when linking the sim executable. Trick uses `dlsym` to dynamically load symbols at run time, but the linker, by default, will not include symbols from static libraries that are not known to be needed at compile time.
+2. `SHARED` (.so)  
+Create a shared object (dynamically linked library). This may require the use of `-rpath` to ensure the linker can find the shared object at runtime unless you explicitly link against it (as opposed to using `-L` and `-l`) during compilation.
+3. `PLO` (.o)  
+Create a partially-linked object (see the `--relocatable` option of `ld`). No special linker options are required. This is the default build type.
+
+Note that Trick does not automatically append file extensions and will use the value of `TRICKIFY_OBJECT_NAME` regardless of the value of `TRICKIFY_BUILD_TYPE`.
 
 ## Simplify with a Makefile
 Let's be honest. You're not going to remember that command line. And who wants to type all that stuff every time? Let's do it once in our own makefile and just call `make` on that. It seems sensible to put this in the `trickified` directory right next to `S_source.hh`.
@@ -109,7 +117,7 @@ Using a project that's been Trickified is a lot like using an external library, 
 TRICK_LDFLAGS += $(HOME)/myproject/trickified/trickified_myproject.o
 ```
 
-This line links in the Trickified object directly, which is cleaner than using the `-L` and `-l` options. 
+This line links in the Trickified object. Note that you may need additional flags if you used `TRICKIFY_BUILD_TYPE` to build a static library or shared object.
 
 ```make
 TRICK_EXT_LIB_DIRS += :$(HOME)/myproject/include
