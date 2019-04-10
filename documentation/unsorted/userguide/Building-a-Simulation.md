@@ -17,3 +17,4 @@ The building blocks of a basic Trick simulation are C/C++ structures/classes (mo
 1. The user now may execute one or more simulation runs.
 1. During or after simulation execution the user may use the UI to post process simulation output data in either plot or tabular format.
 
+[Continue to Model Source Code](https://github.com/nasa/trick/wiki/Model-Source-Code)
