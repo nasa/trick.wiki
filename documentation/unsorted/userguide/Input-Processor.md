@@ -49,3 +49,4 @@ simply fires.
 
 The Fire Event Loop is called from the Check Conditions Loop or directly by the manual_fire() command, causing all of the event's enabled actions to run.
 
+[Continue to JIT Input Processor](https://github.com/nasa/trick/wiki/JIT-Input-Processor)
