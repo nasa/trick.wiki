@@ -137,3 +137,5 @@ This behavior can be specified via one of:
 - From the command line, use the --disconnectBehavior option.
 - From the input file or user model code, use Trick::ExternalApplication::set_disconnect_behavior.
 - From the application, use the File->Settings menu.
+
+[Continue to Runtime Output](https://github.com/nasa/trick/wiki/Runtime-Output)
