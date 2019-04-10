@@ -9,3 +9,5 @@ S_run_summary documents the name and path of the executable and the input file, 
 log_<group_name>.* log files and log header files. These files are created by the Data Recording capabilities in Trick. They contain cyclic recorded parameters from within the simulation.
 
 send_hs all messages written by send_hs or message_publish will be saved to the send_hs file.
+
+[Continue to Data Products](https://github.com/nasa/trick/wiki/Data-Products)
