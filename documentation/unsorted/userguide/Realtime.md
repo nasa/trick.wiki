@@ -81,3 +81,4 @@ int real_time_restart(long long ref_time) ;
 int is_real_time() ;
 ```
 
+[Continue to Realtime Clock](https://github.com/nasa/trick/wiki/Realtime-Clock)
