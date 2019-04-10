@@ -593,11 +593,12 @@ The corresponding C wrapper functions:
 ```
 void TMM_delete_var_a(void* address);
 void TMM_delete_var_n(const char* var_name);
-
+```
 If the object was originally allocated by **declare_var** then it will be
 unregistered and then deleted. If on the otherhand the object was allocated
 externally, and then registered using **declare_ext_var**, then delete_var will
 unregister it but not deleted it. The MemoryManager will never attempt to delete
 memory objects that it did not allocate.
+
 
 [Continue to Integration](https://github.com/nasa/trick/wiki/Integrator)
