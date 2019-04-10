@@ -167,3 +167,4 @@ The realtime clock has the ability to run at a ratio to realtime.  This routine
 sets the current set ratio.  A simulation may not be able to run fast enough to
 honor the set ratio.  In this case the simulation will run as fast as possible.
 
+[Continue to Realtime Timer](https://github.com/nasa/trick/wiki/Realtime-Timer)
