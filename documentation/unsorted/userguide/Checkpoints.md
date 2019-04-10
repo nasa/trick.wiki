@@ -22,4 +22,4 @@ trick.checkpoint_safestore_set_enabled(True|False)
 trick.checkpoint_safestore(<period>)
 ```
 
-
+[Continue to Memory Manager](https://github.com/nasa/trick/wiki/MemoryManager)
