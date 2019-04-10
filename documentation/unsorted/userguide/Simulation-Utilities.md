@@ -2,3 +2,4 @@ This section details the simulation utilities of Trick. Simulation utilities pro
 user models.  These included a socket communication library, Trickcomm, as well as math routines,
 units conversion routines, and some abstract data types written in C.
 
+[Continue to Trick Communications](https://github.com/nasa/trick/wiki/Trickcomm)
