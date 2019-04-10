@@ -30,7 +30,7 @@ The queue of pending injections is then cleared.
 A frame multiple and offset may be set to only allow injections to occur on a frame multiple boundary
 and offset.
 
-```
+```https://github.com/nasa/trick/wiki/UserGuide-Monte-Carlo
 trick.rti_set_frame_multiple( unsigned int thread_id , unsigned int mult )
 trick.rti_set_frame_offset( unsigned int thread_id , unsigned int offset )
 ```
@@ -53,3 +53,4 @@ trick.rti_set_debug( True | False )
 Debug statements are printed if the rti debug flag is true.  But we don't need them
 because there aren't any bugs. :D  Debug statements are normally set to Off.
 
+[Continue to Monte Carlo](https://github.com/nasa/trick/wiki/UserGuide-Monte-Carlo)
