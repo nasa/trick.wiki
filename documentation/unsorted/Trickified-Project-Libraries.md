@@ -219,3 +219,5 @@ Trickification is great and all, but it only builds the `io_*` and `py_*` code i
 Here's a real project we used as the guinea pig for Trickification. It provides a makefile that a user can include from his `S_overrides.mk` that causes both a core library and Trickified object to be built if they don't already exist whenever the sim is compiled. The makefile is located at `3rdParty/trick/makefiles/trickified.mk`. The Trickified stuff is at `3rdParty/trick/lib`.
 
 https://github.com/nasa/IDF
+
+[Continue to Running A Simulation](https://github.com/nasa/trick/wiki/Running-a-Simulation)
