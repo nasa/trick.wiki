@@ -225,3 +225,5 @@ trick.mc_function_name(function_parameter, "function_parameter2", . . .)
 | mc\_stop\_slave						| Stops the specified slave.																																										|
 | mc\_write								| Gets the connection device and writes the user specified buffer into it.																															|
 | mc\_is\_slave							| Returns a boolean integer indicating if the current executive is running as a slave.																												|
+
+[Continue to Master Slave](https://github.com/nasa/trick/wiki/Master-Slave)
