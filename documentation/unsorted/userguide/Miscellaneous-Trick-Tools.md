@@ -140,3 +140,4 @@ Trick comes with a file that contains checksums for the %Trick package. You may 
 at any time to see what, if any, files have changed from the original package. The checksum is
 done on source files, not object code.
 
+[Continue to Python Variable Server Client](https://github.com/nasa/trick/wiki/Python-Variable-Server-Client)
