@@ -429,3 +429,5 @@ Similarly, Trick does not require its executables to be on your `PATH`, but you 
 Finally, although setting `TRICK_CFLAGS` and `TRICK_CXXFLAGS` is not necessary, it can be useful to do so if you want a set of flags (`-g` or `-Wall`, for instance) to be applied to all simulation builds.
 
 *The exception to this is if you're building in 32-bit mode, in which case the `TRICK_FORCE_32BIT` environment variable must be set to `1` before you build Trick or any simulation.
+
+[Continue to Building A Simulation](https://github.com/nasa/trick/wiki/Building-a-Simulation)
