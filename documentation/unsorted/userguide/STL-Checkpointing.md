@@ -35,3 +35,5 @@ class A {
         Trick::vector< int > my_vector ; // -- trick_comment
 }
 ```
+
+[Continue to Simulation Utilities](https://github.com/nasa/trick/wiki/Simulation-Utilities)
