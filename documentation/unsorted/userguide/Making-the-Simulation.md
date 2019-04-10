@@ -108,3 +108,5 @@ UNIX Prompt> make apocalypse
 ```
 
 Apocalypse is a special case rule when simulation libraries are used to build a simulation. See section Simulation_Libraries for more information about. In addition to all of files that spotless removes, apocalypse will run the spotless rule on any simulation directory the current simulation includes.
+
+[Continue to Trickified Project Libraries](https://github.com/nasa/trick/wiki/Trickified-Project-Libraries)
