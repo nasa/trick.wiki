@@ -30,3 +30,4 @@ int frame_log_set_max_samples(int num) ;
 
 The Frame Logging feature is only valid when the simulation is run in real-time (see [Realtime](Realtime)).
 
+[Continue to Debug Pause](https://github.com/nasa/trick/wiki/Debug-Pause)
