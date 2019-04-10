@@ -7,3 +7,4 @@ are compiled into the sim.
 const char * get_trick_env( char * variable_name )
 ```
 
+[Continue to STL Checkpointing](https://github.com/nasa/trick/wiki/STL-Checkpointing)
