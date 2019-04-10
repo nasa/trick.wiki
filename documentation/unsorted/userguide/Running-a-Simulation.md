@@ -36,3 +36,5 @@ void test_job( void ) {
     return ;
 }
 ```
+
+[Continue to Input File](https://github.com/nasa/trick/wiki/Input-File)
