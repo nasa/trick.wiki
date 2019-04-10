@@ -116,3 +116,5 @@ number for plotting.
     </product_files>
 </session>
 ```
+
+[Continue to DP Product File Format](https://github.com/nasa/trick/wiki/DP-Product-File-Format)
