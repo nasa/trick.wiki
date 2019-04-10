@@ -130,3 +130,5 @@ To use a JIT input file in place of the normal python input file, use the C++ in
 ```
 ./S_main_<TRICK_HOST_CPU>.exe RUN_cpp_input/input.cpp
 ```
+
+[Continue to Event Manager](https://github.com/nasa/trick/wiki/Event-Manager)
