@@ -18,3 +18,4 @@ This session is arranged as following:
 - [Plot Printing](Plot-Printing)
 - [Data Products GUIs](Data-Products-GUIs)
 
+[Continue to DP Session File Format](https://github.com/nasa/trick/wiki/DP-Session-File-Format)
