@@ -98,8 +98,8 @@ ifeq ($(wildcard $(TRICKIFY)),)
     $(error This makefile requires at least Trick 17.1)
 endif
 
-export TRICKIFY_OBJECT_NAME = trickified_myproject.o
-export TRICKIFY_CXX_FLAGS = -I$(HOME)/myproject/include
+export TRICKIFY_OBJECT_NAME := trickified_myproject.o
+export TRICKIFY_CXX_FLAGS := -I$(HOME)/myproject/include
 
 all:
         @$(MAKE) -s -f $(TRICKIFY)
