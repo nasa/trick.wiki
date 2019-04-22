@@ -30,9 +30,9 @@ for each clazz in (xml elements of type <class>):
     memberList = new List()
     typeHashMap[clazz.name] = memberList
     for each member in (xml element of type <member>):
-    info = new MemberInfo(member)
-    allInstances.add(info)
-    memberList.add(info)
+        info = new MemberInfo(member)
+        allInstances.add(info)
+        memberList.add(info)
 
 for each enum in (xml elements of type <enumeration>):
     enumHashMap[enum.name] = new EnumInfo(enum)
