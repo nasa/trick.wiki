@@ -85,7 +85,7 @@ directory button `SIM_cannon_analytic/DP_Product`. Enter file name as `DP_cannon
 #### Using trick-dp To View Data
 Now that `DP_cannon_xy` has been saved, the data can be viewed with trick-dp.
 
-1. Assuming the **Trick QP** is still up and running from the
+1. Assuming the **Trick DP** is still up and running from the
 previous steps, click **Session->Refresh…** to reveal `DP_cannon_xy.xml` in
 the top right pane, **DP Tree**.
 
