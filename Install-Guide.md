@@ -206,12 +206,12 @@ sudo apt-get install clang-3.6 llvm-3.6 llvm-3.6-dev
 xcode-select --install
 ```
 
-2. Install system header files into /usr/include
+3. Install system header files into /usr/include
 ```bash
 sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /
 ```
 
-3. Install Homebrew, MacOSX's unofficial package manager.
+4. Install Homebrew, MacOSX's unofficial package manager.
 
 ```bash
 # bash  
@@ -223,7 +223,7 @@ or
 curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | ruby
 ```
 
-4. Install cask to get java and xquartz.
+5. Install cask to get java and xquartz.
 
 ```bash
 # brew install caskroom may not be required anymore
@@ -231,7 +231,7 @@ curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install | r
 brew cask install java xquartz
 ```
 
-5. Finally, install the remaining dependencies.
+6. Finally, install the remaining dependencies.
 
 ```bash
 brew install llvm swig udunits openmotif  
