@@ -298,7 +298,7 @@ Setting a simulation to run as priority 1 may lock out keyboard and mouse proces
 trick.exec_set_thread_cpu_affinity(unsigned int thread_id , int cpu_num) ;
 ```
 
-exec_set_thread_cpu_affinity assigns a thread to a specific CPU.  The main thread is thread_id=0. 1-n are the child threads.  Setting a thread to run on a specific CPU does not exclude other processes to continue to run on the same CPU.
+exec_set_thread_cpu_affinity assigns a thread to a specific CPU. If called multiple times, you can add multiple CPUs to a thread and the OS scheduler will choose one of those CPUs for the thread. The main thread is thread_id=0. 1-n are the child threads.  Setting a thread to run on a CPU does not exclude other processes to continue to run on the same CPU.
 
 #### Thread Priorities
 
