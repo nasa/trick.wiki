@@ -87,3 +87,4 @@ Trick::ITimer::stop()
 @copydetails Trick::ITimer::shutdown()
 Trick::ITimer::shutdown()
 
+![Trick Logo](images/tricklogo.png)
