@@ -78,7 +78,7 @@ Trick and CFS can work together, but the software interfacing Trick and CFS is n
 ## I found a bug with Trick, how do I tell someone?
 Create an issue on GitHub [here](https://github.com/nasa/trick/issues/new). The more descriptive you are, the faster we can solve the issue.
 <p align="center">
-<img src="images/FAQ/SubmitAnIssue.jpg">
+[[/images/SubmitAnIssue.jpg|SubmitAnIssue]]
 </p>
 
 <a name="ihaveaquestionabouttrickwhereshouldiaskit"></a>
@@ -86,7 +86,7 @@ Create an issue on GitHub [here](https://github.com/nasa/trick/issues/new). The 
 ## I have a question about Trick, where should I ask it?
 Create an issue on GitHub [here](https://github.com/nasa/trick/issues/new) with "QUESTION: " appended to the title.
 <p align="center">
-<img src="images/FAQ/AskingAQuestion.jpg">
+[[/images/AskingAQuestion.jpg|AskingAQuestion]]
 </p>
 
 <a name="whywontmytricksimulationcompile"></a>
