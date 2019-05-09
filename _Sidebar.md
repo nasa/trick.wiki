@@ -5,7 +5,7 @@
 [Documentation](Documentation-Home)<br>
 [Related Projects](Related-Projects)<br>
 [FAQ](FAQ)<br>
-[How-To Guides](How-To-Home)<br>
+[How-To Guides](How‐To-Guides)<br>
 
 ## Commonly Viewed Links
 [Simulation Definition File](Simulation-Definition-File)<br>

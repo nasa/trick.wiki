@@ -34,7 +34,7 @@ The Trick Simulation Environment, developed at the NASA Johnson Space Center, is
         <tr>
             <th><a href="Related-Projects">Related Projects</a></th>
             <th><a href="FAQ">Frequently Asked Questions</a></th>
-            <th><a href="How-To-Home">How-To Guides</a></th>
+            <th><a href="How‐To-Guides">How-To Guides</a></th>
         </tr>
     </thead>
     <tbody>

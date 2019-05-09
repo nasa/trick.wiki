@@ -1,4 +1,4 @@
-| [Home](Home) → [How-To Home](How-To-Home) → Use Inherited Templates |
+| [Home](Home) → [How-To Home](How‐To-Guides) → Use Inherited Templates |
 |---------------------------------------------------------------------|
 
 # How do I use inherited templates in the input file?
