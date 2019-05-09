@@ -19,7 +19,7 @@ recording editor --- aka Dr. Dre) or you may create it manually.
 % trick-dre &
 ```
 
-![Data Recording Editor](tutorial/images/dre.png)
+[[/images/dre.png|Data Recording Editor]]
 
 **Figure 3 - Data Recording Editor (dre)**
 

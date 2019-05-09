@@ -139,7 +139,7 @@ the following information for the member:
 
 These are each described in **Figure 2** and in the sections below.
 
-![Data Member Comments](tutorial/images/DataMemberComments.png)
+[[/images/DataMemberComments.png|DataMemberComments]]
 
 **Figure 2 - Data Member Comments**
 
@@ -658,7 +658,7 @@ The pieces are in order. The simulation is ready to be built!
 
 ### Setting `$TRICK_CFLAGS` and `$TRICK_CXXFLAGS`
 
-![TRICK_CFLAGS WARNING](tutorial/images/Warning_TRICK_CFLAGS.png)
+[[/images/Warning_TRICK_CFLAGS.png|TRICK_CFLAGS WARNING]]
 
 Before we continue with the magical building of the cannonball, **PLEASE** take
 the time to understand this section. It will save you much heartache and time.
@@ -683,7 +683,7 @@ For example, the `S_define` file listed above, `#includes` the relative path:
 `trick_models` directory that we created in our `$HOME` directory. The complete
 path to our cannon.h header file should be:
 
-![Trick Path Construction](tutorial/images/TrickPaths.png)
+[[/images/TrickPaths.png|Trick Path Construction]]
 
 So, we need to specify the base-path(s), to the compilers, and to Trick by adding
 -I*dir* options, that contain the base-paths, to `$TRICK_CFLAGS` and
@@ -739,7 +739,7 @@ If you typed everything perfectly... Trick is installed properly... there are no
 bugs in the tutorial... the stars are aligned... and Trick is in a good mood...
 You should, ultimately see :
 
-![Simulation Make Complete](tutorial/images/SimMakeComplete.png)
+[[/images/SimMakeComplete.png|Simulation Make Complete]]
 
 Now, take a look at the sim directory. Is there an `S_main*.exe` file ??? If so,
 cool deal. If not, scream!, then take a look at the next section "Troubleshooting A
