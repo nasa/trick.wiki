@@ -86,4 +86,3 @@ Trick::ITimer::stop()
 
 @copydetails Trick::ITimer::shutdown()
 Trick::ITimer::shutdown()
-
