@@ -3,7 +3,7 @@
 A trick sim is a multi-threaded process, and all of the threads that are created by Trick or Trick generated code inherit from the abstract class ThreadBase. This includes trick_sys threads as well as user defined threads from the S_define:
 
 * Threads (user threads created by the executive scheduler)
-* VariableServerListenThread
+* VariableServerListenThread (trick_vs.vs.get_listen_thread)
 * MessageTCDevice
 * MessageThreadedCout
 * DataRecordDispatcher
