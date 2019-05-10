@@ -2,7 +2,7 @@
 
 A trick sim is a multi-threaded process, and all of the threads that are created by Trick or Trick generated code inherit from the abstract class ThreadBase. This includes trick_sys threads as well as user defined threads from the S_define:
 
-| class                       | Access                                          |
+| Class                       | Access                                          |
 | --------------------------- | ----------------------------------------------- |
 | Threads                     | See [Executive Scheduler Thread Control](https://github.com/nasa/trick/wiki/Executive-Scheduler#thread-control)         |
 | VariableServerListenThread  | `trick_vs.vs.get_listen_thread()`               |
