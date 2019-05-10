@@ -5,7 +5,7 @@
 This document will walk you through the process of installing Trick on your computer. Please read each section carefully.
 
 # Package Dependencies
-Trick requires various free third party utilities in order to function. All the following products are used by Trick and may already be installed as part of your OS distribution. **Install any missing dependencies with your operating system's package manager.**
+Trick requires various free third party utilities in order to function. All the following products are used by Trick and may already be installed as part of your OS distribution. **Install any missing dependencies with your operating system's [package manager](https://en.wikipedia.org/wiki/Package_manager).**
 
 | Utility       | Version   | Description               | Usage                                                         |
 |-:|:-:|:-:|:-|
