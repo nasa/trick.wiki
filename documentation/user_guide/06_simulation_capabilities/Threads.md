@@ -2,14 +2,14 @@
 
 A trick sim is a multi-threaded process, and all of the threads that are created by Trick or Trick generated code inherit from the abstract class ThreadBase. This includes trick_sys threads as well as user defined threads from the S_define:
 
-| class                       | Access/Description                              |
+| class                       | Access                                          |
 | --------------------------- | ----------------------------------------------- |
-| Threads                     | See [Executive Scheduler Thread Control](https://github.com/nasa/trick/wiki/Executive-Scheduler#thread-control) |
+| Threads                     | See [Executive Scheduler Thread Control](https://github.com/nasa/trick/wiki/Executive-Scheduler#thread-control)         |
 | VariableServerListenThread  | `trick_vs.vs.get_listen_thread()`               |
 | MessageTCDeviceListenThread | `trick_message.mdevice.get_listen_thread()`     |
 | MessageThreadedCout         | `trick_message.mtcout`                          |
 | DRDWriterThread             | `trick_data_record.drd.drd_writer_thread`       |
-| VariableServerThread        |  Thread created for each vs client              |
+| VariableServerThread        |  `trick_vs.vs.get_vst(pthread_t thread_id`      |
 
 ThreadBase classes have the capability to change the priority and cpu affinity of the thread.
 
