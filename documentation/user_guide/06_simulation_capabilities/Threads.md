@@ -2,12 +2,14 @@
 
 A trick sim is a multi-threaded process, and all of the threads that are created by Trick or Trick generated code inherit from the abstract class ThreadBase. This includes trick_sys threads as well as user defined threads from the S_define:
 
-* Threads  `user threads created by the executive scheduler `
-* VariableServerListenThread  `trick_vs.vs.get_listen_thread()`
-* MessageTCDeviceListenThread `trick_message.mdevice.get_listen_thread()`
-* MessageThreadedCout `trick_message.mtcout`
-* DRDWriterThread `trick_data_record.drd.drd_writer_thread`
-* VariableServerThread
+| class                       | Access/Description                              |
+| --------------------------- | ----------------------------------------------- |
+| Threads                     | User threads created by the [Executive Scheduler](https://github.com/nasa/trick/wiki/Executive-Scheduler) |
+| VariableServerListenThread  | `trick_vs.vs.get_listen_thread()`               |
+| MessageTCDeviceListenThread | `trick_message.mdevice.get_listen_thread()`     |
+| MessageThreadedCout         | `trick_message.mtcout`                          |
+| DRDWriterThread             | `trick_data_record.drd.drd_writer_thread`       |
+| VariableServerThread        |  Thread created for each vs client              |
 
 ## ThreadBase Methods
 
@@ -49,7 +51,7 @@ int cpu_clr(unsigned int cpu )
 ```
 ***
 
-`get_cpus` gets a pointer to the cpu set affinity bitmask for the current thread. If your sim requires very finely tuned CPU affinities for your threads, you can use functions from GNU sched.h to do more complex operations on this set. Refer to the man page for CPU_SET_S for a list of other functions that can be used with this bitmask. Use CPU_ALLOC_SIZE(sysconf(_SC_NPROCESSORS_ONLN)) as your size argument to the CPU_*_S functions (Linux only).
+`get_cpus` returns the cpu set affinity bitmask for the current thread. If your sim requires very finely tuned CPU affinities for your threads, you can use functions from GNU sched.h to do more complex operations on this set. Refer to the man page for CPU_SET_S for a list of other functions that can be used with this bitmask. Use CPU_ALLOC_SIZE(sysconf(_SC_NPROCESSORS_ONLN)) as your size argument to the CPU_*_S functions (Linux only).
 
 ```cpp
 cpu_set_t * get_cpus()
