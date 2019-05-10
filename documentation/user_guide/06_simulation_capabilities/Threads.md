@@ -11,7 +11,7 @@ A trick sim is a multi-threaded process, and all of the threads that are created
 | DRDWriterThread             | `trick_data_record.drd.drd_writer_thread`       |
 | VariableServerThread        |  Thread created for each vs client              |
 
-ThreadBase has the capability to change the priority and cpu affinity of the thread.
+ThreadBase classes have the capability to change the priority and cpu affinity of the thread.
 
 ## ThreadBase Methods
 
