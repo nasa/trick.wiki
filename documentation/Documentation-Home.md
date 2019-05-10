@@ -51,6 +51,7 @@ The user guide contains information pertinent to Trick users. These pages will h
     01. [Command Line Arguments](Command-Line-Arguments)  
     01. [Environment](Environment)  
     01. [Standard Template Library Checkpointing](STL-Checkpointing) 
+    01. [Threads](Threads) 
 
 01. [Simulation Utilities](Simulation-Utilities)  
     01. [Trickcomm](Trickcomm)  
