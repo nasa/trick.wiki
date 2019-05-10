@@ -4,9 +4,9 @@ A trick sim is a multi-threaded process, and all of the threads that are created
 
 * Threads  `user threads created by the executive scheduler `
 * VariableServerListenThread  `trick_vs.vs.get_listen_thread()`
-* MessageTCDevice
-* MessageThreadedCout
-* DataRecordDispatcher
+* MessageTCDeviceListenThread `trick_message.mdevice.get_listen_thread()`
+* MessageThreadedCout `trick_message.mtcout`
+* DRDWriterThread `trick_data_record.drd.drd_writer_thread`
 * VariableServerThread
 
 ## ThreadBase Methods
