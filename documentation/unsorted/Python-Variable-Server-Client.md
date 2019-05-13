@@ -298,4 +298,4 @@ class Variable(__builtin__.object)
  |  should not directly change any part of this class.
 ```
 
-[Continue to Software Requirements](https://github.com/nasa/trick/wiki/SRS)
+[[Continue to Software Requirements|SRS]]
