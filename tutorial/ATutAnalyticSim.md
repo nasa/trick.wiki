@@ -139,7 +139,7 @@ the following information for the member:
 
 These are each described in **Figure 2** and in the sections below.
 
-[[/images/DataMemberComments.png|DataMemberComments]]
+[[/tutorial/images/DataMemberComments.png|DataMemberComments]]
 
 **Figure 2 - Data Member Comments**
 
