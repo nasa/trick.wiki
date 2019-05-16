@@ -40,7 +40,7 @@ we've defined, a **dynamic-event**. To find dynamic-events, we use
 **dynamic-event** jobs.
 
 **Figure - Cannon Ball Trajectory Near y(t) = 0**
-[[/images/IntegStepCrossesZero.png|IntegStepCrossesZero]]
+[[/tutorial/images/IntegStepCrossesZero.png|IntegStepCrossesZero]]
 
 <a id=dynamic-event-jobs></a>
 ## Dynamic Event Jobs

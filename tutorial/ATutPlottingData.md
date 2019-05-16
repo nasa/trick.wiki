@@ -36,7 +36,7 @@ single window with two plots should pop up. (See Figure 4)
 1. When you are done with the plots you created, close the **Trick
 Plot** window which will also close the window with your plot(s).
 
-[[/images/PlotTimeVsPosition.png|Plot of Time vs Position]]
+[[/tutorial/images/PlotTimeVsPosition.png|Plot of Time vs Position]]
 
 **Figure 4 - Quick Plot Time -vs- Position**
 
@@ -52,7 +52,7 @@ There is the trajectory! :-) Note that the cannonball goes underground. This
 will be fixed later.
 1. When you are done, close the **Trick Plot** window.
 
-[[/images/PlotXvsYPosition.png|Plot of X vs Y Position]]
+[[/tutorial/images/PlotXvsYPosition.png|Plot of X vs Y Position]]
 
 **Figure 5 - Quick Plot X -vs- Y Position**
 
@@ -103,7 +103,7 @@ is a tiny square on each x-y point recorded.
 1. Once you are finished with the plot, close the **Trick Plot**
 window and Trick DP.
 
-[[/images/PlotZoomedXYPosition.png|Plot Zoomed X vs Y Position]]
+[[/tutorial/images/PlotZoomedXYPosition.png|Plot Zoomed X vs Y Position]]
 
 **Figure 6 Zoomed X -vs- Y Position - `DP_cannon_xy`**
 

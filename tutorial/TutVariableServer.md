@@ -54,7 +54,7 @@ the client.
 * The debug state of the connection.
 * An optional name, to identify the connection when debug messages are enabled.
 
-[[/images/VarServerSessions.png|VarServerSessions]]
+[[/tutorial/images/VarServerSessions.png|VarServerSessions]]
 
 The primary purpose of the [**variable server API**](#the-variable-server-api)
 is to configure the sessions.
@@ -122,7 +122,7 @@ To run the variable server client :
 Control Panel, as shown below.
 * Run script with the port number as an argument. Example: ```% ./CannonDisplay_Rev1.py 50774```
 
-[[/images/SimControlPanel.png|Cannon]]
+[[/tutorial/images/SimControlPanel.png|Cannon]]
 
 The output of the script will display three columns of numbers. The left most
 number is the [variable server message type](#variable-server-message-types).

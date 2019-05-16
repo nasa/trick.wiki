@@ -29,7 +29,7 @@ A Trick-based simulation is organized similarly and is defined in a simulation d
 
 ### Example S_define File
 
-[[/images/S_define_pic.png|S_define_pic]]
+[[/tutorial/images/S_define_pic.png|S_define_pic]]
 
 The S_define file specifies and ties together everything necessary to build a
 simulation:

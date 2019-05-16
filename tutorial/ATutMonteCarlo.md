@@ -172,7 +172,7 @@ trick-dre &
 ```
 
 <p align="center">
-[[/images/Trick-DRE.png|width=750px|Trick-DRE]]
+[[/tutorial/images/Trick-DRE.png|width=750px|Trick-DRE]]
 </p>
 
 #### Steps
@@ -195,20 +195,20 @@ trick-dp &
 ```
 
 <p align="center">
-[[/images/Trick-DP.png|width=750px|Trick-DP]]
+[[/tutorial/images/Trick-DP.png|width=750px|Trick-DP]]
 </p>
 
 Find the RUN_test in the Runs Tree panel and add it to your run selections. Click the blue lightning bolt to open Trick Quick Plot.
 
 
 <p align="center">
-[[/images/Trick-QP.png|width=750px|Trick-QP]]
+[[/tutorial/images/Trick-QP.png|width=750px|Trick-QP]]
 </p>
 
 Expand the cso.cannon.pos[0-1] variable in the left pane and create a curve with pos[1] as the Y axis and pos[0] as the X axis. Once your DP Content looks like the above image, click the comparison plot button in the actions menu.
 
 <p align="center">
-[[/images/RUN_test_plot.png|width=750px|RUN_test_plot]]
+[[/tutorial/images/RUN_test_plot.png|width=750px|RUN_test_plot]]
 </p>
 
 In each of the bellow sections, you can repeat these steps to visualize the differences between Monte Carlo implementations.
@@ -217,7 +217,7 @@ In each of the bellow sections, you can repeat these steps to visualize the diff
 **What would be the optimal launch angle required to ensure our cannonball travels the furthest distance?** Let us assume that we have no conception of physics or trigonometry and that we don't already know the answer.
 
 <p align="center">
-[[/images/OptimalLaunchAngle.png|width=550px|OptimalLaunchAngle]]
+[[/tutorial/images/OptimalLaunchAngle.png|width=550px|OptimalLaunchAngle]]
 </p>
 
 ## Input Files
@@ -273,7 +273,7 @@ trick.stop(15)
 Run the simulation and plot the runs like you did earlier. You will see something similar to the following:
 
 <p align="center">
-[[/images/Trick-QP-File.png|Trick-QP-File]]
+[[/tutorial/images/Trick-QP-File.png|Trick-QP-File]]
 </p>
 
 ## Random Input Generation
@@ -320,7 +320,7 @@ trick.stop(15)
 Run the script and plot the curves. You will end up with something similar to this:
 
 <p align="center">
-[[/images/Trick-QP-Random.png|Trick-QP-Random.png]]
+[[/tutorial/images/Trick-QP-Random.png|Trick-QP-Random.png]]
 </p>
 
 ## Optimization
@@ -450,5 +450,5 @@ CannonSimObject cso;
 Run the script and plot the curves. You will see this:
 
 <p align="center">
-[[/images/Trick-QP-Calculated.png|Trick-QP-Calculated]]
+[[/tutorial/images/Trick-QP-Calculated.png|Trick-QP-Calculated]]
 </p>

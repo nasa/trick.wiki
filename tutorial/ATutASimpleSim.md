@@ -45,26 +45,26 @@ We can also write an equation that will give us the cannon ball’s time of impa
 
 The cannonball’s acceleration over time is constant. It's just the acceleration of gravity:
 
-[[/images/equation_acc.png|equation_acc]]
+[[/tutorial/images/equation_acc.png|equation_acc]]
 
 On earth, at sea-level, g will be approximately -9.81 meters per second squared.
 In our problem this will be in the y direction, so:
 
-[[/images/equation_init_g.png|equation_init_g]]
+[[/tutorial/images/equation_init_g.png|equation_init_g]]
 
 Since acceleration is the derivative of velocity with respect to time, the
 velocity [ v(t) ] is found by simply anti-differentiating a(t). That is:
 
-[[/images/equation_analytic_v_of_t.png|equation_analytic_v_of_t]]
+[[/tutorial/images/equation_analytic_v_of_t.png|equation_analytic_v_of_t]]
 
 where the initial velocity is :
 
-[[/images/equation_init_v.png|equation_init_v]]
+[[/tutorial/images/equation_init_v.png|equation_init_v]]
 
 The position of the cannon ball [ p(t) ] is likewise found by anti-differentiating
 v(t).
 
-[[/images/equation_analytic_p_of_t.png|equation_analytic_p_of_t]]
+[[/tutorial/images/equation_analytic_p_of_t.png|equation_analytic_p_of_t]]
 
 Once we specify our initial conditions, we can calculate the position and
 velocity of the cannon ball for any time t.
@@ -72,11 +72,11 @@ velocity of the cannon ball for any time t.
 Impact is when the cannon ball hits the ground, that is when the cannonball’s
 y-coordinate again reaches 0.
 
-[[/images/equation_analytic_y_of_t_impact.png|equation_analytic_y_of_t_impact]]
+[[/tutorial/images/equation_analytic_y_of_t_impact.png|equation_analytic_y_of_t_impact]]
 
 Solving for t (using the quadratic formula), we get the time of impact:
 
-[[/images/equation_analytic_t_impact.png|equation_analytic_t_impact]]
+[[/tutorial/images/equation_analytic_t_impact.png|equation_analytic_t_impact]]
 
 ---
 <a id=a-cannonball-simulation-without-trick></a>

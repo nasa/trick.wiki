@@ -87,11 +87,11 @@ to account for two forces that are acting on the skydiver:
 
 The force of gravity can be calculated using Newton's Law of Gravitation:
 
-[[/images/NewtonsLawOfGravitation.png|Figure 1 - Newton's Law of Gravitation]]
+[[/tutorial/images/NewtonsLawOfGravitation.png|Figure 1 - Newton's Law of Gravitation]]
 
 and the drag force can be calculated using the drag equation:
 
-[[/images/DragEquation.png|Figure 1 - Drag Equation]]
+[[/tutorial/images/DragEquation.png|Figure 1 - Drag Equation]]
 
 Notice that the force of gravity is dependent upon the skydiver position,
 which is an integration result. Therefore the force of gravity needs to be
