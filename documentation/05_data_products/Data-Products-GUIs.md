@@ -263,7 +263,7 @@ All selected RUN directories for retriving data from for plotting are listed her
 
 Right clicking on a RUN from the list brings up a popup menu.
 
-[[/documentation/05_data_products/images/trick_dp_selections_popup1.jpg|trick_dp_selections_popup1]]
+[[/documentation/05_data_products/images/trick_run_selections_popup1.jpg|trick_run_selections_popup1]]
 
 - <b>Remove</b>
     - Removes all of highlighted RUN from the list.
