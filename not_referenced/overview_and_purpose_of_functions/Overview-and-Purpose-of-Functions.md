@@ -17,12 +17,12 @@ trick-version                | Displays the currently installed Trick Release Ve
 
 Figure 1 is a high-level picture of how a model developer interacts with Trick to produce a simulation executable. The developer creates math model source code, default data for the models, and a simulation definition file. The developer may optionally use external libraries he/she has already created. Once these tasks are complete, the developer runs the Configuration Processor (CP) on the simulation definition file (S_define). The Configuration Processor (CP) then does its magic. Using the S_define as a blue print, CP gathers the default math model data, auto generates IO code from source headers, parses math model source code to find object dependencies, job specifications etc., and then creates a master makefile. With this master makefile in hand, CP calls UNIX make, which creates the simulation executable. CP (and other utilities) also creates a database.
 
-[[/images/figure_1.png|figure_1]]
+[[/not_referenced/overview_and_purpose_of_functions/images/figure_1.png|figure_1]]
 
 **Figure 1 Trick Simulation Development Processor Interactions**
 
 Figure 2 is a high-level picture of how a simulation user operates the simulation. The simulation developer/user is responsible for creating an “input” file for the simulation and data recording specification files (if needed). Once these are created, the simulation is ready to execute. The simulation will output data if the user has designated variables for logging. Data may be analyzed by creating a Data Products specification file.e that contains data structure information and model job info. The “catalog” utility provides a means to view the database.
 
-[[/images/figure_2.png|figure_2]]
+[[/not_referenced/overview_and_purpose_of_functions/images/figure_2.png|figure_2]]
 
 **Figure 2 Trick Simulation Operation**
