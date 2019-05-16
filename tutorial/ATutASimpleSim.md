@@ -27,7 +27,7 @@ The commands following `%` should typed in and executed.
 <a id=cannonball-problem-stated></a>
 ### Cannonball Problem Statement
 
-[[/images/CannonInit.png|Cannon]]
+[[/tutorial/images/CannonInit.png|Cannon]]
 
 **Figure 1 Cannonball**
 
