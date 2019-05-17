@@ -29,21 +29,21 @@ Any event can be fired once immediately with the manual_fire command; the only w
 An event will NOT fire when the manual_off() command is issued. An event returns to Normal mode by issuing the manual_done() command.
 The commands described above can be done in the Run input file, and/or via the variable server, and/or via MTV (see MTV).
 
-[[/documentation/06_simulation_capabilities/images/event_loop.jpg|Event_Loop]]
+[[/documentation/simulation_capabilities/images/event_loop.jpg|Event_Loop]]
 
 <b>Figure IP_2 Input Processor Event Loop</b>
 
 The Trick process_event() job will execute the Event Loop for all events that were added with the add_event() command. For events that were added with
 add_event_before() or add_event_after(), the Event Loop is effectively executed once for the event immediately before/after the event target job.
 
-[[/documentation/06_simulation_capabilities/images/check_conditions.jpg|Check_Conditions]]
+[[/documentation/simulation_capabilities/images/check_conditions.jpg|Check_Conditions]]
 
 <b>Figure IP_3 Input Processor Event Check Conditions Loop</b>
 
 The Check Conditions Loop is called from the Event Loop to determine if the event should fire. Notice that no checking is necessary in Manual mode, the event
 simply fires.
 
-[[/documentation/06_simulation_capabilities/images/fire_event.jpg|Fire_Event]]
+[[/documentation/simulation_capabilities/images/fire_event.jpg|Fire_Event]]
 
 <b>Figure IP_4 Input Processor Event Fire Event Loop</b>
 

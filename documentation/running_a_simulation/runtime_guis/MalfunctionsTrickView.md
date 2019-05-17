@@ -9,7 +9,7 @@ Events/Malfunctions Trick View (hereafter referred to as MTV) is a graphical use
 #### Launching
 Typically MTV is launched via the Actions menu in the @ref SimControlPanel "Simulation Control Panel". MTV will then load and display any events you've defined in your Run input file:
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/mtv_launch.jpg|MTV Launch]]
+[[/documentation/running_a_simulation/runtime_guis/images/mtv_launch.jpg|MTV Launch]]
 
 If you want MTV to launch every time you run a simulation, you can automatically launch MTV each run by coding the following in your Run input file:
 ```
@@ -31,7 +31,7 @@ For additional launching options, see  "Automatically Launching Applications".
 MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in **View** Mode. It may have a different look and feel based on the architecture of the machine on which it is running,
 but the functionality will remain the same.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/mtv_view.jpg|MTV View]]
+[[/documentation/running_a_simulation/runtime_guis/images/mtv_view.jpg|MTV View]]
 
 ##### View/Edit Tab
 Click the "View" Tab to view the events for a running simulation (View Mode). Click the "Edit" Tab to create / edit an event (Edit Mode).
@@ -115,7 +115,7 @@ If you have the need to use many events, you may want to create event "groups" b
 
 The Customize Event Display popup will recognize such event groups and allow you to select / deselect events by group name. It will contain a Tab for each  event group labeled with the group name; events that do not belong to any group will be in a Tab labeled "Events".
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/mtv_customize.jpg|MTV Customize]]
+[[/documentation/running_a_simulation/runtime_guis/images/mtv_customize.jpg|MTV Customize]]
 
 You may notice some events named "no_name_specified". These are either events created for `add_read()` statements in the Run input file, or events created by the `new_event()` command when no name string was passed in. By default MTV does not display unnamed events, but you can display them if you want by selecting them in Customize Event Display.
 
@@ -130,7 +130,7 @@ There are two text fields containing the host name and port number of the connec
 #### The MTV GUI (in Edit Mode)
 MTV has two main screens, one for viewing events in a running simulation (View Mode), and one for creating / editing events (Edit Mode). The MTV GUI pictured below is in **Edit** Mode.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/mtv_edit.jpg|MTV Edit]]
+[[/documentation/running_a_simulation/runtime_guis/images/mtv_edit.jpg|MTV Edit]]
 
 ##### View/Edit Tab
 Click the "Edit" Tab to create / edit an event (Edit Mode). Click the "View" Tab to view the events for a running simulation (View Mode).

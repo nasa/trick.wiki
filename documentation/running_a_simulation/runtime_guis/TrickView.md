@@ -5,7 +5,7 @@ TV can be launched via one of:
 
 - From the [[Simulation Control Panel]], under the **Actions** menu.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/Launch.jpg|Launching Trick View from the Simulation Control Panel]]
+[[/documentation/running_a_simulation/runtime_guis/images/Launch.jpg|Launching Trick View from the Simulation Control Panel]]
 
  - From the command line:  
    `trick-tv [options]`  
@@ -61,7 +61,7 @@ Note that you must provide a TV file to be automatically opened as described abo
 
 The GUI pictured below may have a different look and feel based on the architecture of the machine on which it is running, but the functionality will remain the same.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/TrickView.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/TrickView.jpg]]
 
 ##### File Buttons
 
@@ -108,7 +108,7 @@ The search panel allows the user to search the variable hierarchy tree by partia
 
 When adding variables to the variable table, if any variables are pointers or arrays, the index specification window will be displayed, allowing the user to specify the ranges to add.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/SpecifyIndices.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/SpecifyIndices.jpg]]
 
 Each array displays a combo box over its allowable range. Each pointer has a single text box that accepts values in the form `minimum-maximum`. Character pointers and arrays have a check box allowing them to be treated as strings. The position radio buttons specify where in the variable table the variables will be added, relative to the currently selected row.
 
@@ -159,7 +159,7 @@ TV records the value of every variable in the variable table each time the Varia
 The Settings dialog can be accessed via the **File** menu and allows the user to alter the behavior of TV.
 See [[Runtime GUIs]] for a detailed description of Application Behavior and Cycle Period options.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/Settings.png]]
+[[/documentation/running_a_simulation/runtime_guis/images/Settings.png]]
 
 ###### Variable Tree Order
 
@@ -196,7 +196,7 @@ Default formats for each variable type can be specified via its corresponding co
 
 Strip charts allow users to plot variables in the variable table in real-time. The GUI pictured below may have a different look and feel based on the architecture of the machine on which it is running, but the functionality will remain the same.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/Stripchart.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/Stripchart.jpg]]
 
 ##### Domain Axis Panel
 
@@ -257,19 +257,19 @@ Right-clicking the plot area will display a context menu with the following opti
 ##### Chart Properties Dialog
 The Chart Properties dialog can be opened by selecting **Properties** from the plot's right-click menu. It allows the user to customize the appearance of the chart. These settings are part of the properties that are saved in TV files.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/ChartPropertiesTitleTab.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/ChartPropertiesTitleTab.jpg]]
 
 The **Title** tab allows the user to toggle visibility of the title and to set the title's text, font, size, and color.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/ChartPropertiesPlotTab.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/ChartPropertiesPlotTab.jpg]]
 
 The **Plot** tab allows the user to set the label text, font, size, and color for the domain and range axes. It also provides for toggling the visibility of each axis' tick labels and marks, for setting each axis' label font and size, and for adjusting the range of each axis.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/ChartPropertiesAppearanceTab.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/ChartPropertiesAppearanceTab.jpg]]
 
 The **Appearance** tab within the **Plot** tab allows the user to set the plot's border's width and color and the plot's background color. It also provides for inverting the axes.
 
-[[/documentation/04_running_a_simulation/runtime_guis/images/ChartPropertiesOtherTab.jpg]]
+[[/documentation/running_a_simulation/runtime_guis/images/ChartPropertiesOtherTab.jpg]]
 
 The **Other** tab allows the user to set the background color of the area surrounding the plot (outside of the plot's borders) and also provides for toggling of the anti-aliasing feature. Modifying series properties is not currently supported.
 

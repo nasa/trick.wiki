@@ -8,13 +8,13 @@ Monte Carlo is an advanced simulation capability provided by Trick that allows u
 ### Master
 The master controller for any given Monte Carlo simulation delegates run information to distributed slave instances. The master is responsible for spawning and managing the state of all slaves for a given simulation.
 <p align="center">
-[[/documentation/06_simulation_capabilities/images/MonteCarlo-Master-LifeCycle.png|MonteCarlo-Master-LifeCycle]]
+[[/documentation/simulation_capabilities/images/MonteCarlo-Master-LifeCycle.png|MonteCarlo-Master-LifeCycle]]
 </p>
 
 ### Slave
 A Monte Carlo slave simulation is responsible for the execution of the runs delegated by the master controller. Should a simulation run fail, the slave will inform the master and continue running until explicitly killed or disconnected.
 <p align="center">
-[[/documentation/06_simulation_capabilities/images/MonteCarlo-Slave-LifeCycle.png|MonteCarlo-Slave-LifeCycle]]
+[[/documentation/simulation_capabilities/images/MonteCarlo-Slave-LifeCycle.png|MonteCarlo-Slave-LifeCycle]]
 </p>
 
 ### Monte Carlo Jobs
@@ -32,7 +32,7 @@ There are 8 Monte Carlo specific Trick jobs that users can use to direct how the
 | **monte\_slave\_shutdown**	| Runs once in the slave before termination.										|
 
 <p align="center">
-[[/documentation/06_simulation_capabilities/images/MonteCarlo-JobOrder.png|MonteCarlo-JobOrder]]
+[[/documentation/simulation_capabilities/images/MonteCarlo-JobOrder.png|MonteCarlo-JobOrder]]
 </p>
 
 # Using Monte Carlo
