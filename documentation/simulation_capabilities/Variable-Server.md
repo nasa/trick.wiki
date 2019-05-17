@@ -555,4 +555,4 @@ The information sent by each variable server is a tab delimited list of strings
 9. User defined tag
 10. Port (duplicate field for backwards compatibility)
 
-[Continue to Status Message System](https://github.com/nasa/trick/wiki/Status-Message-System)
+[[Continue to Status Message System|Status-Message-System]]

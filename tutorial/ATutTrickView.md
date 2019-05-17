@@ -124,4 +124,4 @@ You may now run the sim and verify that TV pops up automatically.
 
 Congratulations, you have finished the basic Trick tutorial!
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutNumericSim)
+[[Next Page|ATutNumericSim]]

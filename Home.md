@@ -1,5 +1,5 @@
 <p align=center>
-<img src="https://raw.github.com/nasa/Trick/master/TrickLogo.png" alt="Trick Logo" height=150px>
+[[/images/TrickLogo.png|height=150px|TrickLogo]]
 </p>
 
 <p align=justify>

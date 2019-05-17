@@ -601,4 +601,4 @@ unregister it but not deleted it. The MemoryManager will never attempt to delete
 memory objects that it did not allocate.
 
 
-[Continue to Integration](https://github.com/nasa/trick/wiki/Integrator)
+[[Continue to Integration|Integrator]]

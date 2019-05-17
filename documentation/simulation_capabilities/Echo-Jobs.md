@@ -21,4 +21,4 @@ int echo_jobs_on() ;
 int echo_jobs_off() ;
 ```
 
-[Continue to Variable Server](https://github.com/nasa/trick/wiki/Variable-Server)
+[[Continue to Variable Server|Variable-Server]]

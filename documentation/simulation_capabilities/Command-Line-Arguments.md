@@ -44,4 +44,4 @@ This will create a dated subdirectory in the current output directory.  All of t
 core output files will be written to the output directory.  This option may be used in
 conjunction with the <tt>-O</tt> or the <tt>-OO</tt> command line arguments.
 
-[Continue to Environment](https://github.com/nasa/trick/wiki/Environment)
+[[Continue to Environment|Environment]]

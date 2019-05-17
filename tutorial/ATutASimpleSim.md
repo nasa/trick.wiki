@@ -184,4 +184,4 @@ we want to be able to synchronize simulation-time with "wall clock" time.
 In the next section, we'll see how a Trick simulation goes together, and how it helps us to easily integrate user-supplied simulation models with commonly needed simulation capabilites.
 
 ---
-[Next Page](https://github.com/nasa/trick/wiki/ATutArchitecture)
+[[Next Page|ATutArchitecture]]

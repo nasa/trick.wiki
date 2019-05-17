@@ -460,4 +460,4 @@ perfectionist!
 
 Congratulations, you are now running a simulation with numerical integration.
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutDynamicEvents)
+[[Next Page|ATutDynamicEvents]]

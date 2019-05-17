@@ -10,4 +10,4 @@ log_<group_name>.* log files and log header files. These files are created by th
 
 send_hs all messages written by send_hs or message_publish will be saved to the send_hs file.
 
-[Continue to Data Products](https://github.com/nasa/trick/wiki/Data-Products)
+[[Continue to Data Products|Data-Products]]

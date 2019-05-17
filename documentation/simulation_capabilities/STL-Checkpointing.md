@@ -36,4 +36,4 @@ class A {
 }
 ```
 
-[Continue to Simulation Utilities](https://github.com/nasa/trick/wiki/Simulation-Utilities)
+[[Continue to Simulation Utilities|Simulation-Utilities]]

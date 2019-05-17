@@ -469,4 +469,4 @@ Set the synchronization mode of the variable server session, where the modes are
   This means that periodic data messages are guaranteed to
   be time homogeneous, but are written from the main simulation thread.
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutMonteCarlo)
+[[Next Page|ATutMonteCarlo]]

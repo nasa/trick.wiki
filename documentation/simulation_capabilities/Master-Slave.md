@@ -143,4 +143,4 @@ When chkpnt_load_auto=1, the Slave restarting and reconnecting should occur with
 to restart the slave himself (and may even be typing in the checkpoint executable on the command line), so reconnect_wait_limit should be
 set accordingly.
 
-[Continue to Data Recording](https://github.com/nasa/trick/wiki/Data-Record)
+[[Continue to Data Recording]|Data-Record]]

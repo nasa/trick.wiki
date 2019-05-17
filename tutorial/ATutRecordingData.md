@@ -62,4 +62,4 @@ to the top of the `input.py` file and then save it.
 After the simulation runs, data will be dumped into the `RUN_test` directory.
 The data, in this case, is recorded in binary form.
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutPlottingData)
+[[Next Page|ATutPlottingData]]

@@ -591,4 +591,4 @@ Look for a Trick flag icon like this beside each user callable function for deta
 
 ### I Just Want to Know How Do I Set this Value...
 
-[Continue to Runtime GUIs](https://github.com/nasa/trick/wiki/Runtime-GUIs)
+[[Continue to Runtime GUIs|Runtime-GUIs]]

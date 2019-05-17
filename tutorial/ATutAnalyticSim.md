@@ -527,7 +527,7 @@ Trick headers that are included within each of these files may specify additiona
 source code dependencies, and so forth. Libraries may also be specified for
 linking into the final executable.
 
-Trick uses your `$TRICK_CFLAGS` environment variable ([see section 3.2 of the Trick User Guide](https://github.com/nasa/trick/wiki/Environment-Variables)) in
+Trick uses your `$TRICK_CFLAGS` environment variable ([[see section 3.2 of the Trick User Guide|Environment-Variables]]) in
 conjunction with `cannon/src` to find the listed files. The entire path
 name following the `$TRICK_CFLAGS` path must be included.
 
@@ -841,4 +841,4 @@ We got the same answer! But, what about the trajectory? In the next section, weâ
 
 ---
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutRecordingData)
+[[Next Page|ATutRecordingData]]

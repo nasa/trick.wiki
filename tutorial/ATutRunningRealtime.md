@@ -104,4 +104,4 @@ Some items to note about the simulation control panel for your future use:
 
 ---
 
-[Next Page](https://github.com/nasa/trick/wiki/ATutTrickView)
+[[Next Page|ATutTrickView]]

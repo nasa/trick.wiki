@@ -247,4 +247,4 @@ vel = [0.000000000, 0.000000000]
 
 **It's the same answer we got from our analytic simulation!**
 
-[Next Page](https://github.com/nasa/trick/wiki/TutVariableServer)
+[[Next Page|TutVariableServer]]

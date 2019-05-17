@@ -79,5 +79,5 @@ int message_file_set_color(int yes_no) ;
 int message_device_set_color(int yes_no) ;
 ```
 
-[Continue to Command Line Arguments](https://github.com/nasa/trick/wiki/Command-Line-Arguments)
+[[Continue to Command Line Arguments|Command-Line-Arguments]]
 

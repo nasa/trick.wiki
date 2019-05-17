@@ -15,4 +15,4 @@ trick.itimer_enable()
 trick.itimer_disable()
 ```
 
-[Continue to Real-time Injector](https://github.com/nasa/trick/wiki/Realtime-Injector)
+[[Continue to Real-time Injector|Realtime-Injector]]

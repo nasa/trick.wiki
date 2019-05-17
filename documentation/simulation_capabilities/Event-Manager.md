@@ -24,4 +24,4 @@ The next set of flowcharts details how the %Trick Event Processor processes even
 
 Each thread in the simulation has an event processing job.
 
-[Continue to Realtime](https://github.com/nasa/trick/wiki/Realtime)
+[[Continue to Realtime|Realtime]]

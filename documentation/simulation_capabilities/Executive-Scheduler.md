@@ -383,4 +383,4 @@ char * trick.exec_get_current_version()
 
 The executive stores the Trick version that was used to build the executable.  Use exec_get_current_version() to return the version string.
 
-[Continue to Input Processor](https://github.com/nasa/trick/wiki/Input-Processor)
+[[Continue to Input Processor|Input-Processor]]

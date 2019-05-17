@@ -333,4 +333,4 @@ GROUP "/" {
 }
 ```
 
-[Continue to Checkpointing](https://github.com/nasa/trick/wiki/Checkpoints)
+[[Continue to Checkpointing|Checkpoints]]
