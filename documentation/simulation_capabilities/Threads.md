@@ -4,7 +4,7 @@ A trick sim is a multi-threaded process, and all of the threads that are created
 
 | Class                       | Access                                          |
 | --------------------------- | ----------------------------------------------- |
-| Threads (user defined)      | See [Executive Scheduler Thread Control](https://github.com/nasa/trick/wiki/Executive-Scheduler#thread-control)         |
+| Threads (user defined)      | See [[Executive-Scheduler#thread-control]]      |
 | VariableServerListenThread  | `trick_vs.vs.get_listen_thread()`               |
 | MessageTCDeviceListenThread | `trick_message.mdevice.get_listen_thread()`     |
 | MessageThreadedCout         | `trick_message.mtcout`                          |
