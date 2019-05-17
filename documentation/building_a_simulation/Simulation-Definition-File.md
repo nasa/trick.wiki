@@ -780,4 +780,4 @@ void create_connections() {
 }
 ```
 
-[Continue to Making The Simulation](https://github.com/nasa/trick/wiki/Making-the-Simulation)
+[[Continue to Making The Simulation|Making-the-Simulation]]
