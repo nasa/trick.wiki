@@ -130,4 +130,4 @@ MAKEFLAGS is not a Trick environment variable. It is used with the GNU make util
 UNIX Prompt> setenv MAKEFLAGS –j10
 ```
 
-[Continue to Simulation Definition File](https://github.com/nasa/trick/wiki/Simulation-Definition-File)
+[[Continue to Simulation Definition File|Simulation-Definition-File]]
