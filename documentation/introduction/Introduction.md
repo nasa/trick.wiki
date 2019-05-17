@@ -4,4 +4,4 @@ The purpose of this document is to provide Trick simulation developers and users
 
 To see how to build a simulation from scratch, refer to the Trick Tutorial document. For details about the high level design of Trick, refer to the Trick Design document. Details of specific NASA programmatic math models and simulations will not be addressed in this document.
 
-[Continue to Install Guide](https://github.com/nasa/trick/wiki/Install-Guide)
+[[Continue to Install Guide|Install-Guide]]

@@ -430,4 +430,4 @@ Finally, although setting `TRICK_CFLAGS` and `TRICK_CXXFLAGS` is not necessary, 
 
 *The exception to this is if you're building in 32-bit mode, in which case the `TRICK_FORCE_32BIT` environment variable must be set to `1` before you build Trick or any simulation.
 
-[Continue to Building A Simulation](https://github.com/nasa/trick/wiki/Building-a-Simulation)
+[[Continue to Building A Simulation|Building-a-Simulation]]

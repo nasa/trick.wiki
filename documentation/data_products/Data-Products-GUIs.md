@@ -881,4 +881,4 @@ The external program $TRICK_HOME/trick_source/data_products/Apps/ExternalProgram
 
 [[/documentation/data_products/images/plot7.jpg|plot7]]
 
-[Continue to Simulation Capabilities](https://github.com/nasa/trick/wiki/Simulation-Capabilities)
+[[Continue to Simulation Capabilities|Simulation-Capabilities]]

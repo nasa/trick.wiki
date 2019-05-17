@@ -13,4 +13,4 @@ To specify the -device option of "fxplot" command for sending the plots to a pri
 UNIX Prompt> fxplot -device=printer <session_file>
 ```
 
-[Continue to Data Products GUIs](https://github.com/nasa/trick/wiki/Data-Products-GUIs)
+[[Continue to Data Products GUIs|Data-Products-GUIs]]
