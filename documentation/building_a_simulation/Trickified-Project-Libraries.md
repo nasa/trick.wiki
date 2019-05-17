@@ -220,4 +220,4 @@ Here's a real project we used as the guinea pig for Trickification. It provides 
 
 https://github.com/nasa/IDF
 
-[Continue to Running A Simulation](https://github.com/nasa/trick/wiki/Running-a-Simulation)
+[[Continue to Running A Simulation|Running-a-Simulation]]
