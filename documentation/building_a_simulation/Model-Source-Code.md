@@ -564,4 +564,4 @@ Trick is only interested in the header comment if one is present in source code 
 
 Trick is always changing. The interface to Trick functions may change with each major version. Sometimes even minor version upgrades changes the interface. When Trick builds model source code it includes -DTRICK_VER=<version> and -DTRICK_MINOR=<minor_version> to the TRICK_CFLAGS and TRICK_CXXFLAGS. This allows developers to key off the Trick version in model source code. If there are any compile issues dependent on Trick version, this #define may be useful.
 
-[Continue to Environment Variables](https://github.com/nasa/trick/wiki/Environment-Variables)
+[[Continue to Environment Variables|Environment-Variables]]
