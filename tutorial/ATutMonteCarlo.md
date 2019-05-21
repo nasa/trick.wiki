@@ -135,11 +135,11 @@ The simulation definition file simply sets up our simulation objects and configu
 ```C++
 /*
 PURPOSE: Monte tutorial simulation definition.
-LIBRARY DEPENDENCIES: ((models/src/cannon.c))
+LIBRARY DEPENDENCIES: ((cannon/src/cannon.c))
 */
 
 #include "sim_objects/default_trick_sys.sm"
-##include "models/include/cannon.h"
+##include "cannon/include/cannon.h"
 
 class CannonSimObject : public Trick::SimObject
 {
