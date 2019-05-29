@@ -194,11 +194,12 @@ ifneq ($(wildcard $(TRICK_HOME)/share/trick/makefiles/trickify.mk),)
     # Link in the Trickified object
     TRICK_LDFLAGS += $(MYPROJECT_TRICK)
 
-    # Append a prerequisite to the $(SWIG_SRC) target. This will build the Trickified library
-    # along with the sim if it does not already exist. Using $(SWIG_SRC) ensures that all
-    # Trickified .i files are created before SWIG is run on any simulation .i files, which may
-    # %import them. Note that this does NOT cause the Trickified library to be rebuilt if it
-    # already exists, even if the Trickified source code has changed.
+    # Append a prerequisite to the $(SWIG_SRC) target. This will build the
+    # Trickified library along with the sim if it does not already exist. Using
+    # $(SWIG_SRC) ensures that all Trickified .i files are created before SWIG is
+    # run on any simulation .i files, which may %import them. Note that this does
+    # NOT cause the Trickified library to be rebuilt if it already exists, even if
+    # the Trickified source code has changed.
     $(SWIG_SRC): $(MYPROJECT_TRICK)
 
 endif
