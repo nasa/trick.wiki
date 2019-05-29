@@ -51,7 +51,7 @@ Homebrew.
 <a name="whatisthecurrentversionoftrick"></a>
 
 ## What is the current version of Trick?
-Trick 17 is the version currently being developed on GitHub. We also maintain a branch for Trick 15.
+Trick 19 is the version currently being developed on GitHub. We also maintain a branch for Trick 15 and Trick 17.
 
 <a name="whatarethedifferencesbetweentrickversions"></a>
 
