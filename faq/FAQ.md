@@ -86,7 +86,7 @@ Create an issue on GitHub [here](https://github.com/nasa/trick/issues/new). The 
 ## I have a question about Trick, where should I ask it?
 Create an issue on GitHub [here](https://github.com/nasa/trick/issues/new) with "QUESTION: " appended to the title.
 <p align="center">
-[[/faq/faq/images/AskingAQuestion.jpg|AskingAQuestion]]
+[[/faq/images/AskingAQuestion.jpg|AskingAQuestion]]
 </p>
 
 <a name="whywontmytricksimulationcompile"></a>
