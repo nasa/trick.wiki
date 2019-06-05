@@ -91,6 +91,7 @@ else :
 # Connect to the variable server.
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client_socket.connect( ("localhost", trick_varserver_port) )
+insock = client_socket.makefile("r")
 
 # Request the cannon ball position.
 client_socket.send( "trick.var_pause()\n" )
@@ -101,7 +102,6 @@ client_socket.send( "trick.var_add(\"dyn.cannon.pos[0]\") \n" +
 client_socket.send( "trick.var_unpause()\n" )
 
 # Repeatedly read and process the responses from the variable server.
-insock = client_socket.makefile("r")
 while(True):
     line = insock.readline()
     if line == '':
