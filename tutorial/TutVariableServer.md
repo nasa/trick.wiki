@@ -243,6 +243,7 @@ else :
     print('Oops! Can\'t find ' + CannonDisplay_path )
 ```
 
+Add this to the bottom of RUN_test/input.py to give it a try.
 ***
 
 <a id=a-more-realistic-example></a>
