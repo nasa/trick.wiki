@@ -115,7 +115,7 @@ while(True):
 
 To run the variable server client :
 
-* Create a new file called *CannonDisplay_Rev1.py* in your simulation directory,
+* Create a new file called *CannonDisplay_Rev1.py* in your home directory,
   and copy the contents of the above listing above into it.
 * Make the file executable. Example: ```% chmod +x CannonDisplay_Rev1.py```.
 * Execute, but don't "Start" the cannonball simulation.
@@ -123,7 +123,7 @@ To run the variable server client :
 Control Panel, as shown below.
 * Execute the script with the port number as an argument. Example: 
 
-```$ ./CannonDisplay_Rev1.py 50774 &```
+```$ ~/CannonDisplay_Rev1.py 50774 &```
 
 [[/tutorial/images/SimControlPanel.png|Cannon]]
 
@@ -234,7 +234,7 @@ script.
 # Start the variable server client.
 #==================================
 varServerPort = trick.var_server_get_port();
-CannonDisplay_path = os.environ['HOME'] + "/PythonVS/CannonDisplay_Rev1.py"
+CannonDisplay_path = os.environ['HOME'] + "/CannonDisplay_Rev1.py"
 if (os.path.isfile(CannonDisplay_path)) :
     CannonDisplay_cmd = CannonDisplay_path + " " + str(varServerPort) + " &" ;
     print(CannonDisplay_cmd)
