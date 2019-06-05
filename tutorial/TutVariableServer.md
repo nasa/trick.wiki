@@ -115,7 +115,8 @@ while(True):
 
 To run the variable server client :
 
-* Copy it to a file.
+* Create a new file called *CannonDisplay_Rev1.py* in your simulation directory,
+  and copy the contents of the above listing above into it.
 * Make the file executable. Example: ```% chmod +x CannonDisplay_Rev1.py```.
 * Start the cannonball simulation.
 * Find the variable server port number in the bottom left hand corner of the Sim
