@@ -196,7 +196,7 @@ For this situation we can use the [**var_send**](#api-var-send) command, which t
 
 To demonstrate how this works, let's add the following code to our script, right after the line where we sent the **var_ascii** command.
 
-```
+```python
 client_socket.send( "trick.var_add(\"dyn.cannon.init_angle\")\n")
 client_socket.send( "trick.var_send()\n" )
 line = insock.readline()
@@ -248,7 +248,7 @@ else :
 <a id=a-more-realistic-example></a>
 ## A More Realistic Example
 
-```
+```python
 #!/usr/bin/python
 import sys 
 import socket
