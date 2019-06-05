@@ -204,7 +204,7 @@ double cannon_impact(CANNON*) ;
 
 ### Step 3 - Modifications to ```cannon_numeric.c```
 
-Add the **cannon_impact** function, listed above, to the bottom of **cannon_numeric.c**.
+Add the [cannon_impact](#listing_cannon_impact) function, listed above, to the bottom of **cannon_numeric.c**.
 
 ### Step 4 - Modifications to ```SIM_cannon_numeric/S_define```
 
