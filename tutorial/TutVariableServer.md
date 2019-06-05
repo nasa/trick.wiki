@@ -168,7 +168,7 @@ The [**var_ascii**](#api-var-ascii) command then tells the variable server to se
 binary).
 
 The two [**var_add**](#api-var-add) commands add "dyn.cannon.pos[0]"
-and "dyn.cannon.pos[0]" to the session variable list. 
+and "dyn.cannon.pos[1]" to the session variable list. 
 
 :warning: Please notice that the quotes around the variable names must be escaped with the '\' (baskslash) character.
 
