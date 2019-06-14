@@ -49,7 +49,7 @@ typedef enum {
     char|short|int|long|long long|
     unsigned char|unsigned short|unsigned int|unsigned long|unsigned long long|
     float|double [*]* param_name [[dim]]* ;
-        /* [**|*i|*o|*io] trick_io([**|*i|*o|*io]) trick_chkpnt_io([**|*i|*o|*io])
+        /* [**|*i|*o|*io] (trick_io|io)([**|*i|*o|*io]) (trick_chkpnt_io|cio)([**|*i|*o|*io])
            trick_units([measurement_units]) description */
 
     any_other_type [*]* param_name [[dim]]* ;
@@ -330,14 +330,14 @@ Each parameter declaration within a data structure definition may be accompanied
 
 The first three fields in the parameter comment are optional and specify the input/output processing for the parameter. I/O permissions may be set globally or individual capabilities may set their permissions separately. I/O permissions for checkpointing is available to set separately.
 
-To set all permissions for general variable access start the comment with one of the following fields, `[**|*i|*o|*io]`. `trick_io([**|*i|*o|*io])` is an equivalent form to set general variable access.
+To set all permissions for general variable access start the comment with one of the following fields, `[**|*i|*o|*io]`. `trick_io([**|*i|*o|*io])` or `io([**|*i|*o|*io])` are equivalent forms to set general variable access.
 
 * `**` indicates that Trick will not allow input or output for this parameter; i.e. the user can not input this parameter,record this parameter, or view its value.
 * `*i` indicates that only input is allowed for the parameter. Parameter may be input through the checkpoint file or ref_assignment, but the parameter will not be recordable or written to a checkpoint file.
 * `*o` indicates only output is allowed for the parameter. Parameter may be checkpointed or logged only. They are not reloaded during a checkpoint reload.
 * `*io` specifies that both input and output are allowed for the parameter. This is the default condition if the field is omitted from the comment. Parameter may be in input file, may be checkpointed and logged.
 
-Checkpoint I/O may be set separately by adding `trick_chkpnt_io([**|*i|*o|*io])` to the comment. If this optional field is not present the general I/O access field is used to determine checkpoint permissions.
+Checkpoint I/O may be set separately by adding `trick_chkpnt_io([**|*i|*o|*io])` or `cio([**|*i|*o|*io])` to the comment. If this optional field is not present the general I/O access field is used to determine checkpoint permissions.
 
 * `**` indicates that Trick will not allow checkpoint input or output. General variable access may still be available.
 * `*i` indicates only checkpoint input is allowed for the parameter. Parameters will not be written to the checkpoint.
