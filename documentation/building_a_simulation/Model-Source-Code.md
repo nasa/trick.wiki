@@ -361,14 +361,14 @@ C++ headers may include constructs and concepts not found in C header files. In 
 
 ##### Public, Protected, and Private Access
 
-Trick is able to access a class's public data and methods for input processing, data recording, ASCII checkpoint and the variable server. Protected and private variables are not accessible by default. Trick is able to access this data if two `friend`s are declared in the class.
+Trick generates several files to support its various features. The data recorder and checkpointer rely on code produced by the Interface Code Generator (ICG), which bookkeeps the memory layout of variables within the simulation. `public` members are always available to these features. `protected` and `private` data is also available if there is no use of `TRICK_ICG` in the header file. If use is found, Trick will issue a warning during simulation compilation, and `private` and `protected` data will only be accessible to Trick if the following `friend`s are added to the offending classes:
 
 ```C++
 friend class InputProcessor ;
 friend void init_attr<class_name>() ;
 ```
 
-These `friend`s should appear at the top of the class. If the `friend`s are not declared with a class Trick will ignore private and protected data.
+The input processor and variable server rely on code produced by a third-party tool, the [Simplified Wrapper and Interface Generator (SWIG)](http://www.swig.org/). SWIG provides the functions that allow access to simulation variables from Python contexts. These features can only access `public` members. It is not possible to expose `protected` and `private` data to them.
 
 ##### Inheritance
 
