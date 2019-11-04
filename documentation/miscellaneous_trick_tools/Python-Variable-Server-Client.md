@@ -35,7 +35,7 @@ with VariableServer('localhost', 7000) as variable_server:
 `close` is automatically called when the `with` block exits, no matter how that occurs: normally, via exception, ~~even if you pull the power cord from your computer!~~
 
 # How do I Make One of These `VariableServer` Thingies?
-If you know the host and port of the simulation you want to connect to, you can call `VariableServer`'s constructor directly. Otherwise, you can use `find_simulation`, which will create a `VariableServer` for you from all sorts of simulation parameters.
+If you know the host and port of the simulation you want to connect to, you can call `VariableServer`'s constructor directly, as above. Otherwise, you can use `find_simulation`, which will create a `VariableServer` for you from all sorts of simulation parameters.
 
 # Just Tell Me How to Get a Frickin' Value
 Looking for the TL;DR version, eh? Alright, here you go:
