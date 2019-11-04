@@ -2,7 +2,7 @@
 
 # Release Your Resources!
 First things first. Communicating
- with the variable server means opening sockets. Sockets are a resource. Threads are also a resource, and this module uses them as well. The OS gets angry when you leak resources, so you should do your best to dispose of them when you're done. Python doesn't support RAII well, and `__del__` isn't a good place to free resources, so I'm afraid I couldn't automatically clean up after you. You're going to have to be explicit about it, which [Python style](https://www.python.org/dev/peps/pep-0020/) prefers anyway.
+ with the variable server means opening sockets. Sockets are a resource. Threads are also a resource, and this module uses them as well. The OS gets angry when you leak resources, so you should do your best to dispose of them when you're done. Python doesn't support RAII well, and `__del__` [isn't a good place to free resources](https://stackoverflow.com/a/6104568), so I'm afraid I couldn't automatically clean up after you. You're going to have to be explicit about it, which [Python style](https://www.python.org/dev/peps/pep-0020/) prefers anyway.
 
 ## Call Close when You're Done
 So how do we release this module's resources? I've provided a handy little function called `close` that takes care of everything for you. All you have to do is remember to call it when you're done. I know, I know, I hate having to remember to call close functions too. They're unassuming, not particularly interesting, and easy to forget about. But there's no way around it, so do your best. In truth, the world won't come crashing down around you if you do forget. You probably won't even notice a difference unless you're leaking hundreds of `VariableServer` instances, in which case you're probably _trying_ to break everything. But call it anyway, ok?
@@ -33,6 +33,9 @@ with VariableServer('localhost', 7000) as variable_server:
 ```
 
 `close` is automatically called when the `with` block exits, no matter how that occurs: normally, via exception, ~~even if you pull the power cord from your computer!~~
+
+# How do I Make One of These `VariableServer` Thingies?
+If you know the host and port of the simulation you want to connect to, you can call `VariableServer`'s constructor directly. Otherwise, you can use `find_simulation`, which will create a `VariableServer` for you from all sorts of simulation parameters.
 
 # Just Tell Me How to Get a Frickin' Value
 Looking for the TL;DR version, eh? Alright, here you go:
