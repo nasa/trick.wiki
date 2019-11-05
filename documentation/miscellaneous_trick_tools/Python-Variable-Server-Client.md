@@ -35,7 +35,76 @@ with VariableServer('localhost', 7000) as variable_server:
 `close` is automatically called when the `with` block exits, no matter how that occurs: normally, via exception, ~~even if you pull the power cord from your computer!~~
 
 # How do I Make One of These `VariableServer` Thingies?
-If you know the host and port of the simulation you want to connect to, you can call `VariableServer`'s constructor directly, as above. Otherwise, you can use `find_simulation`, which will create a `VariableServer` for you from all sorts of simulation parameters.
+If you know the host and port of the simulation you want to connect to, you can call `VariableServer`'s constructor directly.
+
+```python
+>>> from variable_server import VariableServer
+>>> variable_server = VariableServer('localhost', 7000)
+```
+
+If no one's listening, you'll get an error.
+
+```python
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "variable_server.py", line 216, in __init__
+    self._synchronous_socket = socket.create_connection((hostname, port))
+  File "/usr/lib64/python2.7/socket.py", line 571, in create_connection
+    raise err
+socket.error: [Errno 111] Connection refused
+```
+
+If you don't know the host and port (sims select a random available port by default), look no further than `find_simulation`, which will create a `VariableServer` for you from all sorts of simulation parameters.
+
+```python
+>>> help(variable_server.find_simulation)
+
+find_simulation(host=None, port=None, user=None, pid=None, version=None, sim_directory=None, s_main=None, input_file=None, tag=None, timeout=None)
+    Listen for simulations on the multicast channel over which all sims broadcast
+    their existence. Connect to the one that matches the provided arguments that
+    are not None.
+    
+    If there are multiple matches, connect to the first one we happen to find.
+    If all arguments are None, connect to the first sim we happen to find.
+    Such matches will be non-deterministic.
+    
+    Parameters
+    ----------
+    host : str
+        Host name of the machine on which the sim is running as reported by
+        Trick.
+    port : int
+        Variable Server port.
+    user : str
+        Simulation process user.
+    pid : int
+        The sim's process ID.
+    version : str
+        Trick version.
+    sim_directory : str
+        SIM_* directory. If this starts with /, it will be considered an
+        absolute path.
+    s_main : str
+        Filename of the S_main* executable. Not an absolute path.
+    input_file : str
+        Path to the input file relative to the simDirectory.
+    tag : str
+        Simulation tag.
+    timeout : positive float or None
+        How long to look for the sim before giving up. Pass None to wait
+        indefinitely.
+    
+    Returns
+    -------
+    VariableServer
+        A VariableServer connected to the sim matching the specified
+        parameters.
+    
+    Raises
+    ------
+    socket.timeout
+        If a timeout occurs.
+```
 
 # Just Tell Me How to Get a Frickin' Value
 Looking for the TL;DR version, eh? Alright, here you go:
