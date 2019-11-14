@@ -175,11 +175,12 @@ trick.mc_add_slave("secret-machine")
 # instantiate the slave
 slave = trick.MonteSlave("machine-name")
 # now I can access its members
-slave.remote_shell = TRICK_RSH # who needs security?
+slave.remote_shell = trick.TRICK_RSH # who needs security?
 # finally, add it to Trick
 trick_mc.mc.add_slave(slave)
 ```
 
+If you're curious about the last time, we are calling the `add_slave` function of the [`MonteCarlo`](https://github.com/nasa/trick/blob/master/include/trick/MonteCarlo.hh) instance (`mc`) of the [`MonteCarloSimObject`](https://github.com/nasa/trick/blob/master/share/trick/sim_objects/default_trick_sys.sm) instance (`trick_mc`).
 ## Notes
 1. [SSH](https://en.wikipedia.org/wiki/Secure_Shell) is is the default remote shell.
 1. Each slave will work in parallel with other slaves, greatly reducing the computation time of a Monte Carlo.
