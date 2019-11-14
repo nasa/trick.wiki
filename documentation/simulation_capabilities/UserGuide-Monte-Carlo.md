@@ -12,7 +12,7 @@ The master controller for any given Monte Carlo simulation delegates run informa
 </p>
 
 ### Slave
-A Monte Carlo slave simulation is responsible for the execution of the runs delegated by the master controller. Should a simulation run fail, the slave will inform the master and continue running until explicitly killed or disconnected.
+A Monte Carlo slave simulation is responsible for the execution of the runs delegated by the master controller. Should a simulation run fail, the slave will inform the master and continue running until explicitly killed or disconnected. Slaves consume only a single CPU and run only one job at a time. If you want to increases parallelism, you should create multiple slaves. Creating one slave per CPU is a reasonable approach.
 <p align="center">
 [[/documentation/simulation_capabilities/images/MonteCarlo-Slave-LifeCycle.png|MonteCarlo-Slave-LifeCycle]]
 </p>
@@ -142,26 +142,53 @@ trick.mc_add_range(90, 100)
 ```
 These three function calls will tell Monte Carlo to only process runs 25-50, 73, and 90-100. The values are inclusive and additive.
 
-## Network Distribution
-Monte Carlo is capable of being distributed across a network. Ensure that Trick has been configured and installed on the machine hosting the slave instance and add the following function to your input file. 
-```python
-# Method 1
-slave = trick.MonteSlave("machine_name")
-trick_mc.mc.add_slave(slave)
+## Creating Slaves
+The simplest way to create a new slave is to call `trick.mc_add_slave` with the machine name in the input file.
 
-# Method 2
-trick.mc_add_slave("machine_name")
+```python
+trick.mc_add_slave("localhost")
 ```
 
-### Notes
-01. [SSH](https://en.wikipedia.org/wiki/Secure_Shell) is used to launch slaves across the network.
-01. Each slave machine will work in parallel with other slaves, greatly reducing the computation time of a simulation.
-01. The faster a machine is, the more work it can do.
-01. If a slave dies, the master will redistribute the missing work.
-01. Communication between the master and slaves is done via sockets.
-01. Monte Carlo slaves are CPU hogs. They do not play nice with the users of other machines.
-01. Monte Carlo always runs distributed. If no slave is manually instantiated, a single slave on localhost is created.
-01. Slaves can be created in **monte\_master\_pre** and **monte\_master\_post** jobs.
+Each slave will consume a single CPU and run one job at a time. If you have multiple CPUs, it can be reasonable to create a slave for each.
+
+```python
+import multiprocessing
+for i in range(multiprocessing.cpu_count()):
+    trick.mc_add_slave("localhost")
+```
+
+You can distribute your slaves across any machines that have your simulation compiled on them.
+
+```python
+trick.mc_add_slave("localhost")
+trick.mc_add_slave("remote-machine")
+trick.mc_add_slave("other-machine")
+trick.mc_add_slave("extra-machine")
+trick.mc_add_slave("secret-machine")
+```
+
+### Modifying Slave Options
+
+`trick.mc_add_slave` is nice and simple, and it's generally all you need. However, [`MonteSlave`](https://github.com/nasa/trick/blob/master/include/trick/MonteCarlo.hh) has a few options you might want to modify. For instance, you can change the remote shell from `ssh` to something else or add arguments to the remote shell invocation. To do that, you need a reference to the `MonteSlave`, but `mc_add_slave`, being a C function, cannot return a class instance. But don't worry! It's easy to create one yourself.
+
+```python 
+# instantiate the slave
+slave = trick.MonteSlave("machine-name")
+# now I can access its members
+slave.remote_shell = TRICK_RSH # who needs security?
+# finally, add it to Trick
+trick_mc.mc.add_slave(slave)
+```
+
+## Notes
+1. [SSH](https://en.wikipedia.org/wiki/Secure_Shell) is is the default remote shell.
+1. Each slave will work in parallel with other slaves, greatly reducing the computation time of a Monte Carlo.
+1. The faster a machine is, the more work it can do.
+1. If a slave dies, the master will redistribute the missing work.
+1. Communication between the master and slaves is done via sockets.
+1. Monte Carlo slaves are CPU hogs. They do not play nice with the users of other machines.
+1. Monte Carlo always runs distributed. If no slave is manually added, a single slave on `localhost` is created.
+1. Slaves can be created in **monte\_master\_pre** and **monte\_master\_post** jobs.
 
 ## Data Logging
 Each Monte Carlo run generates data logging files in a **MONTE_** directory on the machine that processed the run. Existing run directories are not cleaned and are overwritten when a new Monte Carlo simulation begins. 
