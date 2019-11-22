@@ -10,13 +10,13 @@ Trick requires various free third party utilities in order to function. All the 
 | Utility       | Version   | Description               | Usage                                                         |
 |-:|:-:|:-:|:-|
 | [gcc] and g++   | 4.8+      | C/C++ Compiler            | Compiles Trick and Trick simulations.                         |
-| [clang]/[llvm]    | 3.4.2     | C/C++ Compiler            | Utilized by the interface code generator.                     |
-| [python]        | 2.6       | Programming Language      | Lets the user interact with a simulation.                  |
-| [perl]          | 5.6       | Programming Language      | Allows executable scripts in the bin directory to run.        |
-| [java]          | 1.8       | Programming Language      | Necessary for Trick GUIs.                                     |
-| [swig]          | 1.3.40    | Language Interfacing      | Connects the python input processor with Trick's C code.      |
-| [make]          | 3.78      | Build Automation          | Automates the building and cleaning of Trick.                 |
-| [openmotif]     | 2.2.0     | GUI Toolkit               | Covers Trick GUIs not made with Java.                         |
+| [clang]/[llvm]    | 3.4.2+     | C/C++ Compiler            | Utilized by the interface code generator.                     |
+| [python]        | 2.6+       | Programming Language      | Lets the user interact with a simulation.                  |
+| [perl]          | 5.6+       | Programming Language      | Allows executable scripts in the bin directory to run.        |
+| [java]          | 1.8+       | Programming Language      | Necessary for Trick GUIs.                                     |
+| [swig]          | 1.3.40+    | Language Interfacing      | Connects the python input processor with Trick's C code.      |
+| [make]          | 3.78+      | Build Automation          | Automates the building and cleaning of Trick.                 |
+| [openmotif]     | 2.2.0+     | GUI Toolkit               | Covers Trick GUIs not made with Java.                         |
 | [udunits]       | 2.x       | C Unit Library/Database   | Provides support for units of physical quantities.            |
 
 [gcc]: https://gcc.gnu.org/
